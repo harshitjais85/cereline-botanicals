@@ -1,0 +1,14 @@
+# Non-deployable source presentations & docs
+cereline ppt/
+*.pdf
+Cereline Lotus Luxury Emblem.png
+
+# Unused legacy assets not referenced by index.html
+assets/cereline-duo.jpg
+assets/cereline-packaging.jpg
+assets/cereline-refill.jpg
+
+# Local Vercel & OS metadata
+.vercel/
+.DS_Store
+Thumbs.db
