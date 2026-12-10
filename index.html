@@ -8,7 +8,7 @@
   <title>Cereline — Clear Skin, Honestly. | Six Botanical Face Serums</title>
   <meta
     name="description"
-    content="Cereline Indian luxury botanical skincare: six focused 30 ml face serums — Vitamin C 10%, Niacinamide 5%, Hyaluronic Acid 2%, Salicylic Acid 2%, Rice Water Radiance, and Aloe Vera Soothing."
+    content="Cereline Botanicals Indian luxury skincare: six water-based 30 ml face serums with 100% INCI & active disclosure — 10% Vitamin C, 10% Niacinamide + 1% Zinc, 2% Hyaluronic + B5, 2% Salicylic BHA, 30% Fermented Rice Water, and 50% Aloe Vera + Panthenol."
   />
   <link rel="icon" type="image/png" href="assets/cereline-emblem.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1375,6 +1375,206 @@
     .spec-table td:first-child { color: var(--color-muted); width: 42%; }
     .spec-table td:last-child { font-weight: 500; }
 
+    /* Packaging, Compliance & 100% INCI Formulation Dossier */
+    .unit-price-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 28px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      background: var(--color-surface-2);
+      border: 1px solid rgba(196, 154, 69, 0.35);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-ink-2);
+      font-variant-numeric: tabular-nums;
+    }
+    .trace-strip {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      padding: 12px 16px;
+      border-radius: var(--radius-field);
+      background: var(--color-surface-2);
+      border: 1px solid var(--color-line);
+      font-size: 13px;
+      color: var(--color-ink-2);
+    }
+    .dossier-split {
+      display: grid;
+      gap: 20px;
+      align-items: start;
+      margin-top: 28px;
+    }
+    @media (min-width: 1024px) { .dossier-split { grid-template-columns: 0.92fr 1.08fr; } }
+    .carton-panel {
+      border-radius: var(--radius-card);
+      background: linear-gradient(155deg, #10241A 0%, #173326 65%, #1D3E2E 100%);
+      border: 1px solid rgba(223, 186, 107, 0.42);
+      color: #FAF6EE;
+      padding: 32px;
+      box-shadow: var(--shadow-card);
+    }
+    .carton-list {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      list-style: none;
+    }
+    .carton-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 14px;
+      line-height: 1.58;
+      color: rgba(250, 246, 238, 0.88);
+    }
+    .carton-list li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      top: 1px;
+      font-size: 10px;
+      color: var(--color-gold-light);
+    }
+    .carton-list strong { color: var(--color-gold-pale); font-weight: 600; }
+    .carton-foot {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(223, 186, 107, 0.25);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 13px;
+      color: var(--color-gold-pale);
+    }
+    .inci-card {
+      border-radius: var(--radius-card);
+      background: var(--color-surface);
+      border: 1px solid rgba(196, 154, 69, 0.3);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+    }
+    .inci-table-wrap {
+      margin-top: 18px;
+      overflow-x: auto;
+      border: 1px solid var(--color-line);
+      border-radius: 18px;
+      background: #FFFFFF;
+    }
+    .inci-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+    .inci-table thead th {
+      background: var(--color-ink);
+      color: var(--color-gold-pale);
+      font-weight: 500;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 12px 16px;
+    }
+    .inci-table tbody td {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--color-line);
+      vertical-align: middle;
+    }
+    .inci-table tbody tr:nth-child(even) td { background: rgba(242, 233, 218, 0.24); }
+    .inci-table tfoot td {
+      padding: 12px 16px;
+      font-weight: 600;
+      background: var(--color-surface-2);
+      color: var(--color-ink);
+    }
+    .inci-pct-cell {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--color-ink);
+    }
+    .inci-bar-track {
+      margin-top: 4px;
+      width: 72px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--color-surface-2);
+      overflow: hidden;
+    }
+    .inci-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--color-gold);
+    }
+    .compliance-grid {
+      margin-top: 20px;
+      display: grid;
+      gap: 12px;
+    }
+    @media (min-width: 768px) { .compliance-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .compliance-cell {
+      border-radius: var(--radius-field);
+      background: var(--color-surface);
+      border: 1px solid var(--color-line);
+      padding: 16px 18px;
+    }
+    .compliance-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-amber-ink);
+    }
+    .compliance-val {
+      margin-top: 6px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--color-ink-2);
+    }
+    .formula-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+    .formula-tab-btn {
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--color-line-strong);
+      background: var(--color-surface);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--color-ink-2);
+      transition: all 0.2s var(--ease-soft);
+    }
+    .formula-tab-btn:hover { border-color: var(--color-ink); }
+    .formula-tab-btn.active {
+      background: var(--color-ink);
+      border-color: var(--color-ink);
+      color: var(--color-gold-pale);
+    }
+    .pack-matrix-grid {
+      display: grid;
+      gap: 16px;
+      margin-top: 20px;
+    }
+    @media (min-width: 768px) { .pack-matrix-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .pack-matrix-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .pack-matrix-card {
+      border-radius: 22px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-line-strong);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
     /* Cultural Mughal Jharokha Sanctuary Entrance Portal */
     body.intro-locked { overflow: hidden; }
     .intro-portal {
@@ -1711,340 +1911,622 @@
       const IMG_ALOE = "assets/serum-aloe.jpg";
       const IMG_DISCOVERY = "assets/cereline-discovery-pack.jpg";
 
+      const SHARED_COMPLIANCE = {
+        netVolume: "30 ml / 1.0 fl oz",
+        countryOfOrigin: "India",
+        careEmail: "care@cerelinebotanicals.com",
+        webUrl: "https://cereline-botanicals.vercel.app",
+        seals: ["Cruelty-Free", "Fragrance-Free", "Paraben-Free", "Recyclable Glass"],
+        cartonGuidance:
+          "Outer Carton Back Panel: Prints complete product description, key actives, full 100% INCI ingredient list with w/w percentages, step-by-step directions, cautions, storage instructions, M.L. No., MRP, Unit Sale Price, and barcode.",
+        bottleGuidance:
+          "30 ml Bottle Back Label (Compact Version): Displays product name, Net Volume (30 ml), brief usage directions, essential caution (For external use only; patch test before use), storage note, Batch No., Mfg./Use Before date, manufacturer name with city/PIN, and https://cereline-botanicals.vercel.app."
+      };
+
       const PRODUCTS = [
         {
           slug: "cereline-vitamin-c-serum",
-          name: "Cereline Vitamin C 10% Face Serum",
+          skuCode: "CB-VTC-001",
+          name: "Cereline 10% Vitamin C + Vitamin E Serum",
+          formulaTitle: "10% Vitamin C + Hyaluronic Acid + Vitamin E Face Serum",
+          formulaSubtitle: "Water-Based Daily Face Serum | Clear Skin, Honestly.",
           badge: "Launch Hero",
           rating: 4.9,
           reviewsCount: 1420,
-          shortDesc: "Stable 10% Vitamin C with Hyaluronic Acid & Vitamin E for clear morning radiance.",
+          shortDesc: "Beginner-friendly 10% Vitamin C (3-O-Ethyl Ascorbic Acid) with Hyaluronic Acid & Vitamin E to brighten dull skin.",
           fullDesc:
-            "Cereline is a featherlight, fast-absorbing Vitamin C face serum crafted to brighten dull skin, fade dark spots and restore a calm, sunlit glow. Formulated at a gentle 10% stable concentration with Hyaluronic Acid for deep hydration and Vitamin E for barrier support — sealed inside a 30 ml amber glass dropper bottle.",
+            "A beginner-friendly, water-based antioxidant serum crafted to brighten dull skin, reduce the look of dark spots and uneven tone, and defend against daily environmental stress.",
           price: 399,
           mrp: 499,
           size: "30 ml",
-          sizeLong: "30 ml / Amber Glass",
+          volumeMl: 30,
+          sizeLong: "30 ml / 1.0 fl oz · Amber Glass",
           sizes: [
             { label: "30 ml · Launch Offer", price: 399, mrp: 499 },
             { label: "30 ml · Standard MRP", price: 499, mrp: 499 }
           ],
           image: IMG_VITC,
-          ritualSlot: "Morning · Brightening",
-          heroActive: "Vitamin C (10%, stable derivative)",
-          supportingActives: "Hyaluronic Acid + Vitamin E",
-          skinProfile: "Dullness, dark spots & first-time users",
-          dailyRitual: "Every morning after cleansing, before SPF",
+          ritualSlot: "AM (Optional PM) · Brightening",
+          useSchedule: "AM (Optional PM)",
+          heroActive: "10% Vitamin C (3-O-Ethyl Ascorbic Acid)",
+          supportingActives: "Hyaluronic Acid (0.15%) + Vitamin E (0.50%) + Ferulic Acid (0.30%)",
+          skinProfile: "Dull, Uneven & Beginner Skincare Routines",
+          dailyRitual: "Every morning onto clean, dry skin before SPF 30+",
+          batchCode: "CB-VTC-001",
+          pao: "6M",
+          shelfLife: "12–18 months",
           concerns: ["Dullness & Glow", "Pores & Barrier", "First-Time Users"],
           keyIngredients: [
             {
-              name: "Vitamin C (10%, stable derivative) — Hero Active",
-              detail: "Brightens dull complexions, fades dark spots and pigmentation, supports collagen and imparts a natural glow without stinging."
+              name: "10% Vitamin C (3-O-Ethyl Ascorbic Acid) — Hero Active",
+              detail: "Stable Vitamin C derivative that promotes a radiant, natural glow, brightens dull skin, and helps fade uneven tone without sting."
             },
             {
-              name: "Hyaluronic Acid",
-              detail: "Draws lasting moisture into the skin so it stays plump and supple, balancing the active brightening formula."
+              name: "Hyaluronic Acid (0.15%) & Panthenol (0.80%)",
+              detail: "Draws in moisture to keep skin soft, plump, and comfortable for beginners."
             },
             {
-              name: "Vitamin E",
-              detail: "Pairs naturally with Vitamin C to defend against urban pollution and preserve serum stability."
+              name: "Vitamin E (0.50%) & Ferulic Acid (0.30%)",
+              detail: "Pairs with Vitamin C to deliver daily antioxidant protection and help prevent oxidation."
             }
           ],
+          benefits: [
+            { title: "Boosts Natural Glow", detail: "Brightens dull, tired-looking skin for a fresh, luminous finish." },
+            { title: "Targets Dark Spots", detail: "Helps visibly fade uneven tone, sun spots, and pigmentation marks." },
+            { title: "Daily Antioxidant Shield", detail: "Pairs Vitamin C with Vitamin E to defend skin against pollution and environmental stress." },
+            { title: "Gentle Hydration", detail: "Hyaluronic Acid keeps skin soft and plump, making this formula comfortable for beginners." }
+          ],
+          ritualTips: [
+            { title: "The Morning Power Duo", detail: "Apply in the morning and follow with broad-spectrum SPF 30+—Vitamin C and sunscreen work together to boost daytime protection." },
+            { title: "Apply on Dry Skin", detail: "Pat face completely dry after cleansing before applying so the formula absorbs cleanly with minimal tingling." },
+            { title: "Protect the Potency", detail: "Close the amber glass bottle tightly right after use and keep it away from heat and direct sunlight." },
+            { title: "Glow From Within", detail: "Pair your routine with plenty of water and antioxidant-rich foods like citrus fruits and berries." }
+          ],
           howToUse:
-            "1. Cleanse the face gently and pat dry. 2. Dispense 3–4 drops onto clean fingertips. 3. Press evenly over face and neck (avoiding the eye contour). 4. Follow with a daily moisturiser and broad-spectrum morning sunscreen.",
+            "1. Apply 2–3 drops onto clean, dry skin in the morning (AM) (and optionally PM). 2. Gently tap across face and neck until absorbed. 3. Follow with moisturizer and broad-spectrum SPF 30+ sunscreen every morning.",
+          caution:
+            "For external use only. Patch test before first use. Avoid the eye area and broken skin. Mild tingling may occur on first use; discontinue if redness or irritation develops. Slight color deepening over time is natural for Vitamin C formulas. Keep out of reach of children.",
+          storage:
+            "Store in a cool, dark place strictly away from direct sunlight and heat to prevent oxidation. Keep the amber glass bottle tightly capped after every use.",
           packagingLabel:
-            "Primary: 30 ml UV-protective amber glass bottle with glass dropper. Secondary: Minimal recyclable paperboard carton with full percentage disclosure, batch code, manufacturing & expiry dates, MRP ₹499 (incl. of all taxes), and cruelty-free/vegan seals.",
+            "30 ml / 1.0 fl oz UV amber glass bottle · Batch: CB-VTC-001 · PAO: 6M · Shelf life 12–18 months · Recyclable glass & plastic-free FSC carton.",
           skinPromise:
-            "Calibrated at 10% so sensitive and first-time Indian skin enjoys visible brightness without redness, stickiness, or multi-step clutter."
+            "Calibrated at 10% stable 3-O-Ethyl Ascorbic Acid so sensitive and first-time Indian skin enjoys visible brightness without harsh sting or stickiness.",
+          inciTable: [
+            { inci: "Aqua (Water)", pct: 71.75, role: "Water base / solvent" },
+            { inci: "3-O-Ethyl Ascorbic Acid", pct: 10.0, role: "Hero active (stable Vitamin C)" },
+            { inci: "Propanediol", pct: 6.0, role: "Humectant & active carrier" },
+            { inci: "Ethoxydiglycol", pct: 4.0, role: "Solvent & antioxidant solubilizer" },
+            { inci: "Glycerin", pct: 3.0, role: "Humectant" },
+            { inci: "Dimethyl Isosorbide", pct: 2.0, role: "Active penetration enhancer" },
+            { inci: "Panthenol", pct: 0.8, role: "Soothing & moisture retention" },
+            { inci: "Phenoxyethanol", pct: 0.7, role: "Preservative" },
+            { inci: "Tocopheryl Acetate", pct: 0.5, role: "Supporting active (Vitamin E antioxidant)" },
+            { inci: "Ferulic Acid", pct: 0.3, role: "Antioxidant stabilizer" },
+            { inci: "Sodium Citrate", pct: 0.3, role: "pH buffer" },
+            { inci: "Xanthan Gum", pct: 0.25, role: "Texture stabilizer" },
+            { inci: "Sodium Hyaluronate", pct: 0.15, role: "Supporting active (Hyaluronic Acid)" },
+            { inci: "Citric Acid", pct: 0.1, role: "pH adjuster" },
+            { inci: "Ethylhexylglycerin", pct: 0.1, role: "Preservative booster" },
+            { inci: "Disodium EDTA", pct: 0.05, role: "Chelating agent (reduces oxidation)" }
+          ]
         },
         {
           slug: "cereline-niacinamide-serum",
-          name: "Cereline Niacinamide 5% Face Serum",
+          skuCode: "CB-NIA-001",
+          name: "Cereline 10% Niacinamide + 1% Zinc Serum",
+          formulaTitle: "10% Niacinamide + 1% Zinc Face Serum",
+          formulaSubtitle: "Water-Based Daily Face Serum | Clear Skin, Honestly.",
           badge: "Pore & Barrier",
           rating: 4.9,
           reviewsCount: 980,
-          shortDesc: "5% Vitamin B3 with Zinc PCA to refine visible pores, balance oil and strengthen barrier.",
+          shortDesc: "10% Niacinamide (Vitamin B3) + 1% Zinc PCA to balance excess oil, refine visible pores, and support even clarity.",
           fullDesc:
-            "A serene, non-tacky Niacinamide 5% serum crafted for humid Indian days. Paired with Zinc PCA and saffron-infused botanical humectants, it visibly tightens enlarged pores, calms uneven tone and reinforces the skin barrier without pilling under moisturiser.",
+            "A lightweight, fast-absorbing water-based serum formulated to help balance excess oil, minimize the appearance of enlarged pores, and support an even, clearer-looking skin tone.",
           price: 399,
           mrp: 499,
           size: "30 ml",
-          sizeLong: "30 ml / Amber Glass",
+          volumeMl: 30,
+          sizeLong: "30 ml / 1.0 fl oz · Amber Glass",
           sizes: [
             { label: "30 ml · Launch Offer", price: 399, mrp: 499 },
             { label: "30 ml · Standard MRP", price: 499, mrp: 499 }
           ],
           image: IMG_NIACINAMIDE,
-          ritualSlot: "AM & PM · Balancing",
-          heroActive: "Niacinamide (Vitamin B3, 5%)",
-          supportingActives: "Zinc PCA + Panthenol (B5)",
-          skinProfile: "Combination, oily, textured & blemish-prone skin",
-          dailyRitual: "Morning and evening after cleansing",
+          ritualSlot: "AM & PM · Oil & Pore Balance",
+          useSchedule: "AM & PM",
+          heroActive: "10% Niacinamide (Vitamin B3)",
+          supportingActives: "1% Zinc PCA + Panthenol (0.50%) + Sodium Hyaluronate",
+          skinProfile: "Oily, Combination & Blemish-Prone Skin",
+          dailyRitual: "Use AM and/or PM daily; follow with moisturizer & AM SPF",
+          batchCode: "CB-NIA-001",
+          pao: "12M",
+          shelfLife: "24 months",
           concerns: ["Pores & Barrier", "Clarifying Blemishes", "Dullness & Glow"],
           keyIngredients: [
             {
-              name: "Niacinamide (5%) — Hero Active",
-              detail: "Calibrated at the clinical sweet spot (5%) to visibly refine pores, balance sebum and even out post-blemish marks gently."
+              name: "10% Niacinamide (Vitamin B3) — Hero Active",
+              detail: "Helps regulate surface sebum, fade the look of blemish marks, and strengthen the skin barrier."
             },
             {
-              name: "Zinc PCA",
-              detail: "Helps regulate excess shine across the T-zone without over-drying cheeks."
+              name: "1% Zinc PCA — Hero Active",
+              detail: "Helps control shine and keep oily, combination skin feeling fresh without dryness."
             },
             {
-              name: "Panthenol (Pro-Vitamin B5)",
-              detail: "Soothes redness and keeps the moisture barrier resilient and cushioned."
+              name: "Panthenol (0.50%), Allantoin (0.20%) & Sodium Hyaluronate (0.10%)",
+              detail: "Buffers barrier comfort and delivers light hydration alongside oil control."
             }
           ],
+          benefits: [
+            { title: "Balances Excess Oil", detail: "Helps regulate surface sebum and reduce midday shine without stripping or drying skin." },
+            { title: "Refines Pore Appearance", detail: "Smooths uneven texture and minimizes the look of enlarged pores over time." },
+            { title: "Evens Skin Tone", detail: "Helps fade the look of post-blemish marks and dull patches for a clearer complexion." },
+            { title: "Supports Skin Barrier", detail: "Keeps oily and combination skin calm, resilient, and comfortably hydrated." }
+          ],
+          ritualTips: [
+            { title: "Stay Consistent", detail: "Use daily (AM & PM) for 4–6 weeks for visible improvements in oil balance and texture." },
+            { title: "Don't Skip Moisturizer", detail: "Follow with a lightweight, oil-free gel moisturizer—hydrated skin is less likely to overproduce oil." },
+            { title: "Smart Pairing", detail: "Layer with Hyaluronic Acid for extra bounce, or alternate nights with Salicylic Acid for stubborn congestion." },
+            { title: "Clean Habits", detail: "Change your pillowcase weekly and keep hands off your face to help keep pores clear." }
+          ],
           howToUse:
-            "After cleansing and toning, press 3–4 drops smoothly over face and neck morning or evening. Follow with moisturiser and morning SPF.",
+            "1. Cleanse your face and pat dry. 2. Apply 2–3 drops onto your face and neck, gently pressing into the skin. 3. Follow with a moisturizer. Use AM and/or PM daily. Always apply broad-spectrum sunscreen during the day.",
+          caution:
+            "For external use only. Perform a patch test on the inner forearm before first use. Avoid direct contact with eyes; rinse immediately with water if contact occurs. Discontinue use if irritation persists. Keep out of reach of children.",
+          storage:
+            "Store in a cool, dry place away from direct sunlight and heat. Keep the dropper tightly closed after each use.",
           packagingLabel:
-            "30 ml UV-protective frosted amber glass bottle with gold collar dropper in a plastic-free FSC paperboard carton.",
+            "30 ml / 1.0 fl oz UV amber glass bottle · Batch: CB-NIA-001 · PAO: 12M · Shelf life 24 months · Recyclable glass & plastic-free FSC carton.",
           skinPromise:
-            "Balanced 5% strength avoids niacinamide flushing while delivering steady clarity and refined texture."
+            "Calibrated water-based 10% Niacinamide + 1% Zinc PCA cushioned with Panthenol and Allantoin for fast absorption without heavy film.",
+          inciTable: [
+            { inci: "Aqua (Water)", pct: 74.1, role: "Water base / solvent" },
+            { inci: "Niacinamide", pct: 10.0, role: "Hero active (oil control, pores, tone)" },
+            { inci: "Propanediol", pct: 5.0, role: "Humectant & penetration enhancer" },
+            { inci: "Glycerin", pct: 3.0, role: "Humectant" },
+            { inci: "Pentylene Glycol", pct: 2.0, role: "Humectant & preservative booster" },
+            { inci: "Dimethyl Isosorbide", pct: 1.5, role: "Delivery solvent" },
+            { inci: "Ethoxydiglycol", pct: 1.5, role: "Solvent for even absorption" },
+            { inci: "Zinc PCA", pct: 1.0, role: "Hero active (sebum regulation)" },
+            { inci: "Phenoxyethanol", pct: 0.7, role: "Preservative" },
+            { inci: "Panthenol", pct: 0.5, role: "Soothing / barrier support (Vitamin B5)" },
+            { inci: "Xanthan Gum", pct: 0.25, role: "Natural viscosity / texture stabilizer" },
+            { inci: "Allantoin", pct: 0.2, role: "Skin-calming agent" },
+            { inci: "Sodium Hyaluronate", pct: 0.1, role: "Lightweight hydration" },
+            { inci: "Ethylhexylglycerin", pct: 0.1, role: "Preservative booster & skin conditioner" },
+            { inci: "Disodium EDTA", pct: 0.05, role: "Chelating agent (formula stability)" }
+          ]
         },
         {
           slug: "cereline-hyaluronic-serum",
-          name: "Cereline Hyaluronic Acid 2% Serum",
+          skuCode: "CB-HYA-001",
+          name: "Cereline 2% Hyaluronic Acid + B5 Serum",
+          formulaTitle: "2% Hyaluronic Acid + Vitamin B5 Face Serum",
+          formulaSubtitle: "Water-Based Hydrating Face Serum | Clear Skin, Honestly.",
           badge: "Deep Dew",
           rating: 4.9,
           reviewsCount: 860,
-          shortDesc: "Multi-molecular 2% Hyaluronic Acid with B5 for plump, petal-soft 24-hour hydration.",
+          shortDesc: "2% Multi-Molecular Hyaluronic Acid with 2% Vitamin B5, Betaine & Trehalose for non-sticky, bouncy hydration.",
           fullDesc:
-            "Quenches parched, tight skin from the very first drop. Blending high, medium and low-molecular weight Hyaluronic Acid at 2% with Pro-Vitamin B5 and rosewater distillates, this cushiony clear elixir draws moisture deep into the epidermis for a dewy, glass-smooth finish.",
+            "An ultra-light, non-sticky hydrating serum that draws moisture into dry, dehydrated skin to leave it feeling plump, smooth, and comfortable all day.",
           price: 399,
           mrp: 499,
           size: "30 ml",
-          sizeLong: "30 ml / Amber Glass",
+          volumeMl: 30,
+          sizeLong: "30 ml / 1.0 fl oz · Amber Glass",
           sizes: [
             { label: "30 ml · Launch Offer", price: 399, mrp: 499 },
             { label: "30 ml · Standard MRP", price: 499, mrp: 499 }
           ],
           image: IMG_HYALURONIC,
           ritualSlot: "AM & PM · Plumping",
-          heroActive: "Multi-Weight Hyaluronic Acid (2%)",
-          supportingActives: "Pro-Vitamin B5 + Rose Hydrosol",
-          skinProfile: "Dry, dehydrated, tight or AC-exposed skin",
-          dailyRitual: "On damp skin morning and night before cream",
+          useSchedule: "AM & PM",
+          heroActive: "2% Multi-Molecular Hyaluronic Acid",
+          supportingActives: "2% Vitamin B5 (Panthenol) + Betaine (1.50%) + Trehalose (1.00%)",
+          skinProfile: "Dry, Dehydrated & All Skin Types",
+          dailyRitual: "Apply onto slightly damp skin AM & PM, then seal with moisturizer",
+          batchCode: "CB-HYA-001",
+          pao: "12M",
+          shelfLife: "24 months",
           concerns: ["Deep Hydration", "Pores & Barrier", "First-Time Users"],
           keyIngredients: [
             {
-              name: "Multi-Molecular Hyaluronic Acid (2%) — Hero Active",
-              detail: "Low and high molecular weights hydrate both surface fine lines and deeper skin layers without surface tackiness."
+              name: "2% Multi-Molecular Hyaluronic Acid — Hero Active",
+              detail: "Blends Hydrolyzed Hyaluronic Acid (1.20%), Sodium Hyaluronate (0.50%), and Sodium Acetylated Hyaluronate (0.30%) to bind water across multiple skin layers."
             },
             {
-              name: "Pro-Vitamin B5 (Panthenol)",
-              detail: "Locks water inside the stratum corneum for supple bounce."
+              name: "2% Vitamin B5 (Panthenol)",
+              detail: "Helps soothe tightness, repair barrier feel, and lock in surface moisture."
             },
             {
-              name: "Kannauj Rose Hydrosol",
-              detail: "Softens and refreshes tired skin with pure steam-distilled Indian rose."
+              name: "Betaine (1.50%) & Trehalose (1.00%)",
+              detail: "Moisture-binding osmolyte and humectant complex for weightless, zero-stickiness cushion."
             }
           ],
+          benefits: [
+            { title: "Multi-Layer Hydration", detail: "Draws water deep into the skin for lasting, weightless moisture without stickiness." },
+            { title: "Relieves Dryness & Tightness", detail: "Instantly comforts dehydrated, flaky, or stressed skin." },
+            { title: "Plumps & Smooths", detail: "Softens the look of fine dehydration lines for a bouncy, supple finish." },
+            { title: "Barrier Support", detail: "Vitamin B5 (Panthenol) helps soothe skin and lock in surface smoothness." }
+          ],
+          ritualTips: [
+            { title: "The Damp Skin Rule", detail: "Apply to slightly damp skin right after cleansing or misting—Hyaluronic Acid binds to surface water to pull moisture deeper." },
+            { title: "Seal It In Fast", detail: "Follow with your moisturizer within 60 seconds to lock hydration into the skin." },
+            { title: "Prep Before Makeup", detail: "Press 2 drops onto skin before sunscreen or makeup for a smooth, non-cakey base." },
+            { title: "Protect Your Moisture", detail: "Use lukewarm water instead of hot water when washing your face, and stay hydrated throughout the day." }
+          ],
           howToUse:
-            "Apply 3–4 drops onto slightly damp cleansed skin morning and evening, then immediately seal in hydration with your Cereline moisturiser.",
+            "1. After cleansing, leave skin slightly damp. 2. Apply 2–3 drops across the face and neck and press gently until absorbed. 3. Seal in hydration immediately with a moisturizer. Suitable for AM & PM daily use.",
+          caution:
+            "For external use only. Patch test before first use. Avoid direct contact with eyes. Discontinue use if irritation occurs. Keep out of reach of children.",
+          storage:
+            "Store in a cool, dry place away from direct sunlight. Keep cap tightly sealed.",
           packagingLabel:
-            "30 ml UV-shield amber glass bottle with precision glass pipette, batch-dated and 100% vegan.",
+            "30 ml / 1.0 fl oz UV amber glass bottle · Batch: CB-HYA-001 · PAO: 12M · Shelf life 24 months · Recyclable glass & plastic-free FSC carton.",
           skinPromise:
-            "Instant, breathable hydration that layers cleanly beneath any serum, cream, or sunscreen."
+            "Three hyaluronic molecular weights plus Betaine, Trehalose, and 2% Vitamin B5 give instant breathable hydration beneath any cream or SPF.",
+          inciTable: [
+            { inci: "Aqua (Water)", pct: 83.1, role: "Water base / solvent" },
+            { inci: "Propanediol", pct: 5.0, role: "Humectant & slip enhancer" },
+            { inci: "Glycerin", pct: 4.0, role: "Primary humectant" },
+            { inci: "Panthenol", pct: 2.0, role: "Hero active (Vitamin B5 barrier repair)" },
+            { inci: "Betaine", pct: 1.5, role: "Moisture-binding osmolyte" },
+            { inci: "Hydrolyzed Hyaluronic Acid", pct: 1.2, role: "Low-MW Hyaluronic Acid (deep hydration)" },
+            { inci: "Trehalose", pct: 1.0, role: "Hydration & moisture lock" },
+            { inci: "Phenoxyethanol", pct: 0.7, role: "Preservative" },
+            { inci: "Sodium Hyaluronate", pct: 0.5, role: "Medium-MW Hyaluronic Acid (plumping)" },
+            { inci: "Sodium Acetylated Hyaluronate", pct: 0.3, role: "Surface-binding Hyaluronic Acid" },
+            { inci: "Xanthan Gum", pct: 0.25, role: "Texture stabilizer" },
+            { inci: "Allantoin", pct: 0.2, role: "Skin-soothing agent" },
+            { inci: "Ethylhexylglycerin", pct: 0.1, role: "Preservative booster" },
+            { inci: "Citric Acid", pct: 0.1, role: "pH adjuster" },
+            { inci: "Disodium EDTA", pct: 0.05, role: "Chelating agent" }
+          ]
         },
         {
           slug: "cereline-salicylic-serum",
-          name: "Cereline Salicylic Acid 2% Serum",
+          skuCode: "CB-SAL-001",
+          name: "Cereline 2% Salicylic Acid (BHA) Serum",
+          formulaTitle: "2% Salicylic Acid (BHA) Face Serum",
+          formulaSubtitle: "Water-Based Exfoliating Face Serum | Clear Skin, Honestly.",
           badge: "Clarifying",
           rating: 4.8,
           reviewsCount: 715,
-          shortDesc: "2% BHA with Green Tea extract to decongest blackheads, whiteheads and active breakouts.",
+          shortDesc: "Oil-soluble 2% Salicylic Acid (BHA) in a calm water base with 2% Green Tea Extract & Allantoin to decongest pores.",
           fullDesc:
-            "Targeted yet measured pore clarity. Our oil-soluble 2% Salicylic Acid (BHA) gently sweeps away trapped sebum and dead cells deep inside pores, cushioned with soothing Indian green tea antioxidants so breakouts calm down without flaky peeling.",
+            "A targeted, oil-soluble BHA exfoliating serum in a lightweight water base that gently clears clogged pores, lifts dead skin buildup, and smooths uneven texture for oily and blemish-prone skin.",
           price: 399,
           mrp: 499,
           size: "30 ml",
-          sizeLong: "30 ml / Amber Glass",
+          volumeMl: 30,
+          sizeLong: "30 ml / 1.0 fl oz · Amber Glass",
           sizes: [
             { label: "30 ml · Launch Offer", price: 399, mrp: 499 },
             { label: "30 ml · Standard MRP", price: 499, mrp: 499 }
           ],
           image: IMG_SALICYLIC,
-          ritualSlot: "Evening · Decongesting",
-          heroActive: "Salicylic Acid (BHA, 2%)",
-          supportingActives: "Green Tea Extract + Allantoin",
-          skinProfile: "Acne-prone, blackhead, oily & congested skin",
-          dailyRitual: "Evening routine, 3–5 nights weekly",
+          ritualSlot: "PM Only · Decongesting",
+          useSchedule: "PM Only",
+          heroActive: "2% Salicylic Acid (BHA)",
+          supportingActives: "2% Green Tea Leaf Extract + Panthenol (0.80%) + Allantoin",
+          skinProfile: "Oily, Congested & Acne-Prone Skin",
+          dailyRitual: "Evening (PM) only, starting 2–3 nights weekly on dry skin",
+          batchCode: "CB-SAL-001",
+          pao: "12M",
+          shelfLife: "24 months",
           concerns: ["Clarifying Blemishes", "Pores & Barrier"],
           keyIngredients: [
             {
-              name: "Salicylic Acid (2% BHA) — Hero Active",
-              detail: "Penetrates oil-lined pores to dissolve blackheads, whiteheads and congestion."
+              name: "2% Salicylic Acid (BHA) — Hero Active",
+              detail: "Penetrates deep into pores to dissolve excess sebum, blackheads, and buildup while helping prevent congestion."
             },
             {
-              name: "Assam Green Tea Polyphenols",
-              detail: "Calms redness around active spots and shields lipid balance."
+              name: "Camellia Sinensis (Green Tea) Leaf Extract (2.00%)",
+              detail: "Antioxidant and calming botanical extract that supports comfortable exfoliation."
             },
             {
-              name: "Allantoin",
-              detail: "Conditions skin so exfoliation feels smooth and comfortable."
+              name: "Panthenol (0.80%) & Allantoin (0.20%)",
+              detail: "Supports the skin barrier and comforts blemish-prone skin while Sodium Hydroxide adjusts pH (~3.5–4.0)."
             }
           ],
+          benefits: [
+            { title: "Deep Pore Cleansing", detail: "Oil-soluble BHA penetrates pores to help dissolve excess sebum, blackheads, and buildup." },
+            { title: "Smooths Bumpy Texture", detail: "Gently lifts dead skin cells for clearer, softer-feeling skin." },
+            { title: "Targets Congestion", detail: "Helps calm breakout-prone areas and prevent clogged pores from returning." },
+            { title: "Balanced Exfoliation", detail: "Infused with Green Tea Extract and Allantoin to keep skin comfortable while exfoliating." }
+          ],
+          ritualTips: [
+            { title: "Start Slow", detail: "Begin 2–3 nights a week and build up gradually as your skin adjusts—over-exfoliating can irritate your barrier." },
+            { title: "Keep Actives Simple", detail: "Avoid layering in the same evening with physical scrubs, strong retinoids, or other exfoliating acids." },
+            { title: "Follow With Comfort", detail: "Seal with a gentle, non-comedogenic moisturizer, and use soothing serums (Aloe or Hyaluronic Acid) on rest nights." },
+            { title: "Morning SPF Matters", detail: "Exfoliating acids can increase sun sensitivity—wear broad-spectrum sunscreen every morning." }
+          ],
           howToUse:
-            "In your evening routine, press 2–3 drops onto dry skin (or T-zone), follow with a light moisturiser, and wear sunscreen daily.",
+            "1. Use in the evening (PM) only on clean, completely dry skin. 2. Apply 2–3 drops evenly, avoiding the eye and lip contours. Start 2–3 nights per week and gradually build up as tolerated. 3. Follow with a gentle, non-comedogenic moisturizer.",
+          caution:
+            "For external use only. Perform a patch test before first use. Sunburn Alert: This product contains a beta-hydroxy acid (BHA) that may increase your skin's sensitivity to the sun; wear broad-spectrum sunscreen daily and limit sun exposure while using this product. Do not layer in the same routine with strong retinoids or other exfoliating acids. Avoid eyes, lips, and broken skin. Discontinue if irritation occurs. Keep out of reach of children.",
+          storage:
+            "Store in a cool, dry place away from direct sunlight and heat. Keep tightly closed.",
           packagingLabel:
-            "30 ml amber glass dropper bottle with clear pH & 2% active percentage printed on the front carton.",
+            "30 ml / 1.0 fl oz UV amber glass bottle · Batch: CB-SAL-001 · PAO: 12M · Shelf life 24 months · Targeted pH ~3.5–4.0.",
           skinPromise:
-            "Clarifies stubborn congestion thoughtfully without stripping your skin barrier."
+            "Clarifies stubborn congestion in a water-based BHA carrier (Cocamidopropyl Dimethylamine 4% + Green Tea 2%) without oily residue.",
+          inciTable: [
+            { inci: "Aqua (Water)", pct: 70.65, role: "Water base / solvent" },
+            { inci: "Propanediol", pct: 10.0, role: "Salicylic acid solvent & humectant" },
+            { inci: "Dimethyl Isosorbide", pct: 6.0, role: "Solvent & pore delivery carrier" },
+            { inci: "Cocamidopropyl Dimethylamine", pct: 4.0, role: "Water-soluble BHA solubilizer" },
+            { inci: "Glycerin", pct: 3.0, role: "Humectant (offsets dryness)" },
+            { inci: "Salicylic Acid", pct: 2.0, role: "Hero active (BHA exfoliant)" },
+            { inci: "Camellia Sinensis Leaf Extract", pct: 2.0, role: "Supporting active (antioxidant / calming)" },
+            { inci: "Panthenol", pct: 0.8, role: "Soothing / barrier support" },
+            { inci: "Phenoxyethanol", pct: 0.7, role: "Preservative" },
+            { inci: "Xanthan Gum", pct: 0.3, role: "Viscosity stabilizer" },
+            { inci: "Allantoin", pct: 0.2, role: "Calming agent" },
+            { inci: "Sodium Hydroxide", pct: 0.2, role: "pH adjuster (targets pH ~3.5–4.0)" },
+            { inci: "Ethylhexylglycerin", pct: 0.1, role: "Preservative booster" },
+            { inci: "Disodium EDTA", pct: 0.05, role: "Chelating agent" }
+          ]
         },
         {
           slug: "cereline-rice-water-serum",
-          name: "Cereline Rice Water Radiance Serum",
+          skuCode: "CB-RCE-001",
+          name: "Cereline Fermented Rice Water + Niacinamide Serum",
+          formulaTitle: "Fermented Rice Water + Niacinamide Face Serum",
+          formulaSubtitle: "Water-Based Glow Face Serum | Clear Skin, Honestly.",
           badge: "Glass-Skin Elixir",
           rating: 4.9,
           reviewsCount: 840,
-          shortDesc: "Fermented Rice Water with Alpha Arbutin & Niacinamide for luminous, porcelain smoothness.",
+          shortDesc: "30% Fermented Rice Water (Oryza Sativa) with 5% Niacinamide & 1% Alpha-Arbutin for luminous glass-skin clarity.",
           fullDesc:
-            "Inspired by timeless Asian and Indian rice-water beauty rituals, our milky botanical elixir pairs mineral-rich fermented rice extract with gentle brightening actives to smooth uneven skin texture, impart an instant lit-from-within sheen, and nurture barrier softness.",
+            "A feather-light botanical serum combining traditional rice water with modern clinical actives to brighten dull complexions, refine the look of pores, and deliver a smooth, dewy glass-skin finish.",
           price: 429,
           mrp: 529,
           size: "30 ml",
-          sizeLong: "30 ml / Amber Glass",
+          volumeMl: 30,
+          sizeLong: "30 ml / 1.0 fl oz · Amber Glass",
           sizes: [
             { label: "30 ml · Launch Offer", price: 429, mrp: 529 },
             { label: "30 ml · Standard MRP", price: 529, mrp: 529 }
           ],
           image: IMG_RICEWATER,
-          ritualSlot: "AM & PM · Luminosity",
-          heroActive: "Fermented Rice Water Filtrate (72%)",
-          supportingActives: "Niacinamide + Licorice Root",
-          skinProfile: "Dull, uneven texture & dry-combination skin",
-          dailyRitual: "Morning and evening for glass-skin bounce",
+          ritualSlot: "AM & PM · Glass-Skin Glow",
+          useSchedule: "AM & PM",
+          heroActive: "30% Fermented Rice Water (Oryza Sativa)",
+          supportingActives: "5% Niacinamide (B3) + 1% Alpha-Arbutin + Panthenol",
+          skinProfile: "Dull, Uneven & Normal-to-Combination Skin",
+          dailyRitual: "Press 2–3 drops AM & PM onto cleansed face before moisturizer",
+          batchCode: "CB-RCE-001",
+          pao: "12M",
+          shelfLife: "24 months",
           concerns: ["Dullness & Glow", "Deep Hydration", "First-Time Users"],
           keyIngredients: [
             {
-              name: "Fermented Rice Water Filtrate — Hero Active",
-              detail: "Rich in natural amino acids and inositol to soften texture and boost luminous clarity."
+              name: "30% Fermented Rice Water (Oryza Sativa) — Hero Active",
+              detail: "Rich in amino acids and antioxidants to soften rough skin texture and boost natural glass-skin radiance."
             },
             {
-              name: "Licorice Root Extract (Mulethi)",
-              detail: "Time-honoured Ayurvedic botanical that gently softens tan and blotchy patches."
+              name: "5% Niacinamide (Vitamin B3) — Hero Active",
+              detail: "Helps even out patchy skin tone, refine visible pores, and support everyday barrier health."
             },
             {
-              name: "Plant Squalane",
-              detail: "Silky, non-comedogenic emollient that leaves skin petal-smooth."
+              name: "1% Alpha-Arbutin & 1% Panthenol",
+              detail: "Brightening active paired with Vitamin B5 and Sodium Hyaluronate for silky hydration."
             }
           ],
+          benefits: [
+            { title: "Glass-Skin Radiance", detail: "Revives dull complexions for a dewy, naturally luminous glow." },
+            { title: "Refines Texture", detail: "Amino-acid-rich fermented rice extract softens rough patches and smooths skin feel." },
+            { title: "Balances Tone & Pores", detail: "5% Niacinamide helps even out patchy tone and minimize visible pores." },
+            { title: "Feather-Light Finish", detail: "Absorbs effortlessly with a silky, non-greasy feel ideal for everyday layering." }
+          ],
+          ritualTips: [
+            { title: "Press, Don't Rub", detail: "Warm 2–3 drops between clean fingertips and gently press into face and neck for better absorption and bounce." },
+            { title: "Layer for Extra Dew", detail: "On dry days, tap a second light layer over cheekbones and forehead before moisturizer for an added glow." },
+            { title: "Shield Your Glow", detail: "Follow with daily sunscreen during the day to prevent UV dullness from undoing your brightening progress." },
+            { title: "Gentle Cleansing First", detail: "Pair with a mild, pH-balanced cleanser so the fermented botanicals sink in evenly." }
+          ],
           howToUse:
-            "Press 3–4 milky drops gently into clean damp face and neck morning and evening before moisturiser.",
+            "1. After cleansing, dispense 2–3 drops onto fingertips or directly onto skin. 2. Gently pat over face and neck until fully absorbed. 3. Follow with moisturizer (and sunscreen during the day). Suitable for AM & PM daily use.",
+          caution:
+            "For external use only. Patch test before first use. Avoid direct contact with eyes. Because this formula contains natural botanical ferments, slight variations in color or scent are normal. Discontinue use if irritation occurs. Keep out of reach of children.",
+          storage:
+            "Store in a cool, dry place away from direct sunlight. Keep dropper tightly sealed after use.",
           packagingLabel:
-            "30 ml frosted amber glass bottle with gold collar dropper; cold-fermented and cruelty-free.",
+            "30 ml / 1.0 fl oz UV amber glass bottle · Batch: CB-RCE-001 · PAO: 12M · Shelf life 24 months · Natural ferment clarity.",
           skinPromise:
-            "Heritage rice-water calm elevated with modern stability for velvety morning luminance."
+            "Traditional fermented rice water meets 5% Niacinamide and 1% Alpha-Arbutin in a featherlight water-based drop.",
+          inciTable: [
+            { inci: "Aqua (Water)", pct: 50.8, role: "Water base / solvent" },
+            { inci: "Oryza Sativa (Rice) Ferment Filtrate", pct: 30.0, role: "Hero active (glow, texture, amino acids)" },
+            { inci: "Niacinamide", pct: 5.0, role: "Hero active (tone & pore refinement)" },
+            { inci: "Propanediol", pct: 4.0, role: "Humectant & skin feel enhancer" },
+            { inci: "Glycerin", pct: 3.5, role: "Humectant" },
+            { inci: "Butylene Glycol", pct: 3.0, role: "Moisture carrier & lightweight slip" },
+            { inci: "Alpha-Arbutin", pct: 1.0, role: "Supporting active (brightening)" },
+            { inci: "Panthenol", pct: 1.0, role: "Soothing & hydration" },
+            { inci: "Phenoxyethanol", pct: 0.7, role: "Preservative" },
+            { inci: "Xanthan Gum", pct: 0.3, role: "Texture stabilizer" },
+            { inci: "Allantoin", pct: 0.25, role: "Calming agent" },
+            { inci: "Sodium Hyaluronate", pct: 0.2, role: "Surface hydration" },
+            { inci: "Ethylhexylglycerin", pct: 0.1, role: "Preservative booster" },
+            { inci: "Citric Acid", pct: 0.1, role: "pH adjuster" },
+            { inci: "Disodium EDTA", pct: 0.05, role: "Chelating agent" }
+          ]
         },
         {
           slug: "cereline-aloe-vera-serum",
-          name: "Cereline Aloe Vera Soothing Face Serum",
+          skuCode: "CB-ALO-001",
+          name: "Cereline Pure Aloe Vera + Panthenol Serum",
+          formulaTitle: "Pure Aloe Vera + Panthenol Soothing Face Serum",
+          formulaSubtitle: "Water-Based Calming Face Serum | Clear Skin, Honestly.",
           badge: "Calm & Sensitive",
           rating: 4.9,
           reviewsCount: 790,
-          shortDesc: "Organic Indian Aloe Vera with Centella & Bisabolol to cool redness, sun-stress and sensitivity.",
+          shortDesc: "50% Aloe Vera Leaf Juice with 2% Panthenol (Vitamin B5) & 2.5% Centella Asiatica for instant cooling calm.",
           fullDesc:
-            "Pure botanical serenity bottled. Built around soothing high-purity Indian Aloe Vera juice, Centella Asiatica (Gotu Kola) and Cucumber distillate, this cooling emerald-tint serum calms post-sun warmth, irritation and over-exfoliated skin barriers on contact.",
+            "A cooling, ultra-gentle water-based serum designed to soothe visible redness, calm stressed or sun-exposed skin, and provide weightless everyday hydration for sensitive skin types.",
           price: 379,
           mrp: 479,
           size: "30 ml",
-          sizeLong: "30 ml / Amber Glass",
+          volumeMl: 30,
+          sizeLong: "30 ml / 1.0 fl oz · Amber Glass",
           sizes: [
             { label: "30 ml · Launch Offer", price: 379, mrp: 479 },
             { label: "30 ml · Standard MRP", price: 479, mrp: 479 }
           ],
           image: IMG_ALOE,
-          ritualSlot: "AM & PM · Soothing",
-          heroActive: "Pure Indian Aloe Vera (Barbadensis)",
-          supportingActives: "Centella Asiatica + Alpha-Bisabolol",
-          skinProfile: "Sensitive, reactive, sun-stressed & recovery skin",
-          dailyRitual: "Whenever skin craves cooling relief, AM or PM",
+          ritualSlot: "AM & PM · Cooling Relief",
+          useSchedule: "AM & PM",
+          heroActive: "50% Aloe Vera Leaf Juice (Aloe Barbadensis)",
+          supportingActives: "2% Panthenol (Vitamin B5) + 2.5% Centella Asiatica + Betaine",
+          skinProfile: "Sensitive, Redness-Prone & Stressed Skin",
+          dailyRitual: "Press 2–3 cooling drops AM & PM, including after sun exposure",
+          batchCode: "CB-ALO-001",
+          pao: "12M",
+          shelfLife: "24 months",
           concerns: ["Soothing Calm", "Deep Hydration", "First-Time Users"],
           keyIngredients: [
             {
-              name: "Organic Indian Aloe Vera — Hero Active",
-              detail: "Immediately cools surface warmth, calms visible redness and replenishes light water hydration."
+              name: "50% Aloe Vera Leaf Juice (Aloe Barbadensis) — Hero Active",
+              detail: "Our #1 formula base — delivers instant cooling hydration and calms irritated-feeling or sun-exposed skin on contact."
             },
             {
-              name: "Centella Asiatica (Gotu Kola)",
-              detail: "Supports gentle barrier repair for reactive or sensitised complexions."
+              name: "2% Panthenol (Vitamin B5) — Hero Active",
+              detail: "Helps replenish moisture, repair stress tightness, and support a resilient skin barrier."
             },
             {
-              name: "Chamomile Bisabolol",
-              detail: "Soothes tightness with zero essential-oil fragrance irritation."
+              name: "2.5% Centella Asiatica Extract & 1.5% Betaine",
+              detail: "Soothes visible redness and delivers weightless hydration with zero sticky residue."
             }
           ],
+          benefits: [
+            { title: "Instant Cooling Relief", detail: "Calms flushed, overheated, or sun-exposed skin on contact." },
+            { title: "Soothes Visible Redness", detail: "Pure Aloe Vera and Centella Asiatica comfort sensitive, reactive skin." },
+            { title: "Zero-Stick Hydration", detail: "Delivers fresh, water-light moisture that absorbs cleanly in seconds." },
+            { title: "Barrier Recovery", detail: "Vitamin B5 (Panthenol) helps replenish stressed skin and maintain daily comfort." }
+          ],
+          ritualTips: [
+            { title: "Cooling Boost", detail: "Store in a cool cabinet (do not freeze) for an extra-refreshing application after sun exposure or workouts." },
+            { title: "Active-Recovery Nights", detail: "Use on “rest days” between exfoliating or strong active treatments to keep your skin barrier calm." },
+            { title: "Skip Hot Water", detail: "Cleanse with cool or lukewarm water before applying to avoid triggering extra redness or dryness." },
+            { title: "Minimalist Reset", detail: "Whenever skin feels overwhelmed or irritated, stick to a gentle cleanser, this Aloe serum, a plain moisturizer, and SPF." }
+          ],
           howToUse:
-            "Press 3–5 cooling drops onto clean face and neck morning, night, or anytime after sun exposure.",
+            "1. Apply 2–3 drops onto clean skin (face and neck). 2. Gently press in until fully absorbed—zero sticky residue. 3. Follow with your daily moisturizer. Safe for AM & PM use, including after sun exposure.",
+          caution:
+            "For external use only. Perform a patch test before first use. Avoid direct contact with eyes. Discontinue use if redness or discomfort occurs. Keep out of reach of children.",
+          storage:
+            "Store in a cool, dry place away from direct sunlight. For an extra cooling sensation, store in a cool cabinet (do not freeze).",
           packagingLabel:
-            "30 ml UV-shield amber glass bottle, fragrance-free, alcohol-free, 100% vegan and dermatologically balanced.",
+            "30 ml / 1.0 fl oz UV amber glass bottle · Batch: CB-ALO-001 · PAO: 12M · Shelf life 24 months · Fragrance-free & alcohol-free.",
           skinPromise:
-            "Gentle enough for your most reactive days — pure cooling comfort with zero stickiness."
+            "Formulated with 50% Aloe Barbadensis Leaf Juice at the very top of the INCI list — pure cooling calm with zero stickiness.",
+          inciTable: [
+            { inci: "Aloe Barbadensis Leaf Juice", pct: 50.0, role: "Hero active & soothing botanical base" },
+            { inci: "Aqua (Water)", pct: 34.45, role: "Water base / solvent" },
+            { inci: "Glycerin", pct: 4.5, role: "Humectant" },
+            { inci: "Propanediol", pct: 3.5, role: "Humectant & non-sticky finish" },
+            { inci: "Centella Asiatica Extract", pct: 2.5, role: "Supporting active (calms redness)" },
+            { inci: "Panthenol", pct: 2.0, role: "Hero active (Vitamin B5 barrier care)" },
+            { inci: "Betaine", pct: 1.5, role: "Gentle hydration" },
+            { inci: "Phenoxyethanol", pct: 0.7, role: "Preservative" },
+            { inci: "Xanthan Gum", pct: 0.3, role: "Cooling gel-serum viscosity" },
+            { inci: "Allantoin", pct: 0.2, role: "Skin-calming agent" },
+            { inci: "Sodium Hyaluronate", pct: 0.15, role: "Moisture retention" },
+            { inci: "Ethylhexylglycerin", pct: 0.1, role: "Preservative booster" },
+            { inci: "Citric Acid", pct: 0.05, role: "pH adjuster" },
+            { inci: "Disodium EDTA", pct: 0.05, role: "Chelating agent" }
+          ]
         },
         {
           slug: "cereline-discovery-set",
+          skuCode: "CB-SET-001",
           name: "The Complete Six-Serum Discovery Pack (6 × 10 ml)",
+          formulaTitle: "Complete Six-Serum Apothecary Discovery Box (6 × 10 ml)",
+          formulaSubtitle: "Six Water-Based Discovery Drops | Clear Skin, Honestly.",
           badge: "6 × 10 ml Set",
           rating: 5.0,
           reviewsCount: 510,
-          shortDesc: "All six Cereline botanical serums in 10 ml UV amber glass bottles — Vitamin C, Niacinamide, Hyaluronic, Salicylic, Rice Water & Aloe Vera.",
+          shortDesc: "All six Cereline botanical serums in 10 ml UV amber glass bottles — 10% Vitamin C, 10% Niacinamide + 1% Zinc, 2% Hyaluronic + B5, 2% Salicylic BHA, 30% Rice Water & 50% Aloe Vera.",
           fullDesc:
-            "Experience the entire Cereline apothecary in one curated keepsake presentation box. Six 10 ml UV-shield amber glass dropper bottles — Vitamin C 10%, Niacinamide 5%, Hyaluronic Acid 2%, Salicylic Acid 2%, Rice Water Radiance, and Aloe Vera Soothing — crafted for morning-and-evening layering, travel, or thoughtful gifting.",
+            "Experience all six 100% transparent Cereline formulations in one keepsake presentation box: 10% Vitamin C + Vitamin E, 10% Niacinamide + 1% Zinc PCA, 2% Multi-Molecular Hyaluronic Acid + B5, 2% Salicylic Acid (BHA), 30% Fermented Rice Water + 5% Niacinamide, and 50% Aloe Vera + Panthenol.",
           price: 899,
           mrp: 1194,
           size: "6 × 10 ml",
-          sizeLong: "6 × 10 ml / Keepsake Box",
+          volumeMl: 60,
+          sizeLong: "6 × 10 ml (60 ml total) / Keepsake Box",
           sizes: [
             { label: "6 × 10 ml · Launch Pack", price: 899, mrp: 1194 },
             { label: "6 × 10 ml · Festive Gift Edition", price: 949, mrp: 1249 }
           ],
           image: IMG_DISCOVERY,
-          ritualSlot: "Complete AM & PM Ritual · 6 Bottles",
-          heroActive: "All 6 Actives (Vit C 10%, B3 5%, HA 2%, BHA 2%, Rice, Aloe)",
+          ritualSlot: "Complete AM & PM Ritual · 6 × 10 ml",
+          useSchedule: "AM & PM (Salicylic PM Only)",
+          heroActive: "All 6 Hero Actives (10% Vit C, 10% Niacinamide, 2% HA, 2% BHA, 30% Rice, 50% Aloe)",
           supportingActives: "6 × 10 ml UV Amber Glass Pipette Bottles",
-          skinProfile: "All skin types · Complete Routine, Travel & Gifting",
-          dailyRitual: "Rotate or layer AM & PM across all six formulas",
+          skinProfile: "All Skin Types · Complete Routine, Travel & Gifting",
+          dailyRitual: "Rotate or layer AM & PM across all six 100% transparent formulas",
+          batchCode: "CB-SET-001",
+          pao: "6M (Vit C) / 12M (5 SKUs)",
+          shelfLife: "12–24 months",
           concerns: ["Dullness & Glow", "Pores & Barrier", "Deep Hydration", "Clarifying Blemishes", "Soothing Calm", "First-Time Users"],
           keyIngredients: [
-            { name: "Vitamin C 10% (10 ml) & Rice Water Radiance (10 ml)", detail: "Brightens dullness, softens uneven tone and imparts a smooth glass-skin sheen." },
-            { name: "Niacinamide 5% (10 ml) & Salicylic Acid 2% (10 ml)", detail: "Refines visible pores, balances midday oil and clarifies stubborn congestion." },
-            { name: "Hyaluronic Acid 2% (10 ml) & Aloe Vera Soothing (10 ml)", detail: "Plumps dehydration and cools sun-heated or sensitised skin barriers." }
+            { name: "10% Vitamin C + E (10 ml) & 30% Rice Water + 5% B3 (10 ml)", detail: "Brightens dullness, targets uneven dark spots, and imparts smooth glass-skin luminosity." },
+            { name: "10% Niacinamide + 1% Zinc (10 ml) & 2% Salicylic BHA (10 ml)", detail: "Regulates surface oil, refines visible pores, and decongests stubborn blackheads." },
+            { name: "2% Multi-Molecular Hyaluronic + B5 (10 ml) & 50% Aloe Vera (10 ml)", detail: "Delivers multi-layer water hydration and instant cooling barrier recovery." }
+          ],
+          benefits: [
+            { title: "Full 6-Formula Wardrobe", detail: "Includes exact Master Formula Record ratios of all six water-based Cereline serums in 10 ml amber bottles." },
+            { title: "Morning-to-Night Coverage", detail: "Antioxidant brightness by morning (Vitamin C / Rice Water) and targeted clarity or rest-night soothing at PM." },
+            { title: "100% Label Honesty", detail: "Each bottle carries its SKU Batch Code, PAO period (6M Vitamin C / 12M rest), and care instructions." },
+            { title: "Travel & Patch-Test Ready", detail: "Ideal 60 ml cumulative volume for patch-testing every active before full 30 ml restocks." }
+          ],
+          ritualTips: [
+            { title: "AM & PM Separation", detail: "Keep 10% Vitamin C in the morning with SPF 30+; save 2% Salicylic Acid strictly for PM nights on dry skin." },
+            { title: "Never Over-Layer Acids", detail: "On PM Salicylic nights, skip strong extra exfoliants and cushion skin with 2% Hyaluronic or 50% Aloe Vera." },
+            { title: "Damp vs Dry Application", detail: "Apply 2% Hyaluronic on slightly damp skin; apply 10% Vitamin C and 2% Salicylic on completely dry skin." },
+            { title: "Cool, Dark Storage", detail: "Keep all amber dropper bottles tightly capped away from sunlight; Vitamin C may slightly deepen naturally over time." }
           ],
           howToUse:
-            "Pair 2–3 drops morning and evening according to your skin mood — brighteners (Vitamin C / Rice Water) by day, clarifiers (Salicylic / Niacinamide) by night, and Hydration / Aloe whenever your barrier craves cushion.",
+            "Apply 2–3 drops per routine step according to skin need: Vitamin C or Rice Water on AM mornings before SPF 30+; Niacinamide, Hyaluronic, or Aloe AM & PM; and Salicylic Acid 2% (BHA) PM only, 2–3 nights weekly.",
+          caution:
+            "For external use only. Patch test each serum on the inner forearm before full facial application. Use daily broad-spectrum SPF 30+ (Sunburn Alert applies to Salicylic Acid 2% BHA). Keep out of reach of children.",
+          storage:
+            "Store all six amber glass bottles upright in the keepsake carton away from heat and direct sunlight.",
           packagingLabel:
-            "Ivory-linen presentation box with forest-green insert housing six 10 ml UV-protective amber glass dropper bottles, batch-coded and 100% cruelty-free.",
+            "Ivory-linen presentation box with forest-green insert housing six 10 ml UV amber glass dropper bottles (60 ml total), Cruelty-Free, Fragrance-Free & Paraben-Free.",
           skinPromise:
-            "Every single Cereline launch serum in generous 10 ml bottles so you can build your personal Dinacharya ritual before committing to full 30 ml sizes."
+            "Every single Cereline formulation in honest 10 ml bottles so you can personalize your daily ritual from exact transparent percentages.",
+          inciTable: []
         }
       ];
 
       const CONCERNS = [
-        { name: "Dullness & Glow", sub: "Vitamin C · Rice Water", image: IMG_VITC },
-        { name: "Pores & Barrier", sub: "5% Niacinamide + Zinc", image: IMG_NIACINAMIDE },
-        { name: "Deep Hydration", sub: "2% Hyaluronic Acid", image: IMG_HYALURONIC },
-        { name: "Clarifying Blemishes", sub: "2% Salicylic BHA", image: IMG_SALICYLIC },
-        { name: "Soothing Calm", sub: "Aloe Vera · Gotu Kola", image: IMG_ALOE }
+        { name: "Dullness & Glow", sub: "10% Vitamin C · 30% Rice Water", image: IMG_VITC },
+        { name: "Pores & Barrier", sub: "10% Niacinamide + 1% Zinc", image: IMG_NIACINAMIDE },
+        { name: "Deep Hydration", sub: "2% Hyaluronic + B5", image: IMG_HYALURONIC },
+        { name: "Clarifying Blemishes", sub: "2% Salicylic BHA + Green Tea", image: IMG_SALICYLIC },
+        { name: "Soothing Calm", sub: "50% Aloe Vera + Centella", image: IMG_ALOE }
       ];
 
       const TESTIMONIALS = [
         {
-          quote: "“Cereline Vitamin C 10% absorbed in seconds with zero stickiness, and layering Hyaluronic Acid at night gave my skin a calm, even glow.”",
+          quote: "“Cereline 10% Vitamin C absorbed fast on dry skin with zero stickiness, and layering 2% Hyaluronic Acid over damp skin gave an effortless glow.”",
           name: "Aisha K.",
-          meta: "21 · New Delhi · Vitamin C & Hyaluronic",
+          meta: "21 · New Delhi · 10% Vitamin C & 2% Hyaluronic",
           avatar: IMG_RITUAL
         },
         {
-          quote: "“The 5% Niacinamide + Rice Water pair refined my T-zone pores and left my cheeks feeling like silk — even under humid Bengaluru sun.”",
+          quote: "“The 10% Niacinamide + 1% Zinc paired with Fermented Rice Water balanced T-zone shine and refined my pores without feeling heavy in humid Bengaluru.”",
           name: "Rohan M.",
-          meta: "26 · Bengaluru · Niacinamide & Rice Water",
+          meta: "26 · Bengaluru · 10% Niacinamide + Rice Water",
           avatar: IMG_NIACINAMIDE
         },
         {
-          quote: "“Salicylic 2% cleared stubborn chin congestion without flaking, while Aloe Vera Serum cools redness immediately after outdoor errands.”",
+          quote: "“2% Salicylic Acid (2–3 PM nights a week) cleared chin congestion cleanly, while 50% Aloe Vera + Panthenol cools sun redness on contact.”",
           name: "Meera S.",
-          meta: "24 · Pune · Salicylic & Aloe Vera",
+          meta: "24 · Pune · 2% Salicylic & 50% Aloe Vera",
           avatar: IMG_ALOE
         }
       ];
@@ -2141,7 +2623,140 @@
         checkoutPayment: "UPI Express",
         orderSearch: "",
         orderFilter: "all",
-        expandedReceiptId: null
+        expandedReceiptId: null,
+        aboutSku: "cereline-niacinamide-serum"
+      };
+
+      const getUnitSalePrice = (p, priceVal) => {
+        const ml = p.volumeMl || (p.slug === "cereline-discovery-set" ? 60 : 30);
+        return "₹" + (Number(priceVal) / ml).toFixed(2) + " / ml";
+      };
+
+      const renderLeftCartonPanel = (p) => `
+        <div class="carton-panel">
+          <p style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-gold-light)">Left Side Carton Panel · Clear Skin, Honestly.</p>
+          <h3 style="margin-top:8px;font-family:var(--font-serif);font-size:28px;font-weight:600;line-height:1.12;color:#FAF6EE">${p.formulaTitle || p.name}</h3>
+          <p style="margin-top:16px;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-gold-pale)">Key Benefits</p>
+          <ul class="carton-list">
+            ${(p.benefits || []).map((b) => `<li><strong>${b.title}:</strong> ${b.detail}</li>`).join("")}
+          </ul>
+          <p style="margin-top:20px;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-gold-pale)">Cereline Skin Ritual Tips</p>
+          <ul class="carton-list">
+            ${(p.ritualTips || []).map((t) => `<li><strong>${t.title}:</strong> ${t.detail}</li>`).join("")}
+          </ul>
+          <div class="carton-foot">
+            <span><strong>Best For:</strong> ${p.skinProfile}</span>
+            <span>·</span>
+            <span><strong>Use:</strong> ${p.useSchedule || p.ritualSlot}</span>
+          </div>
+        </div>
+      `;
+
+      const renderInciDossier = (p) => {
+        if (!p.inciTable || !p.inciTable.length) {
+          const singleSerums = PRODUCTS.slice(0, 6);
+          return `
+            <div class="inci-card">
+              <p class="eyebrow">All 6 Water-Based Formulas Inside</p>
+              <h3 style="margin-top:6px;font-family:var(--font-serif);font-size:30px;font-weight:600;line-height:1.1">6 × 10 ml 100% Transparent Formula Directory</h3>
+              <p style="margin-top:8px;font-size:14.5px;color:var(--color-muted);line-height:1.6">Every 10 ml bottle in the Discovery Pack carries the identical Master Formula Record (MFR) percentage breakdown of its full-size 30 ml counterpart.</p>
+              <div class="pack-matrix-grid">
+                ${singleSerums.map((s) => `
+                  <div class="pack-matrix-card">
+                    <span style="font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-amber-ink)">${s.batchCode} · PAO ${s.pao}</span>
+                    <h4 style="font-family:var(--font-serif);font-size:21px;font-weight:600;line-height:1.15">${s.formulaTitle}</h4>
+                    <p style="font-size:13px;color:var(--color-muted);line-height:1.5">${s.heroActive} · ${s.supportingActives}</p>
+                    <p style="font-size:12px;color:var(--color-ink-2)"><strong>Best For:</strong> ${s.skinProfile} (${s.useSchedule})</p>
+                    <a href="#/product/${s.slug}" class="btn btn-outline btn-sm" style="margin-top:auto;align-self:flex-start">View 100% INCI ${ICON_ARROW_R}</a>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        }
+        const totalPct = p.inciTable.reduce((sum, row) => sum + row.pct, 0).toFixed(2);
+        const rawString = p.inciTable.map((r) => `${r.inci} (${r.pct.toFixed(2)}%)`).join(", ") + ".";
+        return `
+          <div class="inci-card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+              <div>
+                <p class="eyebrow">100% Transparent Formula · Batch ${p.batchCode}</p>
+                <h3 style="margin-top:6px;font-family:var(--font-serif);font-size:30px;font-weight:600;line-height:1.1">100% INCI Ingredient Breakdown</h3>
+              </div>
+              <span class="unit-price-pill">PAO: ${p.pao} · ${p.shelfLife}</span>
+            </div>
+            <p style="margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--color-muted)"><strong>INGREDIENTS (100% Transparent Formula):</strong> ${rawString}</p>
+            <div class="inci-table-wrap">
+              <table class="inci-table" aria-label="100 percent INCI formula composition for ${p.name}">
+                <thead>
+                  <tr>
+                    <th>Ingredient (INCI)</th>
+                    <th>% (w/w)</th>
+                    <th>Formulation Function</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${p.inciTable.map((row) => `
+                    <tr>
+                      <td style="font-weight:500;color:var(--color-ink)">${row.inci}</td>
+                      <td class="inci-pct-cell">
+                        ${row.pct.toFixed(2)}%
+                        <div class="inci-bar-track"><div class="inci-bar-fill" style="width:${Math.max(4, Math.min(100, row.pct))}%"></div></div>
+                      </td>
+                      <td style="color:var(--color-muted)">${row.role}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td>Total Formula Composition</td>
+                    <td class="inci-pct-cell">${totalPct}%</td>
+                    <td>Complete Water-Based Serum</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        `;
+      };
+
+      const renderComplianceBlock = (p, activePrice, activeMrp) => {
+        const volLabel = p.slug === "cereline-discovery-set" ? "6 × 10 ml (60 ml total)" : SHARED_COMPLIANCE.netVolume;
+        const unitSale = getUnitSalePrice(p, activePrice);
+        const unitMrp = getUnitSalePrice(p, activeMrp);
+        return `
+          <div class="card-panel" style="margin-top:24px;padding:28px">
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+              <div>
+                <p class="eyebrow">Regulatory &amp; Packaging Disclosure</p>
+                <h3 style="margin-top:6px;font-family:var(--font-serif);font-size:28px;font-weight:600;line-height:1.1">Shared Brand &amp; Legal Metrology Compliance Block</h3>
+              </div>
+              <span class="unit-price-pill">Country of Origin: ${SHARED_COMPLIANCE.countryOfOrigin}</span>
+            </div>
+            <div class="compliance-grid">
+              <div class="compliance-cell">
+                <p class="compliance-label">Net Volume &amp; Unit Rate</p>
+                <p class="compliance-val"><strong>${volLabel}</strong><br />Offer: ${fmtPrice(activePrice)} (${unitSale})<br />M.R.P. ₹${activeMrp}.00 incl. of all taxes (${unitMrp})</p>
+              </div>
+              <div class="compliance-cell">
+                <p class="compliance-label">Traceability &amp; Shelf Life</p>
+                <p class="compliance-val">Batch No.: <strong>${p.batchCode}</strong><br />PAO: <strong>${p.pao}</strong> · Shelf Life: <strong>${p.shelfLife}</strong><br />Cosmetics Rules, 2020 &amp; Legal Metrology spec</p>
+              </div>
+              <div class="compliance-cell">
+                <p class="compliance-label">Consumer Care &amp; Origin</p>
+                <p class="compliance-val">Marketed by: <strong>Cereline Botanicals, India</strong><br />Email: ${SHARED_COMPLIANCE.careEmail}<br />Web: cereline-botanicals.vercel.app</p>
+              </div>
+            </div>
+            <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+              ${SHARED_COMPLIANCE.seals.map((s) => `<span class="soft-tag">${s}</span>`).join("")}
+              <span class="soft-tag">PAO: ${p.pao}</span>
+            </div>
+            <div style="margin-top:16px;display:grid;gap:10px;font-size:13.5px;line-height:1.55;color:var(--color-muted)">
+              <p><strong style="color:var(--color-ink)">${SHARED_COMPLIANCE.cartonGuidance.split(":")[0]}:</strong>${SHARED_COMPLIANCE.cartonGuidance.split(":").slice(1).join(":")}</p>
+              <p><strong style="color:var(--color-ink)">${SHARED_COMPLIANCE.bottleGuidance.split(":")[0]}:</strong>${SHARED_COMPLIANCE.bottleGuidance.split(":").slice(1).join(":")}</p>
+            </div>
+          </div>
+        `;
       };
 
       const persistCart = () => saveJSON("cereline_v2_cart", state.cart);
@@ -2613,7 +3228,7 @@
         const pack = PRODUCTS.find((p) => p.slug === "cereline-discovery-set");
         if (!pack) return "";
         const isWished = state.wishlist.includes(pack.slug);
-        const included = ["Vitamin C 10%", "Niacinamide 5%", "Hyaluronic 2%", "Salicylic 2%", "Rice Water", "Aloe Vera"];
+        const included = ["10% Vitamin C", "10% Niacinamide + Zinc", "2% Hyaluronic + B5", "2% Salicylic BHA", "30% Rice Water", "50% Aloe Vera"];
         return `
           <article class="discovery-banner">
             <div class="discovery-banner-media">
@@ -2671,15 +3286,16 @@
                       <h2 class="footer-col-h">Serums</h2>
                       <ul class="footer-col-list">
                         <li><a href="#/shop" class="footer-col-link">All Six Serums</a></li>
-                        <li><a href="#/product/cereline-vitamin-c-serum" class="footer-col-link">Vitamin C 10%</a></li>
-                        <li><a href="#/product/cereline-niacinamide-serum" class="footer-col-link">Niacinamide 5%</a></li>
-                        <li><a href="#/quiz" class="footer-col-link">Twacha Sutra</a></li>
+                        <li><a href="#/product/cereline-vitamin-c-serum" class="footer-col-link">10% Vitamin C</a></li>
+                        <li><a href="#/product/cereline-niacinamide-serum" class="footer-col-link">10% Niacinamide + Zinc</a></li>
+                        <li><a href="#/about" class="footer-col-link">100% INCI Formulas</a></li>
                       </ul>
                     </div>
                     <div>
                       <h2 class="footer-col-h">House</h2>
                       <ul class="footer-col-list">
                         <li><a href="#/about" class="footer-col-link">Our Story</a></li>
+                        <li><a href="#/quiz" class="footer-col-link">Twacha Sutra</a></li>
                         <li><a href="#/contact" class="footer-col-link">Contact Care</a></li>
                         <li><a href="#/orders" class="footer-col-link">Your Orders</a></li>
                       </ul>
@@ -2689,14 +3305,14 @@
                       <ul class="footer-col-list">
                         <li><a href="#/shop" class="footer-col-link">Cereline Official</a></li>
                         <li><a href="#/about" class="footer-col-link">Nykaa · Amazon · Flipkart</a></li>
-                        <li><a href="#/contact" class="footer-col-link">Ingredient Promise</a></li>
+                        <li><a href="#/contact" class="footer-col-link">Packaging &amp; Compliance</a></li>
                       </ul>
                     </div>
                   </div>
                 </div>
                 <div class="footer-bottom">
                   <p>© 2026 Cereline Botanicals India — Clear Skin, Honestly.</p>
-                  <p>care@cereline.in · Six Botanical Serums · 30 ml Amber Glass</p>
+                  <p>care@cerelinebotanicals.com · Country of Origin: India · 30 ml / 1.0 fl oz Amber Glass</p>
                 </div>
               </div>
             </div>
@@ -2739,7 +3355,7 @@
                 <span class="hero-pill-tag">✦ Cereline — Clear Skin, Honestly. · Six Botanical Serums</span>
                 <h1 id="hero-title" class="hero-title">Serene Radiance,<br /><em>Rooted in Truth.</em></h1>
                 <p class="hero-lead">
-                  Six focused, transparent 30 ml active serums — never fifty confusing steps. Explore <strong>Vitamin C 10%</strong>, <strong>Niacinamide 5%</strong>, <strong>Hyaluronic 2%</strong>, <strong>Salicylic 2%</strong>, <strong>Rice Water</strong>, and <strong>Aloe Vera</strong> in UV-shield amber glass.
+                  Six water-based 30 ml active serums with 100% INCI &amp; % (w/w) formula disclosure. Explore <strong>10% Vitamin C</strong>, <strong>10% Niacinamide + 1% Zinc</strong>, <strong>2% Hyaluronic + B5</strong>, <strong>2% Salicylic BHA</strong>, <strong>30% Rice Water</strong>, and <strong>50% Aloe Vera</strong> in UV-shield amber glass.
                 </p>
 
                 <div class="hero-cta-row">
@@ -2864,10 +3480,10 @@
 
           <section class="container-main section-gap">
             <ul class="values-grid">
-              <li class="value-card"><span class="value-num">01</span><h3 class="value-title">Honest Disclosure</h3><p class="value-desc">Full botanical list, exact active percentages, and batch freshness printed on every carton.</p></li>
-              <li class="value-card"><span class="value-num">02</span><h3 class="value-title">Focused Six-Serum Lineup</h3><p class="value-desc">Six purpose-built formulas instead of an overwhelming shelf of redundant steps.</p></li>
-              <li class="value-card"><span class="value-num">03</span><h3 class="value-title">Honest Fair Luxury</h3><p class="value-desc">Pharmaceutical-grade amber glass &amp; clinical actives starting at ₹379 without inflated markups.</p></li>
-              <li class="value-card"><span class="value-num">04</span><h3 class="value-title">Conscious Craft</h3><p class="value-desc">Recyclable UV-shield amber glass, plastic-free FSC carton, 100% vegan &amp; cruelty-free.</p></li>
+              <li class="value-card"><span class="value-num">01</span><h3 class="value-title">100% Formula Transparency</h3><p class="value-desc">Every INCI ingredient, exact % (w/w) composition, PAO, and batch reference disclosed openly on every serum page.</p></li>
+              <li class="value-card"><span class="value-num">02</span><h3 class="value-title">Focused Six-Serum Lineup</h3><p class="value-desc">Six water-based 30 ml formulas calibrated to work together without redundant clutter.</p></li>
+              <li class="value-card"><span class="value-num">03</span><h3 class="value-title">Honest Fair Luxury</h3><p class="value-desc">UV-protective amber glass &amp; clinical actives starting at ₹379 (₹12.63/ml) with zero inflated markups.</p></li>
+              <li class="value-card"><span class="value-num">04</span><h3 class="value-title">Cruelty &amp; Fragrance Free</h3><p class="value-desc">100% Cruelty-Free, Fragrance-Free, Paraben-Free, and sealed in recyclable UV glass cartons.</p></li>
             </ul>
           </section>
 
@@ -2900,7 +3516,7 @@
       function renderShop() {
         const f = state.shopFilters;
         const list = PRODUCTS.filter((p) => {
-          const matchQ = !f.q || (p.name + " " + p.shortDesc + " " + p.fullDesc).toLowerCase().includes(f.q.toLowerCase());
+          const matchQ = !f.q || (p.name + " " + (p.formulaTitle || "") + " " + p.shortDesc + " " + p.fullDesc + " " + p.heroActive).toLowerCase().includes(f.q.toLowerCase());
           const matchCon = !f.concern || p.concerns.includes(f.concern);
           return matchQ && matchCon;
         });
@@ -2920,7 +3536,7 @@
               <div class="filter-top-row">
                 <div class="search-box">
                   ${ICON_SEARCH}
-                  <input id="shop-search" type="search" value="${f.q.replace(/"/g, "&quot;")}" placeholder="Search Vitamin C, Niacinamide, Hyaluronic, Salicylic, Rice Water, 10 ml Pack..." class="field-input" />
+                  <input id="shop-search" type="search" value="${f.q.replace(/"/g, "&quot;")}" placeholder="Search 10% Vitamin C, 10% Niacinamide + Zinc, Hyaluronic, Salicylic, Rice Water, Aloe Vera, 10 ml Pack..." class="field-input" />
                 </div>
                 <a href="#/quiz" class="btn btn-dark btn-md">Begin Twacha Sutra →</a>
               </div>
@@ -2946,15 +3562,25 @@
         const related = PRODUCTS.filter((x) => x.slug !== p.slug).slice(0, 3);
         const userReviews = state.reviews[p.slug] || [];
         const allReviews = [...userReviews, ...DEFAULT_REVIEWS];
+        const unitSale = getUnitSalePrice(p, sizeObj.price);
 
         const accs = [
           {
             title: "Key actives & calibration",
             body: `<div style="display:flex;flex-direction:column;gap:14px">${p.keyIngredients.map((i) => `<div><p style="font-weight:500;color:var(--color-ink)">${i.name}</p><p>${i.detail}</p></div>`).join("")}</div>`
           },
-          { title: "Application ritual", body: `<p>${p.howToUse}</p>` },
-          { title: "Amber bottle & transparent label", body: `<p>${p.packagingLabel}</p>` },
-          { title: "The Cereline skin promise", body: `<p>${p.skinPromise}</p>` }
+          {
+            title: "How to use & Cereline Skin Ritual Tips",
+            body: `<p style="margin-bottom:12px">${p.howToUse}</p><ul style="display:flex;flex-direction:column;gap:8px;padding-left:18px">${(p.ritualTips || []).map((t) => `<li><strong style="color:var(--color-ink)">${t.title}:</strong> ${t.detail}</li>`).join("")}</ul>`
+          },
+          {
+            title: "Caution & storage instructions",
+            body: `<p style="margin-bottom:10px"><strong style="color:var(--color-ink)">Caution:</strong> ${p.caution}</p><p><strong style="color:var(--color-ink)">Storage:</strong> ${p.storage}</p>`
+          },
+          {
+            title: "Amber bottle, outer carton & Cereline skin promise",
+            body: `<p style="margin-bottom:10px">${p.packagingLabel}</p><p style="margin-bottom:10px">${p.skinPromise}</p><p style="font-size:13px">${SHARED_COMPLIANCE.cartonGuidance}</p>`
+          }
         ];
 
         return `
@@ -2973,8 +3599,8 @@
               </div>
 
               <div>
-                <p style="font-size:13px;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-amber-ink);font-weight:600">${p.ritualSlot || "Leave-On Botanical Elixir · All Skin Types"}</p>
-                <h1 class="pdp-title">${p.name}</h1>
+                <p style="font-size:13px;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-amber-ink);font-weight:600">${p.formulaSubtitle || p.ritualSlot}</p>
+                <h1 class="pdp-title">${p.formulaTitle || p.name}</h1>
                 <div class="rating-row" style="margin-top:12px">
                   ${STARS_5(15)}
                   <span>${p.rating} from ${p.reviewsCount.toLocaleString("en-IN")} reviews</span>
@@ -2996,7 +3622,8 @@
                 <div class="pdp-price-row">
                   <span class="pdp-price">${fmtPrice(sizeObj.price)}</span>
                   ${sizeObj.mrp > sizeObj.price ? `<span class="mrp-strike" style="font-size:18px">${fmtPrice(sizeObj.mrp)}</span>` : ""}
-                  <span style="font-size:14px;color:var(--color-muted)">Inclusive of all taxes · Complimentary Routine Card</span>
+                  <span class="unit-price-pill">Unit Rate: ${unitSale}</span>
+                  <span style="font-size:14px;color:var(--color-muted)">Incl. of all taxes</span>
                 </div>
 
                 <div class="pdp-buy-row">
@@ -3014,16 +3641,24 @@
                 </div>
 
                 <div class="trust-strip">
-                  <div class="trust-pill">${p.slug === "cereline-discovery-set" ? "6 × 10 ml UV Amber Glass" : "30 ml UV Amber Glass"}</div>
-                  <div class="trust-pill">Free Routine Card</div>
-                  <div class="trust-pill">Vegan &amp; Cruelty-Free</div>
+                  <div class="trust-pill">${p.slug === "cereline-discovery-set" ? "6 × 10 ml UV Amber Glass" : "30 ml / 1.0 fl oz Glass"}</div>
+                  <div class="trust-pill">Cruelty &amp; Fragrance Free</div>
+                  <div class="trust-pill">Paraben-Free · PAO ${p.pao}</div>
+                </div>
+
+                <div class="trace-strip">
+                  <span><strong>Batch No.:</strong> ${p.batchCode}</span>
+                  <span>·</span>
+                  <span><strong>PAO:</strong> ${p.pao}</span>
+                  <span>·</span>
+                  <span><strong>Shelf Life:</strong> ${p.shelfLife}</span>
                 </div>
 
                 <table class="spec-table" aria-label="Product specification">
                   <tr><td>Hero Ingredient</td><td>${p.heroActive}</td></tr>
                   <tr><td>Supporting Actives</td><td>${p.supportingActives}</td></tr>
-                  <tr><td>Skin Profile</td><td>${p.skinProfile}</td></tr>
-                  <tr><td>Daily Ritual</td><td>${p.dailyRitual}</td></tr>
+                  <tr><td>Best For</td><td>${p.skinProfile}</td></tr>
+                  <tr><td>Use Schedule</td><td>${p.useSchedule || p.dailyRitual}</td></tr>
                 </table>
 
                 <div class="accordion-list">
@@ -3039,6 +3674,18 @@
                 </div>
               </div>
             </div>
+
+            <section class="section-gap">
+              <div>
+                <p class="eyebrow">Packaging Label &amp; Formulation Dossier</p>
+                <h2 class="section-h2">Back &amp; Left-Side Label Transparency</h2>
+              </div>
+              <div class="dossier-split">
+                ${renderLeftCartonPanel(p)}
+                ${renderInciDossier(p)}
+              </div>
+              ${renderComplianceBlock(p, sizeObj.price, sizeObj.mrp)}
+            </section>
 
             <section class="section-gap">
               <div class="section-head-row">
@@ -3235,6 +3882,9 @@
       }
 
       function renderAbout() {
+        const singleSerums = PRODUCTS.slice(0, 6);
+        const activeFormula = singleSerums.find((s) => s.slug === state.aboutSku) || singleSerums[0];
+
         return `
           <div class="subpage-header-wrap">${renderHeader("about")}</div>
           <main class="container-main">
@@ -3242,7 +3892,7 @@
               <div style="position:relative;z-index:2">
                 <p style="font-size:13px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-gold-pale);font-weight:500">The House of Cereline</p>
                 <h1 style="margin-top:12px;font-family:var(--font-serif);font-size:48px;font-weight:500;line-height:1.02">Serene clarity, bottled honestly.</h1>
-                <p style="margin-top:18px;font-size:16px;line-height:1.65;color:rgba(250,246,238,0.9)">Born from the calm stillness of Indian self-care and modern active transparency, Cereline brings together six dedicated 30 ml face serums — Vitamin C, Niacinamide, Hyaluronic Acid, Salicylic Acid, Rice Water, and Aloe Vera — at an honest everyday price.</p>
+                <p style="margin-top:18px;font-size:16px;line-height:1.65;color:rgba(250,246,238,0.9)">Born from the calm stillness of Indian self-care and complete Master Formula Record (MFR) transparency, Cereline brings together six water-based 30 ml face serums — 10% Niacinamide + 1% Zinc, 10% Vitamin C + E, 2% Hyaluronic Acid + B5, 2% Salicylic BHA, 30% Fermented Rice Water, and 50% Aloe Vera + Panthenol.</p>
                 <a href="#/shop" class="btn btn-white btn-md" style="margin-top:24px">Explore All 6 Serums ${ICON_ARROW_R}</a>
               </div>
               <div class="about-hero-img" style="position:relative;z-index:2">
@@ -3251,18 +3901,38 @@
             </section>
 
             <section class="stats-3">
-              <div class="stat-card"><p class="stat-big">06</p><p class="stat-label">dedicated botanical &amp; clinical launch serums</p></div>
-              <div class="stat-card"><p class="stat-big">₹379+</p><p class="stat-label">launch pricing with zero inflated markups</p></div>
-              <div class="stat-card"><p class="stat-big">30 ml</p><p class="stat-label">UV-protective amber glass dropper bottles</p></div>
+              <div class="stat-card"><p class="stat-big">06</p><p class="stat-label">water-based botanical &amp; clinical launch serums</p></div>
+              <div class="stat-card"><p class="stat-big">100%</p><p class="stat-label">w/w INCI percentage transparency on every formula</p></div>
+              <div class="stat-card"><p class="stat-big">30 ml</p><p class="stat-label">UV amber glass (1.0 fl oz) · Country of Origin: India</p></div>
             </section>
 
             <section class="section-gap">
               <ul class="values-grid">
-                <li class="value-card"><span class="value-num">01</span><h3 class="value-title">Full-Label Honesty</h3><p class="value-desc">Every active ingredient and exact percentage appears on the front—zero hidden fillers.</p></li>
-                <li class="value-card"><span class="value-num">02</span><h3 class="value-title">Amber UV Glass</h3><p class="value-desc">Pharmaceutical-grade dark glass preserves Vitamin C potency and recycles cleanly.</p></li>
-                <li class="value-card"><span class="value-num">03</span><h3 class="value-title">Cruelty-Free &amp; Vegan</h3><p class="value-desc">Never tested on animals and free from parabens, mineral oil, and harsh dyes.</p></li>
-                <li class="value-card"><span class="value-num">04</span><h3 class="value-title">Pan-India Access</h3><p class="value-desc">Available directly through our atelier as well as Nykaa, Amazon, and Flipkart.</p></li>
+                <li class="value-card"><span class="value-num">01</span><h3 class="value-title">Full-Label Honesty</h3><p class="value-desc">Every active ingredient, exact % w/w composition, PAO, and batch traceability disclosed openly.</p></li>
+                <li class="value-card"><span class="value-num">02</span><h3 class="value-title">Amber UV Glass</h3><p class="value-desc">Pharmaceutical-grade dark glass preserves Vitamin C potency (6M PAO) and recycles cleanly.</p></li>
+                <li class="value-card"><span class="value-num">03</span><h3 class="value-title">Clean Packaging Standard</h3><p class="value-desc">Cruelty-Free, Fragrance-Free, Paraben-Free, and compliant with Cosmetics Rules, 2020 &amp; Legal Metrology.</p></li>
+                <li class="value-card"><span class="value-num">04</span><h3 class="value-title">Pan-India Access</h3><p class="value-desc">Available at cereline-botanicals.vercel.app as well as Nykaa, Amazon, and Flipkart.</p></li>
               </ul>
+            </section>
+
+            <section class="section-gap">
+              <div>
+                <p class="eyebrow">Packaging &amp; Formulation Specification · All 6 SKUs</p>
+                <h2 class="section-h2">100% Ingredient &amp; Label Directory</h2>
+                <p style="margin-top:8px;max-width:720px;font-size:15px;color:var(--color-muted);line-height:1.6">Select any Cereline formulation below to inspect its exact Back Label INCI table (% w/w totaling 100.00%), Left Side Panel Key Benefits, Cereline Skin Ritual Tips, and regulatory compliance details.</p>
+              </div>
+              <div class="formula-tabs" role="tablist" aria-label="Select serum formula">
+                ${singleSerums.map((s) => `
+                  <button type="button" role="tab" aria-selected="${s.slug === activeFormula.slug}" data-about-sku="${s.slug}" class="formula-tab-btn ${s.slug === activeFormula.slug ? "active" : ""}">
+                    ${s.batchCode} · ${s.formulaTitle.replace(" Face Serum", "")}
+                  </button>
+                `).join("")}
+              </div>
+              <div class="dossier-split">
+                ${renderLeftCartonPanel(activeFormula)}
+                ${renderInciDossier(activeFormula)}
+              </div>
+              ${renderComplianceBlock(activeFormula, activeFormula.price, activeFormula.mrp)}
             </section>
           </main>
           ${renderFooter()}
@@ -3272,24 +3942,24 @@
       function renderContact() {
         const faqs = [
           {
-            q: "How do I layer Vitamin C, Niacinamide, and Salicylic Acid?",
-            a: "Keep it calm and uncluttered: press Vitamin C 10% or Hyaluronic 2% in the morning before moisturiser and sunscreen, and alternate Niacinamide 5% or Salicylic Acid 2% (3–5 nights weekly) in your evening routine. Rice Water and Aloe Vera layer smoothly AM or PM."
+            q: "How do I layer 10% Vitamin C, 10% Niacinamide + Zinc, and 2% Salicylic Acid?",
+            a: "Keep it calm and uncluttered: apply 10% Vitamin C onto clean, dry skin in the morning before moisturizer and SPF 30+. Use 10% Niacinamide + 1% Zinc AM and/or PM, and keep 2% Salicylic Acid (BHA) for PM only (2–3 nights weekly) without layering strong retinoids or other exfoliating acids in the same evening."
           },
           {
             q: "Which serum should sensitive or first-time skin start with?",
-            a: "Begin with Aloe Vera Soothing Face Serum or Hyaluronic Acid 2% for instant barrier hydration, or choose our gentle 10% Vitamin C / 5% Niacinamide. We recommend patch-testing behind the ear for 24 hours before full facial application."
+            a: "Begin with 50% Aloe Vera + Panthenol Soothing Serum or 2% Hyaluronic Acid + Vitamin B5 for instant barrier hydration, or choose our gentle 10% 3-O-Ethyl Ascorbic Acid Vitamin C. Perform a forearm patch test before first use."
           },
           {
-            q: "Where can I purchase authentic Cereline serums?",
-            a: "Order directly from our official website with complimentary pan-India shipping above ₹499, or find our six launch serums on Nykaa, Amazon, and Flipkart."
+            q: "What are your PAO & shelf life standards for each bottle?",
+            a: "Our 10% Vitamin C serum carries a 6M Period After Opening (PAO) and 12–18 month shelf life to guarantee antioxidant freshness, while our other five serums (Niacinamide, Hyaluronic, Salicylic, Rice Water, Aloe Vera) carry a 12M PAO and 24-month standard shelf life."
           },
           {
-            q: "How are Cereline 30 ml bottles packaged and recycled?",
-            a: "Every formula sits inside a UV-protective 30 ml amber glass dropper bottle enclosed in a plastic-free FSC paperboard carton with full percentage disclosure, batch code, and MRP details."
+            q: "How are Cereline 30 ml cartons & bottles labeled?",
+            a: "Every SKU follows Cosmetics Rules, 2020 & Legal Metrology specs: outer cartons print full 100% INCI w/w percentages, key actives, cautions, storage, MRP (₹479–₹529), and unit sale price per ml, while the 30 ml UV amber glass bottle carries compact directions, batch code, and consumer care."
           },
           {
             q: "Do I need sunscreen when using Cereline serums?",
-            a: "Yes — broad-spectrum morning sunscreen protects fresh brightness from Vitamin C and Rice Water and shields skin whenever you exfoliate with Salicylic Acid 2%."
+            a: "Yes — wear broad-spectrum SPF 30+ every morning alongside 10% Vitamin C and Fermented Rice Water, and daily whenever exfoliating at night with 2% Salicylic Acid (Sunburn Alert applies to BHA exfoliants)."
           }
         ];
         return `
@@ -3306,7 +3976,7 @@
                   <span class="contact-reply-badge"><span class="contact-reply-dot"></span> Replies within 1 business day</span>
                   <div>
                     <h2 style="font-family:var(--font-serif);font-size:40px;font-weight:500;line-height:1.04">We read every note personally.</h2>
-                    <p style="margin-top:14px;font-size:16px;line-height:1.62;color:rgba(250,246,238,0.9)">Unsure whether to start with Vitamin C 10%, Niacinamide 5%, Hyaluronic 2%, Salicylic 2%, Rice Water, or Aloe Vera? Tell our specialists about your skin type and daily routine.</p>
+                    <p style="margin-top:14px;font-size:16px;line-height:1.62;color:rgba(250,246,238,0.9)">Unsure whether to start with 10% Vitamin C, 10% Niacinamide + 1% Zinc, 2% Hyaluronic + B5, 2% Salicylic BHA, 30% Rice Water, or 50% Aloe Vera? Tell our specialists about your skin type and daily routine.</p>
                   </div>
                   <div style="display:flex;flex-wrap:wrap;gap:10px;padding-top:4px">
                     <a href="#/quiz" class="btn btn-white btn-md">Begin Twacha Sutra ${ICON_ARROW_R}</a>
@@ -3319,7 +3989,7 @@
                   <div class="contact-channel-row">
                     <div>
                       <p style="color:var(--color-muted);font-size:13px">Care Email</p>
-                      <p style="font-weight:500">care@cereline.in</p>
+                      <p style="font-weight:500">care@cerelinebotanicals.com</p>
                     </div>
                     <button type="button" id="copy-care-email" class="copy-chip">Copy Email</button>
                   </div>
@@ -3851,10 +4521,16 @@
 
         document.getElementById("copy-care-email")?.addEventListener("click", () => {
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText("care@cereline.in").catch(() => {});
+            navigator.clipboard.writeText("care@cerelinebotanicals.com").catch(() => {});
           }
-          showToast("Copied care@cereline.in");
+          showToast("Copied care@cerelinebotanicals.com");
         });
+        document.querySelectorAll("[data-about-sku]").forEach((b) =>
+          b.addEventListener("click", () => {
+            state.aboutSku = b.dataset.aboutSku;
+            render();
+          })
+        );
         document.getElementById("contact-form")?.addEventListener("submit", (e) => {
           e.preventDefault();
           const st = document.getElementById("contact-status");
