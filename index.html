@@ -70,6 +70,7 @@
       color-scheme: light;
       scroll-behavior: smooth;
       -webkit-text-size-adjust: 100%;
+      overflow-x: clip;
     }
 
     body {
@@ -102,7 +103,7 @@
       overflow: hidden;
     }
 
-    .page-shell { padding: 16px 12px 24px; }
+    .page-shell { padding: 14px 10px 24px; overflow-x: clip; }
     @media (min-width: 640px) { .page-shell { padding: 24px 20px 32px; } }
     @media (min-width: 1024px) { .page-shell { padding: 24px 24px 40px; } }
 
@@ -563,11 +564,13 @@
       .hero-cards-row {
         display: flex;
         overflow-x: auto;
-        padding-bottom: 6px;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding: 4px 2px 10px;
         scrollbar-width: none;
       }
       .hero-cards-row::-webkit-scrollbar { display: none; }
-      .hero-mini-slot { width: 220px; flex-shrink: 0; }
+      .hero-mini-slot { width: min(296px, 82vw); scroll-snap-align: start; flex-shrink: 0; }
     }
 
     .hero-mini-card {
@@ -1438,11 +1441,20 @@
     }
     .dossier-split {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 20px;
       align-items: start;
       margin-top: 28px;
     }
-    @media (min-width: 1024px) { .dossier-split { grid-template-columns: 0.92fr 1.08fr; } }
+    .dossier-split > *,
+    .pdp-grid > *,
+    .quiz-grid > *,
+    .contact-grid > *,
+    .footer-grid > *,
+    .split-ritual > *,
+    .compliance-grid > *,
+    .pack-matrix-grid > * { min-width: 0; }
+    @media (min-width: 1024px) { .dossier-split { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); } }
     .carton-panel {
       border-radius: var(--radius-card);
       background: linear-gradient(155deg, #10241A 0%, #173326 65%, #1D3E2E 100%);
@@ -1450,6 +1462,7 @@
       color: #FAF6EE;
       padding: 32px;
       box-shadow: var(--shadow-card);
+      max-width: 100%;
     }
     .carton-list {
       margin-top: 14px;
@@ -1490,10 +1503,13 @@
       border: 1px solid rgba(196, 154, 69, 0.3);
       padding: 28px;
       box-shadow: var(--shadow-card);
+      max-width: 100%;
     }
     .inci-table-wrap {
       margin-top: 18px;
+      max-width: 100%;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       border: 1px solid var(--color-line);
       border-radius: 18px;
       background: #FFFFFF;
@@ -1609,47 +1625,77 @@
       gap: 8px;
     }
 
-    /* Cultural Mughal Jharokha Sanctuary Entrance Portal */
-    body.intro-locked { overflow: hidden; }
+    /* Cultural Mughal Jharokha Sanctuary Entrance Portal (Desktop & Mobile) */
+    body.intro-locked { overflow: hidden; height: 100vh; height: 100dvh; }
     .intro-portal {
       position: fixed;
       inset: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
       z-index: 95;
       display: grid;
       place-items: center;
-      padding: 20px 20px 84px;
+      padding: max(20px, env(safe-area-inset-top)) 16px calc(86px + env(safe-area-inset-bottom));
+      perspective: 1400px;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
       background:
-        radial-gradient(circle at 50% 45%, #1D402E 0%, #0E2318 54%, #06120B 100%);
+        radial-gradient(circle at 50% 44%, rgba(23, 51, 38, 0.94) 0%, rgba(12, 31, 21, 0.96) 52%, rgba(5, 16, 10, 0.985) 100%);
       overflow: hidden;
       will-change: opacity;
     }
     .intro-portal.is-hidden { display: none; }
+    .intro-skip-btn {
+      position: fixed;
+      top: max(16px, env(safe-area-inset-top));
+      right: max(16px, env(safe-area-inset-right));
+      z-index: 10;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(223, 186, 107, 0.45);
+      background: rgba(11, 28, 19, 0.72);
+      backdrop-filter: blur(8px);
+      color: var(--color-gold-pale);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .intro-skip-btn:hover { background: var(--color-gold-pale); color: var(--color-hero-deep); border-color: var(--color-gold-pale); }
     .intro-lattice {
       position: absolute;
-      inset: -14%;
+      inset: -16%;
       pointer-events: none;
-      opacity: 0.38;
+      opacity: 0.42;
       background-image:
+        radial-gradient(circle at 50% 50%, rgba(223, 186, 107, 0.14) 1px, transparent 1px),
         linear-gradient(135deg, rgba(223, 186, 107, 0.08) 25%, transparent 25%),
         linear-gradient(225deg, rgba(223, 186, 107, 0.08) 25%, transparent 25%),
         linear-gradient(45deg, rgba(223, 186, 107, 0.05) 25%, transparent 25%);
-      background-size: 64px 64px;
+      background-size: 58px 58px;
       will-change: transform, opacity;
     }
     .intro-aura {
       position: absolute;
-      width: min(680px, 95vw);
-      height: min(680px, 95vw);
+      width: min(720px, 98vw);
+      height: min(720px, 98vw);
       border-radius: 50%;
       pointer-events: none;
-      background: radial-gradient(circle, rgba(223, 186, 107, 0.24) 0%, rgba(196, 154, 69, 0.07) 44%, transparent 72%);
-      filter: blur(14px);
+      background: radial-gradient(circle, rgba(223, 186, 107, 0.28) 0%, rgba(196, 154, 69, 0.09) 42%, transparent 72%);
+      filter: blur(16px);
       will-change: transform, opacity;
-      animation: introAuraPulse 5.5s ease-in-out infinite;
+      animation: introAuraPulse 5.2s ease-in-out infinite;
     }
     @keyframes introAuraPulse {
-      0%, 100% { transform: scale(0.95); opacity: 0.8; }
-      50% { transform: scale(1.06); opacity: 1; }
+      0%, 100% { transform: scale(0.94); opacity: 0.78; }
+      50% { transform: scale(1.08); opacity: 1; }
     }
     .intro-depth-layer {
       position: absolute;
@@ -1662,35 +1708,41 @@
     }
     .intro-outer-frame {
       position: absolute;
-      inset: 20px;
-      border: 1px solid rgba(223, 186, 107, 0.24);
-      border-radius: 28px;
+      inset: 14px;
+      border: 1px solid rgba(223, 186, 107, 0.28);
+      border-radius: 26px;
       pointer-events: none;
     }
+    @media (min-width: 640px) { .intro-outer-frame { inset: 22px; border-radius: 30px; } }
     .intro-outer-frame::before {
       content: "";
       position: absolute;
-      inset: 8px;
+      inset: 7px;
       border: 1px solid rgba(223, 186, 107, 0.14);
-      border-radius: 22px;
+      border-radius: 20px;
     }
     .intro-mandala-svg {
-      width: min(760px, 96vw);
-      height: min(760px, 96vw);
-      opacity: 0.28;
-      animation: introMandalaSpin 65s linear infinite;
+      position: absolute;
+      width: min(780px, 96vw);
+      height: min(780px, 96vw);
+      opacity: 0.34;
+      animation: introMandalaSpin 70s linear infinite;
     }
-    @keyframes introMandalaSpin {
-      to { transform: rotate(360deg); }
+    .intro-mandala-inner {
+      position: absolute;
+      width: min(600px, 84vw);
+      height: min(600px, 84vw);
+      opacity: 0.24;
+      animation: introMandalaReverse 48s linear infinite;
     }
+    @keyframes introMandalaSpin { to { transform: rotate(360deg); } }
+    @keyframes introMandalaReverse { to { transform: rotate(-360deg); } }
     .intro-draw-path {
       stroke-dasharray: 2600;
       stroke-dashoffset: 2600;
-      animation: introStrokeDraw 1.5s var(--ease-soft) forwards;
+      animation: introStrokeDraw 1.3s var(--ease-soft) forwards;
     }
-    @keyframes introStrokeDraw {
-      to { stroke-dashoffset: 0; }
-    }
+    @keyframes introStrokeDraw { to { stroke-dashoffset: 0; } }
     .intro-motes {
       position: absolute;
       inset: 0;
@@ -1701,43 +1753,91 @@
       position: absolute;
       border-radius: 50%;
       background: radial-gradient(circle, #FFF3CE 0%, #DFBA6B 55%, transparent 100%);
-      box-shadow: 0 0 10px rgba(223, 186, 107, 0.45);
+      box-shadow: 0 0 12px rgba(223, 186, 107, 0.52);
       animation: introMoteDrift 6s ease-in-out infinite;
     }
     @keyframes introMoteDrift {
-      0%, 100% { transform: translateY(0) scale(0.9); opacity: 0.45; }
-      50% { transform: translateY(-16px) scale(1.2); opacity: 0.95; }
+      0%, 100% { transform: translateY(0) scale(0.88); opacity: 0.42; }
+      50% { transform: translateY(-16px) scale(1.22); opacity: 0.96; }
     }
     .intro-stage {
       position: relative;
       z-index: 4;
-      width: min(440px, 86vw);
-      height: min(520px, 68vh);
+      width: min(440px, 88vw);
+      height: min(530px, 66dvh);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 64px 36px 40px;
+      padding: clamp(32px, 5vh, 56px) clamp(18px, 5vw, 34px);
       transform-origin: center center;
+      transform-style: preserve-3d;
       will-change: transform, opacity;
-      animation: introStageEnter 1s var(--ease-soft) both;
-      filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.55));
+      animation: introStageEnter 0.9s var(--ease-soft) both;
+      filter: drop-shadow(0 32px 64px rgba(0, 0, 0, 0.6));
+      cursor: pointer;
     }
     @keyframes introStageEnter {
       from { opacity: 0; transform: scale(0.9) translateY(14px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    /* See-through Scalloped Jharokha Aperture with Dual Parting Sanctuary Doors */
+    .intro-portal-aperture {
+      position: absolute;
+      inset: 14px 16px 18px;
+      overflow: hidden;
+      clip-path: polygon(
+        50% 2.5%, 58% 6.5%, 66% 8.5%, 73% 13.5%, 80% 17%, 86% 23%, 91% 31%, 94% 38%,
+        94% 96%, 6% 96%, 6% 38%, 9% 31%, 14% 23%, 20% 17%, 27% 13.5%, 34% 8.5%, 42% 6.5%
+      );
+      background: radial-gradient(circle at 50% 45%, rgba(250, 246, 238, 0.14) 0%, rgba(196, 154, 69, 0.08) 55%, rgba(14, 31, 22, 0.22) 100%);
+      box-shadow: inset 0 0 36px rgba(223, 186, 107, 0.32);
+      pointer-events: none;
+    }
+    .intro-door {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.5%;
+      background: linear-gradient(155deg, #FCF8EF 0%, #F4EBD8 58%, #EBDCC1 100%);
+      will-change: transform, opacity;
+    }
+    .intro-door--left {
+      left: 0;
+      border-right: 1px solid rgba(196, 154, 69, 0.55);
+      transform-origin: left center;
+      background-image:
+        radial-gradient(circle at 82% 50%, rgba(196, 154, 69, 0.16) 0%, transparent 55%),
+        linear-gradient(155deg, #FCF8EF 0%, #F4EBD8 58%, #EBDCC1 100%);
+    }
+    .intro-door--right {
+      right: 0;
+      border-left: 1px solid rgba(196, 154, 69, 0.55);
+      transform-origin: right center;
+      background-image:
+        radial-gradient(circle at 18% 50%, rgba(196, 154, 69, 0.16) 0%, transparent 55%),
+        linear-gradient(205deg, #FCF8EF 0%, #F4EBD8 58%, #EBDCC1 100%);
+    }
+    .intro-door::after {
+      content: "";
+      position: absolute;
+      inset: 22% 16% 12%;
+      border: 1px solid rgba(196, 154, 69, 0.34);
+      border-radius: 60px 60px 4px 4px;
+      pointer-events: none;
     }
     .intro-jharokha-bg {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
+      z-index: 2;
       pointer-events: none;
     }
     .intro-inner-content {
       position: relative;
-      z-index: 2;
+      z-index: 3;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1749,41 +1849,45 @@
       gap: 6px;
       padding: 4px 12px;
       border-radius: var(--radius-pill);
-      border: 1px solid rgba(196, 154, 69, 0.42);
-      background: rgba(250, 246, 238, 0.85);
+      border: 1px solid rgba(196, 154, 69, 0.48);
+      background: rgba(250, 246, 238, 0.94);
+      box-shadow: 0 4px 14px rgba(14, 31, 22, 0.08);
       font-size: 10px;
       font-weight: 600;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--color-amber-ink);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     .intro-logo-btn {
       position: relative;
       z-index: 2;
       cursor: pointer;
-      padding: 2px;
-      border-radius: 20px;
-      transition: transform 0.4s var(--ease-soft);
+      padding: 8px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255, 252, 245, 0.98) 54%, rgba(244, 235, 216, 0.92) 100%);
+      border: 1.5px solid rgba(196, 154, 69, 0.65);
+      box-shadow: 0 12px 32px rgba(23, 51, 38, 0.16), inset 0 0 0 4px rgba(250, 246, 238, 0.9);
+      transition: transform 0.4s var(--ease-soft), box-shadow 0.4s var(--ease-soft);
     }
-    .intro-logo-btn:hover { transform: scale(1.03); }
+    .intro-logo-btn:hover { transform: scale(1.04); box-shadow: 0 18px 42px rgba(23, 51, 38, 0.24), 0 0 28px rgba(223, 186, 107, 0.38); }
     .intro-logo-img {
-      width: min(260px, 56vw);
-      max-height: 25vh;
+      width: min(210px, 46vw);
+      max-height: 21dvh;
       height: auto;
       object-fit: contain;
       display: block;
       mix-blend-mode: multiply;
-      filter: brightness(1.06) contrast(1.06);
+      filter: brightness(1.05) contrast(1.07);
       -webkit-mask-image: radial-gradient(ellipse 76% 74% at 50% 50%, #000 72%, transparent 99%);
       mask-image: radial-gradient(ellipse 76% 74% at 50% 50%, #000 72%, transparent 99%);
     }
     .intro-ornament-rule {
-      margin: 10px 0 8px;
+      margin: 12px 0 8px;
       display: flex;
       align-items: center;
       gap: 10px;
-      width: 150px;
+      width: 146px;
       color: var(--color-gold);
       font-size: 11px;
     }
@@ -1792,39 +1896,48 @@
       content: "";
       flex: 1;
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(196, 154, 69, 0.7), transparent);
+      background: linear-gradient(90deg, transparent, rgba(196, 154, 69, 0.78), transparent);
     }
     .intro-tagline {
       position: relative;
       z-index: 2;
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 24px;
+      font-size: clamp(20px, 5vw, 25px);
       letter-spacing: 0.04em;
       color: var(--color-ink);
+      text-shadow: 0 1px 10px rgba(250, 246, 238, 0.9);
+    }
+    .intro-sub-hint {
+      margin-top: 6px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-amber-ink);
+      font-weight: 500;
     }
     .intro-cue {
       position: fixed;
-      bottom: 26px;
+      bottom: max(22px, env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
-      z-index: 8;
+      z-index: 10;
       display: inline-flex;
       align-items: center;
       gap: 10px;
       height: 46px;
-      padding: 0 22px 0 12px;
+      padding: 0 20px 0 12px;
       border-radius: var(--radius-pill);
-      border: 1px solid rgba(223, 186, 107, 0.62);
-      background: rgba(11, 28, 19, 0.88);
-      backdrop-filter: blur(8px);
+      border: 1px solid rgba(223, 186, 107, 0.65);
+      background: rgba(11, 28, 19, 0.9);
+      backdrop-filter: blur(10px);
       color: var(--color-gold-pale);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 500;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       white-space: nowrap;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
       transition: background-color 0.25s, border-color 0.25s, color 0.25s, transform 0.25s, opacity 0.25s;
     }
     .intro-cue:hover { background: var(--color-gold-pale); color: var(--color-hero-deep); border-color: var(--color-gold-pale); transform: translateX(-50%) translateY(-2px); }
@@ -1849,12 +1962,73 @@
       background: linear-gradient(90deg, var(--color-gold), var(--color-gold-light));
     }
     @media (prefers-reduced-motion: reduce) {
-      .intro-cue-arrow, .intro-aura, .intro-mote, .intro-draw-path, .intro-stage, .intro-mandala-svg { animation: none; stroke-dashoffset: 0; }
+      .intro-cue-arrow, .intro-aura, .intro-mote, .intro-draw-path, .intro-stage, .intro-mandala-svg, .intro-mandala-inner { animation: none; stroke-dashoffset: 0; }
+    }
+
+    /* Comprehensive Mobile Phone Polish (< 640px) */
+    @media (max-width: 639px) {
+      .site-header { gap: 8px; }
+      .brand-cartouche { width: 50px; height: 34px; padding: 3px 5px; }
+      .brand-wordmark { font-size: 21px; }
+      .header-actions { gap: 6px; }
+      .header-pill-btn { width: 40px; height: 40px; }
+      .header-pill-btn svg { width: 18px; height: 18px; }
+      .wishlist-wrap .count-badge { margin-right: -6px; font-size: 10px; height: 18px; min-width: 18px; }
+      .bag-btn-wrap .count-badge { font-size: 10px; height: 18px; min-width: 18px; }
+      .hero-section { border-radius: 26px; padding: 16px; }
+      .hero-pill-tag { font-size: 10.5px; letter-spacing: 0.08em; padding: 5px 11px; line-height: 1.35; }
+      .hero-title { font-size: clamp(36px, 9.8vw, 48px); }
+      .hero-lead { font-size: 15px; }
+      .hero-metrics { gap: 12px 16px; }
+      .hero-metric-num { font-size: 23px; }
+      .hero-metric-div { height: 22px; }
+      .jharokha-stage { width: min(330px, 86vw); margin: 0 auto; }
+      .hero-mini-card { padding: 10px 12px; gap: 10px; }
+      .hero-mini-img { width: 62px; height: 62px; border-radius: 14px; }
+      .hero-mini-price { font-size: 17px; }
+      .hero-mini-title { font-size: 13.5px; }
+      .section-gap { margin-top: 52px; }
+      .section-h2 { font-size: clamp(28px, 7.6vw, 38px); }
+      .section-head-row { gap: 14px; }
+      .concern-card { padding: 12px; border-radius: 22px; }
+      .concern-well { height: 106px; border-radius: 16px; }
+      .concern-title-row { font-size: 14.5px; gap: 6px; }
+      .concern-count { font-size: 12px; }
+      .card-panel, .carton-panel, .inci-card, .testimonial-card, .about-hero, .footer-panel, .contact-concierge { padding: 20px; }
+      .quiz-promo-card { min-height: 360px; padding: 22px; }
+      .quiz-promo-h2 { font-size: 32px; }
+      .testimonial-quote { font-size: 20px; }
+      .pdp-title { font-size: clamp(29px, 8vw, 40px); }
+      .pdp-price { font-size: 28px; }
+      .pdp-buy-row .btn-lg { min-width: 0 !important; flex: 1 1 160px; }
+      .inci-table { font-size: 11.5px; table-layout: fixed; }
+      .inci-table thead th, .inci-table tbody td, .inci-table tfoot td { padding: 8px 6px; overflow-wrap: anywhere; }
+      .inci-table th:nth-child(1), .inci-table td:nth-child(1) { width: 37%; }
+      .inci-table th:nth-child(2), .inci-table td:nth-child(2) { width: 23%; white-space: normal; }
+      .inci-table th:nth-child(3), .inci-table td:nth-child(3) { width: 40%; }
+      .inci-bar-track { width: 36px; }
+      .formula-tab-btn { min-height: 36px; padding: 7px 12px; font-size: 12.5px; text-align: left; line-height: 1.3; }
+      .orders-toolbar .search-box { min-width: 0 !important; max-width: none !important; width: 100%; }
+      .order-card { padding: 18px; }
+      .order-stat-card { padding: 14px 16px; }
+      .order-stat-val { font-size: 26px; }
+      .cart-drawer { max-width: 100vw; border-left: none; }
+      .drawer-head { padding: 16px 16px 8px; }
+      .drawer-body { padding: 12px 16px; }
+      .drawer-foot { padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); }
+      .modal-card { padding: 20px; border-radius: 24px; max-height: 90dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+      .launch-modal-hero { padding: 20px 16px; }
+      .launch-modal-hero h2 { font-size: 28px !important; }
+      .intro-cue { font-size: 11.5px; padding: 0 16px 0 10px; height: 42px; }
+      .intro-stage { height: min(480px, 64dvh); }
+      .quiz-match-card { padding: 12px; gap: 10px; flex-wrap: wrap; }
+      .quiz-match-card img { width: 54px; height: 54px; }
     }
   </style>
 </head>
 <body class="intro-locked">
   <div id="cereline-intro" class="intro-portal" role="dialog" aria-modal="true" aria-label="Welcome to Cereline">
+    <button type="button" id="intro-skip-btn" class="intro-skip-btn">Skip →</button>
     <div class="intro-lattice" id="intro-lattice" aria-hidden="true"></div>
     <div class="intro-aura" id="intro-aura" aria-hidden="true"></div>
 
@@ -1873,24 +2047,32 @@
         <circle cx="200" cy="200" r="186" stroke="#DFBA6B" stroke-width="0.9" stroke-dasharray="3 8"/>
         <circle cx="200" cy="200" r="160" stroke="#C49A45" stroke-width="0.8"/>
         <circle cx="200" cy="200" r="134" stroke="#DFBA6B" stroke-width="0.6" stroke-dasharray="6 6"/>
-        <path d="M200 14 L214 52 L252 38 L244 78 L286 84 L260 116 L296 138 L258 158 L282 192 L240 198 L248 238 L208 228 L200 268 L192 228 L152 238 L160 198 L118 192 L142 158 L104 138 L140 116 L114 84 L156 78 L148 38 L186 52 Z" stroke="#DFBA6B" stroke-width="0.55" opacity="0.5" transform="translate(0 59) scale(1 0.71)"/>
+        <path d="M200 14 L214 52 L252 38 L244 78 L286 84 L260 116 L296 138 L258 158 L282 192 L240 198 L248 238 L208 228 L200 268 L192 228 L152 238 L160 198 L118 192 L142 158 L104 138 L140 116 L114 84 L156 78 L148 38 L186 52 Z" stroke="#DFBA6B" stroke-width="0.6" opacity="0.55" transform="translate(0 59) scale(1 0.71)"/>
+      </svg>
+      <svg class="intro-mandala-inner" viewBox="0 0 300 300" fill="none">
+        <circle cx="150" cy="150" r="140" stroke="#E7CA82" stroke-width="0.7" stroke-dasharray="2 10"/>
+        <circle cx="150" cy="150" r="112" stroke="#C49A45" stroke-width="0.65" stroke-dasharray="10 4"/>
       </svg>
     </div>
 
     <div class="intro-stage" id="intro-stage">
+      <div class="intro-portal-aperture" aria-hidden="true">
+        <div class="intro-door intro-door--left" id="intro-door-left"></div>
+        <div class="intro-door intro-door--right" id="intro-door-right"></div>
+      </div>
+
       <svg class="intro-jharokha-bg" viewBox="0 0 440 520" preserveAspectRatio="none" fill="none" aria-hidden="true">
         <path
           d="M220 12 C236 34, 264 46, 294 52 C314 76, 344 94, 374 106 C392 134, 412 160, 428 184 L428 504 L12 504 L12 184 C28 160, 48 134, 66 106 C96 94, 126 76, 146 52 C176 46, 204 34, 220 12 Z"
-          fill="#FBF7EE"
           stroke="url(#jharokhaDoorGold)"
-          stroke-width="2.2"
+          stroke-width="2.4"
         />
         <path
           class="intro-draw-path"
           d="M220 26 C235 46, 260 56, 288 62 C306 84, 334 100, 362 111 C379 138, 398 162, 413 184 L413 490 L27 490 L27 184 C42 162, 61 138, 78 111 C106 100, 134 84, 152 62 C180 56, 205 46, 220 26 Z"
           stroke="url(#jharokhaDoorGold)"
-          stroke-width="1.1"
-          opacity="0.78"
+          stroke-width="1.15"
+          opacity="0.82"
         />
         <defs>
           <linearGradient id="jharokhaDoorGold" x1="12" y1="12" x2="428" y2="504" gradientUnits="userSpaceOnUse">
@@ -1908,6 +2090,7 @@
         </button>
         <div class="intro-ornament-rule" aria-hidden="true">❖</div>
         <p class="intro-tagline">Clear Skin, Honestly.</p>
+        <span class="intro-sub-hint">Tap Emblem or Zoom In</span>
       </div>
     </div>
 
@@ -4721,11 +4904,14 @@
         const intro = document.getElementById("cereline-intro");
         const stage = document.getElementById("intro-stage");
         const innerContent = document.getElementById("intro-inner-content");
+        const doorLeft = document.getElementById("intro-door-left");
+        const doorRight = document.getElementById("intro-door-right");
         const outerArch = document.getElementById("intro-layer-outer");
         const lattice = document.getElementById("intro-lattice");
         const motes = document.getElementById("intro-motes");
         const aura = document.getElementById("intro-aura");
         const cueBtn = document.getElementById("intro-enter-btn");
+        const skipBtn = document.getElementById("intro-skip-btn");
         const ringCircle = document.getElementById("intro-ring-circle");
         const cueText = document.getElementById("intro-cue-text");
         const appEl = document.getElementById("app");
@@ -4738,8 +4924,12 @@
           return;
         }
 
+        const isTouchUI = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+        const idlePrompt = isTouchUI ? "Swipe up or tap to zoom" : "Scroll to zoom in";
+
         let targetP = 0;
         let currentP = 0;
+        let autoZooming = false;
         let targetX = 0;
         let targetY = 0;
         let curX = 0;
@@ -4747,51 +4937,67 @@
         let done = false;
         let rafId = null;
         let touchStartY = null;
+        let touchOriginY = null;
+        let movedOnTouch = false;
+        let touchStartDist = null;
         const ringCirc = 81.68;
 
         function applyVisuals(p, px, py) {
-          const outerScale = 1 + Math.pow(p, 1.25) * 9.0;
-          const stageScale = 1 + Math.pow(p, 1.4) * 5.8;
-          const latticeScale = 1 + p * 1.6;
-          const motesScale = 1 + Math.pow(p, 1.2) * 3.0;
+          const doorT = Math.min(1, Math.max(0, (p - 0.04) / 0.62));
+          const doorEase = 1 - Math.pow(1 - doorT, 2.2);
+          const outerScale = 1 + Math.pow(p, 1.25) * 9.5;
+          const stageScale = 1 + Math.pow(p, 1.38) * 4.8;
+          const latticeScale = 1 + p * 1.8;
+          const motesScale = 1 + Math.pow(p, 1.2) * 3.4;
 
-          const outerOpacity = Math.max(0, 1 - Math.max(0, p - 0.18) / 0.45);
-          const innerOpacity = Math.max(0, 1 - Math.max(0, p - 0.35) / 0.42);
+          const outerOpacity = Math.max(0, 1 - Math.max(0, p - 0.14) / 0.48);
+          const innerOpacity = Math.max(0, 1 - Math.max(0, p - 0.28) / 0.42);
           const portalOpacity = Math.max(0, 1 - Math.max(0, p - 0.72) / 0.28);
 
+          if (doorLeft) {
+            doorLeft.style.transform = `translate3d(${(-doorEase * 108).toFixed(2)}%, 0, 0) rotateY(${(doorEase * 28).toFixed(2)}deg)`;
+            doorLeft.style.opacity = Math.max(0, 1 - doorEase * 0.65).toFixed(3);
+          }
+          if (doorRight) {
+            doorRight.style.transform = `translate3d(${(doorEase * 108).toFixed(2)}%, 0, 0) rotateY(${(-doorEase * 28).toFixed(2)}deg)`;
+            doorRight.style.opacity = Math.max(0, 1 - doorEase * 0.65).toFixed(3);
+          }
           if (outerArch) {
-            outerArch.style.transform = `translate3d(${(px * 12).toFixed(2)}px, ${(py * 12).toFixed(2)}px, 0) scale(${outerScale.toFixed(4)})`;
+            outerArch.style.transform = `translate3d(${(px * 12).toFixed(2)}px, ${(py * 12).toFixed(2)}px, 0) scale(${outerScale.toFixed(4)}) rotate(${(p * 26).toFixed(2)}deg)`;
             outerArch.style.opacity = outerOpacity.toFixed(3);
           }
           if (lattice) {
-            lattice.style.transform = `translate3d(${(px * -5).toFixed(2)}px, ${(py * -5).toFixed(2)}px, 0) scale(${latticeScale.toFixed(4)})`;
+            lattice.style.transform = `translate3d(${(px * -6).toFixed(2)}px, ${(py * -6).toFixed(2)}px, 0) scale(${latticeScale.toFixed(4)})`;
+            lattice.style.opacity = Math.max(0, 0.42 - p * 0.42).toFixed(3);
           }
           if (motes) {
-            motes.style.transform = `translate3d(${(px * 16).toFixed(2)}px, ${(py * 16).toFixed(2)}px, 0) scale(${motesScale.toFixed(4)})`;
+            motes.style.transform = `translate3d(${(px * 18).toFixed(2)}px, ${(py * 18).toFixed(2)}px, 0) scale(${motesScale.toFixed(4)})`;
             motes.style.opacity = outerOpacity.toFixed(3);
           }
           if (aura) {
+            aura.style.transform = `scale(${(1 + p * 2.2).toFixed(3)})`;
             aura.style.opacity = outerOpacity.toFixed(3);
           }
           if (innerContent) {
             innerContent.style.opacity = innerOpacity.toFixed(3);
-            innerContent.style.transform = `scale(${(1 + p * 0.25).toFixed(4)})`;
+            innerContent.style.transform = `translateZ(${(p * 120).toFixed(1)}px) scale(${(1 + Math.pow(p, 1.1) * 1.15).toFixed(4)})`;
           }
 
-          stage.style.transform = `translate3d(${(px * 5).toFixed(2)}px, ${(py * 5).toFixed(2)}px, 0) scale(${stageScale.toFixed(4)})`;
-          if (cueBtn) cueBtn.style.opacity = Math.max(0, 1 - Math.max(0, p - 0.4) / 0.35).toFixed(3);
+          stage.style.transform = `translate3d(${(px * 6).toFixed(2)}px, ${(py * 6).toFixed(2)}px, 0) rotateX(${(-py * 3.5 * (1 - p)).toFixed(2)}deg) rotateY(${(px * 4 * (1 - p)).toFixed(2)}deg) scale(${stageScale.toFixed(4)})`;
+          if (cueBtn) cueBtn.style.opacity = Math.max(0, 1 - Math.max(0, p - 0.5) / 0.35).toFixed(3);
+          if (skipBtn) skipBtn.style.opacity = Math.max(0, 1 - p * 1.4).toFixed(3);
           intro.style.opacity = portalOpacity.toFixed(3);
 
-          appEl.style.transform = `scale(${(0.92 + 0.08 * p).toFixed(4)})`;
-          appEl.style.opacity = (0.3 + 0.7 * p).toFixed(3);
-          appEl.style.filter = `blur(${((1 - p) * 4).toFixed(2)}px)`;
+          appEl.style.transform = `scale(${(0.86 + 0.14 * p).toFixed(4)})`;
+          appEl.style.opacity = (0.35 + 0.65 * p).toFixed(3);
+          appEl.style.filter = `blur(${((1 - p) * 6).toFixed(2)}px)`;
 
           if (fillEl) fillEl.style.width = `${Math.min(100, p * 100).toFixed(1)}%`;
           if (ringCircle) ringCircle.style.strokeDashoffset = (ringCirc * (1 - p)).toFixed(2);
           if (cueText) {
-            if (p >= 0.58) cueText.textContent = "Welcome to Cereline ✦";
-            else if (p >= 0.08) cueText.textContent = `Entering the House · ${Math.round(p * 100)}%`;
-            else cueText.textContent = "Scroll to zoom in";
+            if (p >= 0.72) cueText.textContent = "Welcome to Cereline ✦";
+            else if (p >= 0.06) cueText.textContent = `Stepping Through · ${Math.round(p * 100)}%`;
+            else cueText.textContent = idlePrompt;
           }
         }
 
@@ -4808,12 +5014,14 @@
           window.removeEventListener("pointermove", onPointerMove);
           window.removeEventListener("touchstart", onTouchStart);
           window.removeEventListener("touchmove", onTouchMove);
+          window.removeEventListener("touchend", onTouchEnd);
           window.removeEventListener("keydown", onKeyDown);
         }
 
         function tick() {
           if (done) return;
-          currentP += (targetP - currentP) * 0.14;
+          const lerpSpeed = autoZooming ? 0.085 : 0.14;
+          currentP += (targetP - currentP) * lerpSpeed;
           curX += (targetX - curX) * 0.1;
           curY += (targetY - curY) * 0.1;
           if (Math.abs(targetP - currentP) < 0.002) currentP = targetP;
@@ -4835,19 +5043,24 @@
 
         function nudgeProgress(delta) {
           if (done) return;
+          autoZooming = false;
           targetP = Math.max(0, Math.min(1, targetP + delta));
-          if (targetP >= 0.6) targetP = 1;
+          if (targetP >= 0.86) {
+            targetP = 1;
+            autoZooming = true;
+          }
           ensureLoop();
         }
 
         function triggerAutoZoom() {
           if (done) return;
+          autoZooming = true;
           targetP = 1;
           ensureLoop();
         }
 
         function onPointerMove(e) {
-          if (done) return;
+          if (done || e.pointerType === "touch") return;
           const nx = (e.clientX / window.innerWidth) - 0.5;
           const ny = (e.clientY / window.innerHeight) - 0.5;
           targetX = nx * 2;
@@ -4859,30 +5072,69 @@
           if (done) return;
           e.preventDefault();
           const step = e.ctrlKey
-            ? Math.min(0.36, Math.max(0.14, Math.abs(e.deltaY) / 140))
+            ? Math.min(0.28, Math.max(0.08, Math.abs(e.deltaY) / 140))
             : e.deltaY >= 0
-              ? Math.min(0.32, Math.max(0.14, e.deltaY / 360))
-              : -Math.min(0.24, Math.max(0.1, Math.abs(e.deltaY) / 360));
+              ? Math.min(0.22, Math.max(0.08, e.deltaY / 420))
+              : -Math.min(0.18, Math.max(0.06, Math.abs(e.deltaY) / 420));
           nudgeProgress(step);
         }
 
+        function getTouchDist(touches) {
+          const dx = touches[0].clientX - touches[1].clientX;
+          const dy = touches[0].clientY - touches[1].clientY;
+          return Math.hypot(dx, dy);
+        }
+
         function onTouchStart(e) {
-          if (e.touches && e.touches.length) touchStartY = e.touches[0].clientY;
+          if (!e.touches) return;
+          movedOnTouch = false;
+          if (e.touches.length === 2) {
+            touchStartDist = getTouchDist(e.touches);
+            touchStartY = null;
+            touchOriginY = null;
+          } else if (e.touches.length === 1) {
+            touchStartY = e.touches[0].clientY;
+            touchOriginY = e.touches[0].clientY;
+            touchStartDist = null;
+          }
         }
 
         function onTouchMove(e) {
-          if (done || touchStartY == null || !e.touches?.length) return;
+          if (done || !e.touches?.length) return;
           e.preventDefault();
-          const dy = touchStartY - e.touches[0].clientY;
-          touchStartY = e.touches[0].clientY;
-          nudgeProgress(dy / 220);
+          if (e.touches.length === 2 && touchStartDist != null) {
+            movedOnTouch = true;
+            const dist = getTouchDist(e.touches);
+            const delta = (dist - touchStartDist) / 150;
+            touchStartDist = dist;
+            if (Math.abs(delta) > 0.004) nudgeProgress(delta);
+            return;
+          }
+          if (e.touches.length === 1 && touchStartY != null) {
+            const curYTouch = e.touches[0].clientY;
+            if (touchOriginY != null && Math.abs(touchOriginY - curYTouch) > 10) movedOnTouch = true;
+            const dy = touchStartY - curYTouch;
+            touchStartY = curYTouch;
+            nudgeProgress(dy / 190);
+          }
+        }
+
+        function onTouchEnd(e) {
+          if (!e.touches || e.touches.length === 0) {
+            touchStartY = null;
+            touchOriginY = null;
+            touchStartDist = null;
+          }
         }
 
         function onKeyDown(e) {
           if (done) return;
-          if (e.key === "ArrowDown" || e.key === "PageDown" || e.key === " " || e.key === "Enter" || e.key === "Escape") {
+          if (e.key === "ArrowDown" || e.key === "PageDown" || e.key === " " || e.key === "Enter") {
             e.preventDefault();
             triggerAutoZoom();
+          } else if (e.key === "Escape") {
+            e.preventDefault();
+            finishIntro();
           }
         }
 
@@ -4891,9 +5143,19 @@
         window.addEventListener("pointermove", onPointerMove, { passive: true });
         window.addEventListener("touchstart", onTouchStart, { passive: true });
         window.addEventListener("touchmove", onTouchMove, { passive: false });
+        window.addEventListener("touchend", onTouchEnd, { passive: true });
         window.addEventListener("keydown", onKeyDown);
-        document.getElementById("intro-logo-trigger")?.addEventListener("click", triggerAutoZoom);
+        document.getElementById("intro-logo-trigger")?.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (movedOnTouch) { movedOnTouch = false; return; }
+          triggerAutoZoom();
+        });
+        stage.addEventListener("click", () => {
+          if (movedOnTouch) { movedOnTouch = false; return; }
+          triggerAutoZoom();
+        });
         document.getElementById("intro-enter-btn")?.addEventListener("click", triggerAutoZoom);
+        document.getElementById("intro-skip-btn")?.addEventListener("click", finishIntro);
       }
 
       syncShopQuery();
