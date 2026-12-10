@@ -1257,6 +1257,40 @@
     }
     .pay-card:hover { border-color: var(--color-ink); }
     .pay-card[aria-pressed="true"] { border-color: var(--color-ink); background: var(--color-surface-2); box-shadow: 0 0 0 1px var(--color-ink); }
+    .launch-notice-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(196, 154, 69, 0.45);
+      background: var(--color-surface-2);
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-amber-ink);
+    }
+    .launch-modal-hero {
+      border-radius: 22px;
+      background: linear-gradient(155deg, #10241A 0%, #173326 70%, #1F4432 100%);
+      border: 1px solid rgba(223, 186, 107, 0.48);
+      padding: 24px;
+      color: #FAF6EE;
+      text-align: center;
+    }
+    .launch-modal-emblem {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 12px;
+      border-radius: 999px;
+      background: #FAF6EE;
+      border: 1.5px solid var(--color-gold-light);
+      padding: 6px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 24px rgba(14, 31, 22, 0.35);
+    }
+    .launch-modal-emblem img { width: 100%; height: 100%; object-fit: contain; }
+    .waitlist-chip-list { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
     .orders-stats { margin-top: 24px; display: grid; gap: 12px; }
     @media (min-width: 640px) { .orders-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     .order-stat-card { border-radius: var(--radius-card); border: 1px solid rgba(196, 154, 69, 0.28); background: var(--color-surface); padding: 18px 22px; box-shadow: var(--shadow-card); }
@@ -2763,6 +2797,7 @@
       const persistWishlist = () => saveJSON("cereline_v2_wishlist", state.wishlist);
       const persistOrders = () => saveJSON("cereline_v2_orders", state.orders);
       const fmtPrice = (n) => "₹" + Math.round(Number(n)).toLocaleString("en-IN");
+      const escHtml = (str) => String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
       const ICON_HEART = (filled) => `<svg viewBox="0 0 24 24" fill="${filled ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></svg>`;
       const ICON_CART = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18"></path><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"></path><circle cx="18" cy="20" r="2"></circle><circle cx="8" cy="20" r="2"></circle></svg>`;
@@ -2952,10 +2987,11 @@
                   <div class="drawer-summary-row"><span>Pan-India Courier</span><span class="tabular-nums">${shipping === 0 ? "Complimentary" : fmtPrice(shipping)}</span></div>
                 </div>
                 <div style="display:flex;align-items:baseline;justify-content:space-between">
-                  <span style="font-weight:500">Total Payable</span>
+                  <span style="font-weight:500">Estimated Total (No Charge Yet)</span>
                   <span class="tabular-nums" style="font-size:22px;font-weight:600">${fmtPrice(total)}</span>
                 </div>
-                <button type="button" id="checkout-btn" class="btn btn-dark btn-lg" style="width:100%">Proceed to Checkout ${ICON_ARROW_R}</button>
+                <p style="font-size:12px;color:var(--color-amber-ink);background:var(--color-page);border:1px solid rgba(196,154,69,0.35);border-radius:12px;padding:8px 12px;text-align:center">✦ First batch launching soon — complete checkout to reserve your priority waitlist spot.</p>
+                <button type="button" id="checkout-btn" class="btn btn-dark btn-lg" style="width:100%">Complete Order ${ICON_ARROW_R}</button>
               </div>
             </div>
           ` : ""}
@@ -3026,19 +3062,20 @@
           <div class="modal-card modal-card--wide">
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid var(--color-line);padding-bottom:16px">
               <div>
-                <p style="font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-amber-ink)">Cereline Atelier Checkout</p>
-                <h2 style="font-family:var(--font-serif);font-size:28px;font-weight:600;line-height:1.1;margin-top:4px">${count} ${count === 1 ? "Serum" : "Serums"} · ${fmtPrice(total)}</h2>
+                <span class="launch-notice-pill">✦ First Batch Launching Soon · Priority Waitlist</span>
+                <h2 style="font-family:var(--font-serif);font-size:28px;font-weight:600;line-height:1.1;margin-top:8px">Complete Pre-Launch Reservation · ${count} ${count === 1 ? "Serum" : "Serums"}</h2>
               </div>
               <button type="button" id="close-checkout-modal" aria-label="Close checkout" class="round icon-btn" style="width:36px;height:36px;background:var(--color-surface-2)">${ICON_X}</button>
             </div>
 
             <form id="checkout-form" style="margin-top:18px;display:flex;flex-direction:column;gap:16px">
               <div>
-                <p style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-amber-ink);margin-bottom:10px">1. Delivery Details</p>
+                <p style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-amber-ink);margin-bottom:10px">1. Notify &amp; Delivery Details</p>
                 <div class="form-grid-2">
                   <div><label class="field-label" for="co-name">Recipient Name</label><input id="co-name" required placeholder="e.g. Aisha Kapoor" class="field-input" /></div>
                   <div><label class="field-label" for="co-phone">Mobile Number</label><input id="co-phone" type="tel" required placeholder="+91 98200 41730" class="field-input" /></div>
                 </div>
+                <div style="margin-top:12px"><label class="field-label" for="co-email">Email for Launch Alert</label><input id="co-email" type="email" required placeholder="aisha@example.in" class="field-input" /></div>
                 <div style="margin-top:12px"><label class="field-label" for="co-addr">Street Address / Flat</label><input id="co-addr" required placeholder="e.g. 14 Pali Hill, Bandra West" class="field-input" /></div>
                 <div class="form-grid-2" style="margin-top:12px">
                   <div><label class="field-label" for="co-city">City &amp; State</label><input id="co-city" required placeholder="e.g. Mumbai, Maharashtra" class="field-input" /></div>
@@ -3047,7 +3084,7 @@
               </div>
 
               <div>
-                <p style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-amber-ink);margin-bottom:10px">2. Payment Method</p>
+                <p style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-amber-ink);margin-bottom:10px">2. Preferred Payment on Launch</p>
                 <div class="pay-options">
                   ${payChoices.map((pm) => `
                     <button type="button" class="pay-card" data-pay-opt="${pm.id}" aria-pressed="${state.checkoutPayment === pm.id}">
@@ -3060,7 +3097,7 @@
 
               <label style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--color-ink-2);cursor:pointer;padding:10px 12px;border-radius:14px;background:var(--color-page);border:1px solid var(--color-line)">
                 <input id="co-linen" type="checkbox" checked style="width:16px;height:16px;accent-color:var(--color-ink)" />
-                <span>Include complimentary Linen Dinacharya Routine Card inside parcel</span>
+                <span>Include complimentary Linen Dinacharya Routine Card inside first-drop parcel</span>
               </label>
 
               <div style="border-radius:16px;background:var(--color-surface-2);padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:13px">
@@ -3068,11 +3105,11 @@
                 ${discount > 0 ? `<div class="drawer-summary-row" style="color:var(--color-success)"><span>Privilege (${promoLabel})</span><span class="tabular-nums">−${fmtPrice(discount)}</span></div>` : ""}
                 <div class="drawer-summary-row"><span>Courier Delivery</span><span class="tabular-nums">${shipping === 0 ? "Complimentary" : fmtPrice(shipping)}</span></div>
                 <div class="drawer-summary-row" style="font-size:16px;font-weight:600;color:var(--color-ink);padding-top:6px;border-top:1px solid var(--color-line)">
-                  <span>Total Payable</span><span class="tabular-nums">${fmtPrice(total)}</span>
+                  <span>Launch Estimate (₹0 Due Today)</span><span class="tabular-nums">${fmtPrice(total)}</span>
                 </div>
               </div>
 
-              <button type="submit" class="btn btn-dark btn-lg" style="width:100%">Confirm &amp; Place Order · ${fmtPrice(total)}</button>
+              <button type="submit" id="checkout-submit-btn" class="btn btn-dark btn-lg" style="width:100%">Complete Order · ${fmtPrice(total)}</button>
             </form>
           </div>
         `;
@@ -3094,6 +3131,7 @@
             customer: {
               name: (document.getElementById("co-name")?.value || "").trim(),
               phone: (document.getElementById("co-phone")?.value || "").trim(),
+              email: (document.getElementById("co-email")?.value || "").trim(),
               address: (document.getElementById("co-addr")?.value || "").trim(),
               city: (document.getElementById("co-city")?.value || "").trim(),
               pin: (document.getElementById("co-pin")?.value || "").trim()
@@ -3101,20 +3139,69 @@
             paymentMethod: state.checkoutPayment,
             linenCard: Boolean(document.getElementById("co-linen")?.checked)
           });
+        });
+      }
+
+      function openLaunchSoonModal(order) {
+        const modal = document.getElementById("modal-backdrop");
+        const itemLabels = order.items.map((it) => {
+          const p = PRODUCTS.find((x) => x.slug === it.slug);
+          return `${p ? p.name : it.slug} (${it.qty})`;
+        });
+        const recipient = order.customer?.name ? escHtml(order.customer.name) : "Friend";
+        const notifyTarget = [order.customer?.email, order.customer?.phone].filter(Boolean).map(escHtml).join(" · ");
+
+        modal.innerHTML = `
+          <div class="modal-card modal-card--wide">
+            <div style="display:flex;justify-content:flex-end;margin-bottom:8px">
+              <button type="button" id="close-launch-modal" aria-label="Close launch announcement" class="round icon-btn" style="width:36px;height:36px;background:var(--color-surface-2)">${ICON_X}</button>
+            </div>
+            <div class="launch-modal-hero">
+              <div class="launch-modal-emblem"><img src="${IMG_EMBLEM}" alt="Cereline Botanicals" /></div>
+              <span style="display:inline-flex;align-items:center;gap:6px;border-radius:999px;border:1px solid rgba(223,186,107,0.55);background:rgba(250,246,238,0.1);padding:5px 14px;font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-gold-pale)">✦ Coming Very Soon · First Drop</span>
+              <h2 style="margin-top:14px;font-family:var(--font-serif);font-size:36px;font-weight:600;line-height:1.06;color:#FAF6EE">This Product Will Launch Soon</h2>
+              <p style="margin-top:10px;font-size:15px;line-height:1.6;color:rgba(250,246,238,0.88)">
+                Thank you, <strong>${recipient}</strong>! We are putting the final touches on Cereline Botanicals’ inaugural batch — you have been <strong>added to our Priority Launch Waitlist</strong> for early access.
+              </p>
+              <div class="waitlist-chip-list">
+                ${itemLabels.map((lbl) => `<span style="border-radius:999px;background:rgba(250,246,238,0.12);border:1px solid rgba(223,186,107,0.35);padding:5px 12px;font-size:12px;color:var(--color-gold-pale)">${escHtml(lbl)}</span>`).join("")}
+              </div>
+            </div>
+
+            <div style="margin-top:18px;border-radius:18px;background:var(--color-page);border:1px solid var(--color-line-strong);padding:16px 18px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--color-ink-2)">
+              <div class="drawer-summary-row"><span>Priority Waitlist ID</span><strong style="color:var(--color-ink)">${escHtml(order.id)}</strong></div>
+              <div class="drawer-summary-row"><span>Reserved Bag Estimate</span><strong class="tabular-nums" style="color:var(--color-ink)">${fmtPrice(order.total)} (₹0 charged now)</strong></div>
+              ${notifyTarget ? `<div class="drawer-summary-row"><span>Launch Alert To</span><strong style="color:var(--color-ink)">${notifyTarget}</strong></div>` : ""}
+              <p style="margin-top:4px;font-size:12.5px;color:var(--color-muted);line-height:1.5">We will email and message you the moment our first amber-glass batch goes live so you can complete dispatch before public stock opens.</p>
+            </div>
+
+            <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px">
+              <button type="button" id="launch-view-orders" class="btn btn-dark btn-lg" style="flex:1;min-width:210px">View Priority Waitlist ${ICON_ARROW_R}</button>
+              <button type="button" id="launch-continue-shop" class="btn btn-outline btn-lg" style="flex:1;min-width:170px">Explore More Serums</button>
+            </div>
+          </div>
+        `;
+        modal.classList.add("open");
+
+        modal.querySelector("#close-launch-modal")?.addEventListener("click", () => modal.classList.remove("open"));
+        modal.querySelector("#launch-continue-shop")?.addEventListener("click", () => modal.classList.remove("open"));
+        modal.querySelector("#launch-view-orders")?.addEventListener("click", () => {
           modal.classList.remove("open");
+          location.hash = "#/orders";
         });
       }
 
       function placeOrder(details = {}) {
-        const orderId = "CRL-" + Math.random().toString(36).substring(2, 7).toUpperCase();
+        const orderId = "CRL-WL-" + Math.random().toString(36).substring(2, 6).toUpperCase();
         const { subtotal, discount, promoLabel, shipping, total } = calcCartPricing();
         const now = new Date();
         const order = {
           id: orderId,
+          isPreLaunch: true,
           date: now.toLocaleDateString("en-IN", { month: "short", day: "numeric", year: "numeric" }),
           time: now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }),
-          trackingStep: 1,
-          status: "Packed in UV Amber Glass",
+          trackingStep: 0,
+          status: "Launching Soon · Added to Priority Waitlist",
           subtotal,
           discount,
           promoLabel,
@@ -3133,8 +3220,9 @@
         persistCart();
         updateHeaderCounts();
         closeCartDrawer();
-        showToast(`Dhanyavaad · Order ${orderId} confirmed`);
-        location.hash = "#/orders";
+        render();
+        showToast("Launching soon — you've been added to our priority waitlist");
+        openLaunchSoonModal(order);
       }
 
       function renderHeader(activeRoute = "") {
@@ -4183,12 +4271,12 @@
         const totalOrders = state.orders.length;
         const totalBottles = state.orders.reduce((s, o) => s + o.items.reduce((q, it) => q + (it.qty || 1), 0), 0);
         const totalSpent = state.orders.reduce((s, o) => s + (o.total || 0), 0);
-        const trackLabels = ["Confirmed", "Packed in Amber Glass", "In Transit (Pan-India)", "Delivered"];
-        const escHtml = (str) => String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        const stdLabels = ["Confirmed", "Packed in Amber Glass", "In Transit (Pan-India)", "Delivered"];
+        const preLabels = ["Added to Waitlist", "First-Batch Bottling", "Launch Alert Sent", "Dispatched on Launch"];
 
         const q = (state.orderSearch || "").trim().toLowerCase();
         const filtered = state.orders.filter((o) => {
-          const step = typeof o.trackingStep === "number" ? o.trackingStep : 1;
+          const step = typeof o.trackingStep === "number" ? o.trackingStep : (o.isPreLaunch ? 0 : 1);
           const matchFilter = state.orderFilter === "all" || (state.orderFilter === "active" ? step < 3 : step >= 3);
           const itemNames = o.items.map((it) => (PRODUCTS.find((x) => x.slug === it.slug)?.name || "")).join(" ");
           const matchQ = !q || (o.id + " " + itemNames + " " + (o.customer?.city || "")).toLowerCase().includes(q);
@@ -4200,9 +4288,9 @@
           <main class="container-main">
             <div class="section-head-row">
               <div>
-                <p class="eyebrow">Cereline Parcel Archive</p>
-                <h1 class="section-h2">Your Order History</h1>
-                <p style="margin-top:8px;color:var(--color-muted)">Track each amber-glass dispatch, inspect invoices, or reorder your daily drops in one tap.</p>
+                <p class="eyebrow">Cereline First Drop · Pre-Launch Waitlist &amp; Archive</p>
+                <h1 class="section-h2">Your Waitlist &amp; Order History</h1>
+                <p style="margin-top:8px;color:var(--color-muted)">View your priority pre-launch serum reservations, receive first-batch notifications, or inspect details anytime.</p>
               </div>
               <a href="#/shop" class="btn btn-outline btn-md">Browse All 6 Serums ${ICON_ARROW_R}</a>
             </div>
@@ -4210,8 +4298,8 @@
             ${totalOrders === 0 ? `
               <div class="card-panel" style="margin-top:32px;text-align:center;padding:56px 24px">
                 <div style="width:52px;height:52px;border-radius:999px;background:var(--color-surface-2);border:1px solid rgba(196,154,69,0.4);display:grid;place-items:center;margin:0 auto">${ICON_BAG}</div>
-                <p style="margin-top:18px;font-family:var(--font-serif);font-size:28px;font-weight:600">No ritual orders placed yet</p>
-                <p style="margin-top:8px;max-width:400px;margin-left:auto;margin-right:auto;font-size:15px;color:var(--color-muted)">Add serums to your bag and complete checkout to track live delivery stages, payment receipts, and 1-tap reorders here.</p>
+                <p style="margin-top:18px;font-family:var(--font-serif);font-size:28px;font-weight:600">No waitlist reservations yet</p>
+                <p style="margin-top:8px;max-width:420px;margin-left:auto;margin-right:auto;font-size:15px;color:var(--color-muted)">Our first botanical batch is launching soon. Add serums to your bag and complete checkout to lock your Priority Waitlist spot with zero charge today.</p>
                 <div style="margin-top:24px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px">
                   <a href="#/shop" class="btn btn-dark btn-md">Explore Serums ${ICON_ARROW_R}</a>
                   <a href="#/quiz" class="btn btn-outline btn-md">Begin Twacha Sutra</a>
@@ -4220,15 +4308,15 @@
             ` : `
               <div class="orders-stats">
                 <div class="order-stat-card">
-                  <p style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-amber-ink)">Total Orders</p>
+                  <p style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-amber-ink)">Total Reservations</p>
                   <p class="order-stat-val tabular-nums">${totalOrders}</p>
                 </div>
                 <div class="order-stat-card">
-                  <p style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-amber-ink)">30 ml Bottles Ordered</p>
+                  <p style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-amber-ink)">Serums Reserved</p>
                   <p class="order-stat-val tabular-nums">${totalBottles}</p>
                 </div>
                 <div class="order-stat-card">
-                  <p style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-amber-ink)">Total Value</p>
+                  <p style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-amber-ink)">Reserved Value</p>
                   <p class="order-stat-val tabular-nums">${fmtPrice(totalSpent)}</p>
                 </div>
               </div>
@@ -4236,24 +4324,25 @@
               <div class="orders-toolbar">
                 <div class="chip-group">
                   <button type="button" class="chip-btn" data-ord-filter="all" aria-pressed="${state.orderFilter === "all"}">All (${totalOrders})</button>
-                  <button type="button" class="chip-btn" data-ord-filter="active" aria-pressed="${state.orderFilter === "active"}">In Progress</button>
-                  <button type="button" class="chip-btn" data-ord-filter="delivered" aria-pressed="${state.orderFilter === "delivered"}">Delivered</button>
+                  <button type="button" class="chip-btn" data-ord-filter="active" aria-pressed="${state.orderFilter === "active"}">Waitlist / Active</button>
+                  <button type="button" class="chip-btn" data-ord-filter="delivered" aria-pressed="${state.orderFilter === "delivered"}">Dispatched</button>
                 </div>
                 <div class="search-box" style="min-width:250px;flex:1;max-width:340px">
                   ${ICON_SEARCH}
-                  <input id="order-search" type="search" value="${escHtml(state.orderSearch)}" placeholder="Search Order ID or serum..." class="field-input" style="height:40px" />
+                  <input id="order-search" type="search" value="${escHtml(state.orderSearch)}" placeholder="Search Reservation ID or serum..." class="field-input" style="height:40px" />
                 </div>
               </div>
 
               <div style="margin-top:20px;display:flex;flex-direction:column;gap:16px">
                 ${filtered.length === 0 ? `
                   <div class="card-panel" style="text-align:center;padding:36px 24px">
-                    <p style="font-family:var(--font-serif);font-size:22px;font-weight:600">No matching orders</p>
-                    <p style="margin-top:6px;font-size:14px;color:var(--color-muted)">Clear your search filter to view all ${totalOrders} placed orders.</p>
+                    <p style="font-family:var(--font-serif);font-size:22px;font-weight:600">No matching reservations</p>
+                    <p style="margin-top:6px;font-size:14px;color:var(--color-muted)">Clear your search filter to view all ${totalOrders} reservations.</p>
                   </div>
                 ` : filtered.map((o) => {
                   const origIdx = state.orders.findIndex((x) => x.id === o.id);
-                  const step = typeof o.trackingStep === "number" ? o.trackingStep : 1;
+                  const step = typeof o.trackingStep === "number" ? o.trackingStep : (o.isPreLaunch ? 0 : 1);
+                  const trackLabels = o.isPreLaunch ? preLabels : stdLabels;
                   const isOpen = state.expandedReceiptId === o.id;
                   const subtotal = o.subtotal != null ? o.subtotal : o.total;
                   const shipping = o.shipping != null ? o.shipping : 0;
@@ -4264,19 +4353,20 @@
                         <div>
                           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
                             <span class="badge-pill">${escHtml(o.id)}</span>
+                            ${o.isPreLaunch ? `<span class="launch-notice-pill">✦ Launching Soon · Waitlist Reserved</span>` : ""}
                             <span style="font-size:13px;font-weight:500;color:var(--color-ink-2)">${escHtml(o.paymentMethod || "UPI Express")}</span>
                             ${o.linenCard !== false ? `<span style="font-size:12px;color:var(--color-amber-ink)">✦ Linen Routine Card</span>` : ""}
                           </div>
-                          <p style="margin-top:6px;font-size:13px;color:var(--color-muted)">Placed ${escHtml(o.date)}${o.time ? ` at ${escHtml(o.time)}` : ""} · ${escHtml(trackLabels[step] || o.status)}</p>
+                          <p style="margin-top:6px;font-size:13px;color:var(--color-muted)">Reserved ${escHtml(o.date)}${o.time ? ` at ${escHtml(o.time)}` : ""} · ${escHtml(trackLabels[step] || o.status)}</p>
                         </div>
                         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
                           <span class="tabular-nums" style="font-size:22px;font-weight:600;margin-right:6px">${fmtPrice(o.total)}</span>
-                          <button type="button" data-ord-receipt="${escHtml(o.id)}" class="btn btn-outline btn-sm">${isOpen ? "Hide Receipt" : "View Receipt"}</button>
-                          <button type="button" data-reorder="${origIdx}" class="btn btn-dark btn-sm">Reorder All</button>
+                          <button type="button" data-ord-receipt="${escHtml(o.id)}" class="btn btn-outline btn-sm">${isOpen ? "Hide Details" : "View Details"}</button>
+                          <button type="button" data-reorder="${origIdx}" class="btn btn-dark btn-sm">Reserve Again</button>
                         </div>
                       </div>
 
-                      <div class="order-track" aria-label="Delivery progress">
+                      <div class="order-track" aria-label="Launch &amp; delivery progress">
                         ${trackLabels.map((lbl, sIdx) => `
                           <div class="order-step ${sIdx < step ? "done" : sIdx === step ? "active" : ""}">
                             <span class="order-step-num">${sIdx < step ? "✓" : `0${sIdx + 1}`}</span>${lbl}
@@ -4304,20 +4394,20 @@
                       ${isOpen ? `
                         <div class="order-receipt-box">
                           <div>
-                            <p style="font-weight:600;color:var(--color-ink);margin-bottom:4px">Delivery Destination</p>
+                            <p style="font-weight:600;color:var(--color-ink);margin-bottom:4px">Launch Alert &amp; Destination</p>
                             ${o.customer ? `
-                              <p>${escHtml(o.customer.name)} · ${escHtml(o.customer.phone)}</p>
+                              <p>${escHtml(o.customer.name)} · ${escHtml(o.customer.phone)}${o.customer.email ? ` · ${escHtml(o.customer.email)}` : ""}</p>
                               <p style="color:var(--color-muted)">${escHtml(o.customer.address)}, ${escHtml(o.customer.city)} — ${escHtml(o.customer.pin)}</p>
                             ` : `<p style="color:var(--color-muted)">Cereline Express Pan-India Courier</p>`}
-                            ${step < 3 ? `<button type="button" data-ord-advance="${origIdx}" class="copy-chip" style="margin-top:10px">Update Delivery Stage →</button>` : ""}
+                            ${step < 3 ? `<button type="button" data-ord-advance="${origIdx}" class="copy-chip" style="margin-top:10px">Update Launch Stage →</button>` : ""}
                           </div>
                           <div>
-                            <p style="font-weight:600;color:var(--color-ink);margin-bottom:6px">Invoice Summary</p>
+                            <p style="font-weight:600;color:var(--color-ink);margin-bottom:6px">${o.isPreLaunch ? "Priority Launch Summary" : "Invoice Summary"}</p>
                             <div class="drawer-summary-row"><span>Items Subtotal</span><span class="tabular-nums">${fmtPrice(subtotal)}</span></div>
                             ${discount > 0 ? `<div class="drawer-summary-row" style="color:var(--color-success)"><span>Privilege (${escHtml(o.promoLabel || "Discount")})</span><span class="tabular-nums">−${fmtPrice(discount)}</span></div>` : ""}
                             <div class="drawer-summary-row"><span>Courier Shipping</span><span class="tabular-nums">${shipping === 0 ? "Complimentary" : fmtPrice(shipping)}</span></div>
                             <div class="drawer-summary-row" style="font-weight:600;color:var(--color-ink);margin-top:6px;padding-top:6px;border-top:1px solid var(--color-line)">
-                              <span>Paid (${escHtml(o.paymentMethod || "UPI Express")})</span><span class="tabular-nums">${fmtPrice(o.total)}</span>
+                              <span>${o.isPreLaunch ? `On Launch (${escHtml(o.paymentMethod || "UPI Express")} · ₹0 due now)` : `Paid (${escHtml(o.paymentMethod || "UPI Express")})`}</span><span class="tabular-nums">${fmtPrice(o.total)}</span>
                             </div>
                           </div>
                         </div>
@@ -4507,13 +4597,15 @@
           b.addEventListener("click", () => {
             const ord = state.orders[+b.dataset.ordAdvance];
             if (!ord) return;
-            const curStep = typeof ord.trackingStep === "number" ? ord.trackingStep : 1;
+            const curStep = typeof ord.trackingStep === "number" ? ord.trackingStep : (ord.isPreLaunch ? 0 : 1);
             if (curStep < 3) {
               ord.trackingStep = curStep + 1;
-              const labels = ["Confirmed", "Packed in Amber Glass", "In Transit (Pan-India)", "Delivered"];
+              const labels = ord.isPreLaunch
+                ? ["Added to Waitlist", "First-Batch Bottling", "Launch Alert Sent", "Dispatched on Launch"]
+                : ["Confirmed", "Packed in Amber Glass", "In Transit (Pan-India)", "Delivered"];
               ord.status = labels[ord.trackingStep];
               persistOrders();
-              showToast(`Order ${ord.id}: ${ord.status}`);
+              showToast(`${ord.id}: ${ord.status}`);
               render();
             }
           })
