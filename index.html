@@ -298,26 +298,27 @@
     .bag-btn-wrap { position: relative; }
     .bag-btn-wrap .count-badge { position: absolute; right: -2px; top: -2px; border: 2px solid #FAF6EE; }
 
-    .avatar-link {
+    .header-orders-link {
       display: none;
-      width: 48px;
       height: 48px;
-      border-radius: 50% !important;
-      corner-shape: round !important;
-      overflow: hidden;
-      border: 2px solid var(--color-gold);
+      align-items: center;
+      gap: 8px;
+      border-radius: var(--radius-pill);
+      padding: 0 16px;
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--color-ink);
+      border: 1px solid rgba(196, 154, 69, 0.45);
       box-shadow: var(--shadow-card);
       flex-shrink: 0;
+      transition: background-color 0.2s, border-color 0.2s;
     }
-    @media (min-width: 640px) { .avatar-link { display: block; } }
-    .avatar-link img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50% !important;
-      corner-shape: round !important;
-      object-fit: cover;
-      object-position: center 20%;
-    }
+    @media (min-width: 640px) { .header-orders-link { display: inline-flex; } }
+    .header-orders-link svg { width: 18px; height: 18px; }
+    .header-orders-link:hover,
+    .header-orders-link.active { background: #fff; border-color: var(--color-gold); }
 
     .mobile-menu-btn { display: inline-grid; }
     @media (min-width: 900px) { .mobile-menu-btn { display: none; } }
@@ -3002,19 +3003,19 @@
       const SKIN_TEST_QUESTIONS = [
         {
           stepName: "Test 01 · Bare-Face Wash Check",
-          prompt: "Wash your face with plain cleanser/water and wait 30 minutes without applying cream. How does it feel?",
+          prompt: "Wash your face with plain cleanser or water and wait 30 minutes without applying cream. How does it feel?",
           options: [
-            { label: "Tight, stretched or flaky around cheeks & mouth", sub: "Especially noticeable after hard tap water or indoor AC — common for Indian men post-shave too", val: "dry" },
+            { label: "Tight, stretched or flaky around cheeks & mouth", sub: "Especially noticeable after hard Indian tap water or indoor AC hours", val: "dry" },
             { label: "Noticeably greasy & shiny across forehead, nose and cheeks", sub: "Fingers pick up visible oil sheen on both cheeks and forehead", val: "oily" },
             { label: "Oily shine across T-zone (forehead/nose), comfortable cheeks", sub: "The classic mixed Indian climate pattern across nose/forehead vs side cheeks", val: "combo" },
-            { label: "Warm, pink-red, itchy or slightly irritated quickly", sub: "Reacts sharply to heat, razor blades, sun, or fragranced products", val: "sensitive" }
+            { label: "Warm, pink-red, itchy or slightly irritated quickly", sub: "Reacts sharply to afternoon Indian heat, UV sun, dust, or fragranced products", val: "sensitive" }
           ]
         },
         {
           stepName: "Test 02 · Midday Blotting / Mirror Check",
           prompt: "Take a clean tissue or blotter after 4 hours in normal Indian weather. What happens?",
           options: [
-            { label: "Oil stains across all tissue spots (forehead + cheeks + chin)", sub: "Midday sweat mixes with high sebum, attracting traffic dust & visible pores", val: "oily" },
+            { label: "Oil stains across all tissue spots (forehead + cheeks + chin)", sub: "Midday heat and sweat mix with high sebum, trapping dust in visible pores", val: "oily" },
             { label: "Almost zero oil transfer — dull, papery, or thirsty lines", sub: "Skin still feels rough or asks for moisturizer even by afternoon", val: "dry" },
             { label: "Oil on forehead & nose strips; cheek tissue stays clean", sub: "T-zone needs oil balance while cheeks still appreciate light water hydration", val: "combo" },
             { label: "Minimal oil, mostly flushed or warm after stepping outdoors", sub: "Feels heat-stressed rather than greasy", val: "sensitive" }
@@ -3022,34 +3023,34 @@
         },
         {
           stepName: "Test 03 · How Moisturiser & Sun Affect You",
-          prompt: "What happens when you wear regular cream, sunscreen, or go out in sun / helmet commute?",
+          prompt: "What happens when you wear everyday cream, sunscreen, or travel in Indian sun & humidity?",
           options: [
-            { label: "Face feels sticky fast, pores clog, or chin/jaw breakouts pop up", sub: "Heavy creams make skin sweat; beard/hairline areas clog easily", val: "oily" },
-            { label: "Cream soaks right in and still feels dry or chalky hours later", sub: "Skin loses water fast in AC rooms or winter mornings", val: "dry" },
-            { label: "Nose & forehead turn shiny, while mouth/cheeks still feel tight", sub: "Need lightweight oil balance without stripping dry spots", val: "combo" },
-            { label: "Sun, shaving, or rich creams trigger prickly redness right away", sub: "Needs zero-fragrance cooling barrier comfort first", val: "sensitive" }
+            { label: "Face feels sticky fast, pores clog, or chin/jaw breakouts pop up", sub: "Heavy creams feel suffocating in Indian humidity; pores clog easily", val: "oily" },
+            { label: "Cream soaks right in and still feels dry or chalky hours later", sub: "Skin loses water fast in AC rooms, winter wind, or hard-water areas", val: "dry" },
+            { label: "Nose & forehead turn shiny, while mouth/cheeks still feel tight", sub: "Need lightweight oil balance without stripping dry cheek areas", val: "combo" },
+            { label: "Sharp sunlight, pollution dust, or rich creams trigger prickly redness right away", sub: "Needs zero-fragrance cooling barrier comfort first", val: "sensitive" }
           ]
         }
       ];
 
       const QUIZ_QUESTIONS = [
         {
-          stepName: "Parichay · Male / Female Routine",
-          prompt: "Who are we crafting this daily Indian skincare ritual for?",
+          stepName: "Parichay · Indian Weather & Climate",
+          prompt: "Which Indian city climate & sun rhythm does your skin experience daily?",
           options: [
-            { label: "Indian Men — Shaving, Stubble, Bike/Metro Commute & Sweat", sub: "Tailored for razor/beard-line comfort, T-zone shine control & zero greasy film outdoors", val: "male", tag: "Men’s Routine" },
-            { label: "Indian Women — Sun Tan, Glass Glow & SPF/Makeup Layering", sub: "Tailored for dullness/dark spots, humid T-zone clarity & pill-free wear under SPF/compact", val: "female", tag: "Women’s Routine" },
-            { label: "Universal — Gender-Neutral Daily Clarity", sub: "Pure ingredient-led AM & PM routine suited cleanly for any skin", val: "neutral", tag: "Universal Routine" }
+            { label: "Humid Coastal & Monsoon Weather (Mumbai, Chennai, Kolkata, Kochi)", sub: "Warm humid air, sweat, and sticky afternoon oil across T-zone & pores", val: "humid_city", tag: "Humid Climate" },
+            { label: "Dry Heat, Dust & Cool Winters (Delhi NCR, Jaipur, Ahmedabad, Lucknow)", sub: "Dry summer dust, sharp UV sun, hard water & winter barrier dehydration", val: "dry_north", tag: "Dry / Seasonal Climate" },
+            { label: "Moderate Weather & Long AC Hours (Bengaluru, Pune, Hyderabad, Hills)", sub: "Balanced outdoor air paired with indoor AC dehydration and daily commute UV", val: "moderate_city", tag: "Moderate & AC Climate" }
           ]
         },
         {
           stepName: "Prakriti · Oily vs. Dry Skin Check",
           prompt: "After washing your face and waiting 30 minutes, what matches your skin type best?",
           options: [
-            { label: "Oily Skin — Greasy shine everywhere & visible nose/cheek pores", sub: "Sticky by afternoon, blackheads, or breakout-prone in humidity", val: "oily", tag: "Oily Skin" },
-            { label: "Dry Skin — Tight, dull, or flaky after wash / in AC rooms", sub: "Feels parched from hard water, shaving friction, or cool air", val: "dry", tag: "Dry Skin" },
-            { label: "Combination — Shiny forehead/nose, normal or dry cheeks", sub: "Needs T-zone balance without over-drying cheek barrier", val: "combo", tag: "Combination Skin" },
-            { label: "Sensitive / Sun-Stressed — Flushes red or stings quickly", sub: "Reactive to strong sun, daily shaving, or harsh active products", val: "sensitive", tag: "Sensitive Skin" }
+            { label: "Oily Skin — Greasy shine everywhere & visible nose/cheek pores", sub: "Sticky by afternoon, blackheads, or breakout-prone in Indian humidity", val: "oily", tag: "Oily Skin" },
+            { label: "Dry Skin — Tight, dull, or flaky after wash / in AC rooms", sub: "Feels parched from hard Indian tap water, winter air, or sun exposure", val: "dry", tag: "Dry Skin" },
+            { label: "Combination — Shiny forehead/nose, normal or dry cheeks", sub: "Needs T-zone balance without over-drying the cheek barrier", val: "combo", tag: "Combination Skin" },
+            { label: "Sensitive / Sun-Stressed — Flushes red or stings quickly", sub: "Reactive to sharp afternoon Indian sun, pollution dust, or harsh actives", val: "sensitive", tag: "Sensitive Skin" }
           ]
         },
         {
@@ -3057,27 +3058,27 @@
           prompt: "Which concern bothers you most in the mirror right now?",
           options: [
             { label: "Sun tan, uneven pigmentation & dull tired tone", sub: "Lift outdoor commute/UV tan & post-pimple dark marks naturally", val: "tan_dull", tag: "Tan & Dark Spots" },
-            { label: "Excess midday oil, open pores & post-acne marks", sub: "Balanced matte clarity with zero heavy cream feel", val: "pores_marks", tag: "Oil & Pore Control" },
-            { label: "Blackheads, whiteheads & active breakouts (nose/chin/beard line)", sub: "Deep pore clearing without flaky over-peeling", val: "acne_bha", tag: "Clear Congestion" },
-            { label: "Dehydration lines, tightness & rough thirsty skin", sub: "Instant water bounce that layers cleanly under cream or SPF", val: "dehydrated", tag: "Deep Water Hydration" },
-            { label: "Dull, uneven texture needing soft glowing smoothness", sub: "Silkier skin texture for everyday confidence & occasions", val: "glass_rice", tag: "Glass-Skin Glow" },
-            { label: "Razor burn, heat redness & sensitive barrier stress", sub: "Immediate cooling calm after shaving, sun, or workouts", val: "red_calm", tag: "Cooling Soothing Relief" }
+            { label: "Excess midday oil, open pores & post-acne marks", sub: "Balanced matte clarity with zero heavy cream feel in humidity", val: "pores_marks", tag: "Oil & Pore Control" },
+            { label: "Blackheads, whiteheads & congested nose/chin pores", sub: "Deep pore clearing without flaky over-peeling", val: "acne_bha", tag: "Clear Congestion" },
+            { label: "Dehydration lines, tightness & rough thirsty skin", sub: "Instant water bounce that layers cleanly under moisturiser and SPF", val: "dehydrated", tag: "Deep Water Hydration" },
+            { label: "Dull, uneven texture needing soft glowing smoothness", sub: "Silkier skin texture for natural everyday Indian radiance", val: "glass_rice", tag: "Glass-Skin Glow" },
+            { label: "Sun heat redness, pollution sting & sensitive barrier stress", sub: "Immediate cooling calm after intense heat, sun, or outdoor travel", val: "red_calm", tag: "Cooling Soothing Relief" }
           ]
         },
         {
-          stepName: "Parivesh · Daily Indian Environment",
+          stepName: "Parivesh · Daily Indian Routine",
           prompt: "What puts the most stress on your skin Monday to Sunday?",
           options: [
-            { label: "Outdoor UV sun, dust, bike helmet or metro commute", sub: "Needs daytime antioxidant shield against tanning & pollution", val: "pollution", tag: "Sun & Commute" },
-            { label: "Long AC office/college hours & late-night screen fatigue", sub: "Needs continuous moisture lock so skin stays plump indoors", val: "indoor_ac", tag: "Indoor AC & Screens" },
-            { label: "Hot weather, gym sweat, humid climate & clogged pores", sub: "Needs featherlight non-comedogenic drops that let pores breathe", val: "humid_sweat", tag: "Heat & Humidity" }
+            { label: "Outdoor Indian sun, dust & daily city commute", sub: "Needs daytime antioxidant shield against UV tanning & pollution", val: "pollution", tag: "Sun & Commute" },
+            { label: "Long AC office/study hours & late-night screen fatigue", sub: "Needs continuous moisture lock so skin stays plump indoors", val: "indoor_ac", tag: "Indoor AC & Screens" },
+            { label: "Hot weather, exercise sweat, humid climate & clogged pores", sub: "Needs featherlight non-comedogenic drops that let pores breathe", val: "humid_sweat", tag: "Heat & Humidity" }
           ]
         },
         {
           stepName: "Sparsha · Finish & Experience",
           prompt: "What texture & pace do you want in your routine?",
           options: [
-            { label: "Fast-absorbing invisible water drop (zero stickiness under SPF/beards)", sub: "Disappears in 10 seconds with zero white cast or oiliness", val: "weightless", tag: "Zero-Stick Finish" },
+            { label: "Fast-absorbing invisible water drop (zero stickiness under SPF)", sub: "Disappears in 10 seconds with zero white cast or oiliness in heat", val: "weightless", tag: "Zero-Stick Finish" },
             { label: "Mild & beginner-safe — never used active serums before", sub: "Gentle percentages designed to avoid purging or sting", val: "beginner", tag: "Beginner Safe" },
             { label: "Focused PM clearing for stubborn blackheads & bumpy texture", sub: "Ready for targeted 2% BHA nights 2–3 times weekly", val: "targeted", tag: "Targeted Night Care" }
           ]
@@ -3321,6 +3322,7 @@
       const ICON_SEARCH = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>`;
       const ICON_CHEVRON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>`;
       const ICON_MENU = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>`;
+      const ICON_ORDERS = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg>`;
 
       let toastTimer;
       function showToast(msg) {
@@ -3668,7 +3670,7 @@
               <span style="display:inline-flex;align-items:center;gap:6px;border-radius:999px;border:1px solid rgba(223,186,107,0.55);background:rgba(250,246,238,0.1);padding:5px 14px;font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-gold-pale)">✦ Coming Very Soon · First Drop</span>
               <h2 style="margin-top:14px;font-family:var(--font-serif);font-size:36px;font-weight:600;line-height:1.06;color:#FAF6EE">This Product Will Launch Soon</h2>
               <p style="margin-top:10px;font-size:15px;line-height:1.6;color:rgba(250,246,238,0.88)">
-                Thank you, <strong>${recipient}</strong>! We are putting the final touches on Cereline Botanicals’ inaugural batch — you have been <strong>added to our Priority Launch Waitlist</strong> for early access.
+                Dhanyavaad, <strong>${recipient}</strong>! We are putting the final touches on Cereline Botanicals’ inaugural batch — you have been <strong>added to our Priority Launch Waitlist</strong> for early access.
               </p>
               <div class="waitlist-chip-list">
                 ${itemLabels.map((lbl) => `<span style="border-radius:999px;background:rgba(250,246,238,0.12);border:1px solid rgba(223,186,107,0.35);padding:5px 12px;font-size:12px;color:var(--color-gold-pale)">${escHtml(lbl)}</span>`).join("")}
@@ -3765,8 +3767,9 @@
                 </button>
                 <span data-bag-count class="round count-badge" style="display:${bCount > 0 ? "inline-flex" : "none"}">${bCount}</span>
               </div>
-              <a href="#/orders" aria-label="Your orders" title="Your orders" class="round avatar-link">
-                <img src="${IMG_RITUAL}" alt="Your orders" class="round" width="48" height="48" />
+              <a href="#/orders" aria-label="Your orders" title="Your orders" class="header-orders-link ${activeRoute === "orders" ? "active" : ""}">
+                ${ICON_ORDERS}
+                <span>Your Orders</span>
               </a>
               <button type="button" id="toggle-mobile-nav" aria-label="Toggle menu" class="round icon-btn header-pill-btn mobile-menu-btn">
                 ${ICON_MENU}
@@ -4059,14 +4062,14 @@
                 <div class="quiz-promo-content">
                   <p class="quiz-promo-eyebrow">${ICON_SPARKLES} Twacha Sutra · Skin Consultation</p>
                   <h2 class="quiz-promo-h2">Discover your Dinacharya drops.</h2>
-                  <p class="quiz-promo-lead">Our consultation for Indian men &amp; women includes a 3-step Oily vs. Dry skin test and pairs your daily lifestyle with your ideal primary and companion serums.</p>
+                  <p class="quiz-promo-lead">Our Indian skincare consultation includes a 3-step Oily vs. Dry skin test and pairs your Indian climate and daily lifestyle with your ideal primary and companion serums.</p>
                 </div>
                 <div class="quiz-promo-bottom">
                   <a href="#/quiz" class="btn btn-white btn-lg">
                     Begin Twacha Sutra ${ICON_ARROW_R}
                   </a>
                   <div class="quiz-float-bottle">
-                    <img src="${IMG_TWACHA}" alt="Indian woman applying facial serum beside an antique brass mirror" />
+                    <img src="${IMG_TWACHA}" alt="Cereline botanical skincare ritual beside an antique brass mirror" />
                   </div>
                 </div>
               </div>
@@ -4392,42 +4395,42 @@
           oily: {
             title: "Oily Skin Type",
             badge: "Excess Sebum & Midday Shine",
-            summary: "Your sebaceous glands stay active across cheeks, forehead, and nose — trapping sweat, dust, and helmet friction easily.",
-            menNote: "For Indian Men: Choose lightweight water drops (10% Niacinamide + 1% Zinc AM, 2% Salicylic PM 2–3 nights/week) that keep T-zone matte under helmets and outdoor sun without greasy creams.",
-            womenNote: "For Indian Women: Use 10% Niacinamide + 1% Zinc in the morning beneath weightless SPF so oil doesn’t break through compact, paired with PM 2% Salicylic BHA nights.",
+            summary: "Your sebaceous glands stay active across cheeks, forehead, and nose — trapping heat, sweat, and Indian city dust inside pores.",
+            amNote: "Press 2–3 drops of 10% Niacinamide + 1% Zinc onto clean skin every morning before weightless gel moisturizer and broad-spectrum SPF 30+ so T-zone oil stays balanced all day.",
+            pmNote: "Alternate clean nights between 10% Niacinamide + 1% Zinc and 2% Salicylic Acid (BHA, 2–3 nights weekly) to decongest stubborn blackheads without stripping.",
             recSlugs: ["cereline-niacinamide-serum", "cereline-salicylic-serum"]
           },
           dry: {
             title: "Dry / Dehydrated Skin Type",
             badge: "Tightness After Cleanse · Moisture-Thirsty Barrier",
-            summary: "Your barrier loses surface water rapidly in indoor AC, winter wind, hard tap water, or after daily cleansing/shaving.",
-            menNote: "For Indian Men: Post-shave tightness & flaky cheek patches respond fastest to 2% Hyaluronic Acid + Vitamin B5 on damp skin right after washing, plus 50% Aloe Vera after razors.",
-            womenNote: "For Indian Women: Press 2% Hyaluronic Acid + Vitamin B5 over damp skin within 60 seconds before moisturizer/SPF, and pair AM or PM with 30% Fermented Rice Water for bouncy softness.",
+            summary: "Your barrier loses surface water rapidly in indoor AC rooms, cool Indian winter wind, or after washing with mineral-heavy tap water.",
+            amNote: "Apply 2–3 drops of 2% Hyaluronic Acid + Vitamin B5 on slightly damp skin within 60 seconds of washing, seal with nourishing cream, and finish with broad-spectrum SPF 30+.",
+            pmNote: "Pair 30% Fermented Rice Water with Cereline Barrier moisturizer at night to lock plump, bouncy hydration inside while you rest.",
             recSlugs: ["cereline-hyaluronic-serum", "cereline-rice-water-serum"]
           },
           combo: {
             title: "Combination Skin Type",
             badge: "Oily T-Zone (Forehead/Nose) + Balanced/Dry Cheeks",
-            summary: "Your forehead and nose get shiny in humid Indian afternoons while cheeks remain comfortable or slightly tight indoors.",
-            menNote: "For Indian Men: Target nose/forehead shine cleanly with 10% Niacinamide + 1% Zinc while keeping overall hydration light and sweat-free.",
-            womenNote: "For Indian Women: Layer 30% Fermented Rice Water + 5% Niacinamide or 10% Vitamin C by day and press 2% Hyaluronic Acid over drier cheek zones.",
+            summary: "Your forehead and nose turn shiny in humid Indian afternoons while side cheeks remain neutral or slightly tight indoors.",
+            amNote: "Smooth 10% Vitamin C + E or 30% Fermented Rice Water every morning for even brightness, layering a touch of weightless moisturizer before daily SPF 30+.",
+            pmNote: "Use 10% Niacinamide + 1% Zinc over your nose and T-zone while pressing 2% Hyaluronic Acid across drier cheek areas for balanced overnight comfort.",
             recSlugs: ["cereline-niacinamide-serum", "cereline-vitamin-c-serum"]
           },
           sensitive: {
             title: "Sensitive / Sun-Reactive Skin Type",
             badge: "Flushes Easily · Needs Cooling Barrier Care",
-            summary: "Your skin reacts fast to sharp UV sun, daily shaving friction, pollution, or heavy fragranced formulas.",
-            menNote: "For Indian Men: Replace alcohol aftershaves with 50% Aloe Vera + 2% Panthenol + 2.5% Centella to cool razor redness immediately.",
-            womenNote: "For Indian Women: Calm afternoon heat redness and sun sensitivity with 50% Aloe Vera + Panthenol plus 2% Hyaluronic Acid + Vitamin B5.",
+            summary: "Your skin barrier reacts fast to intense Indian afternoon heat, UV rays, urban dust, or overly strong exfoliating formulas.",
+            amNote: "Calm morning and midday heat stress with 50% Aloe Vera + 2% Panthenol + 2.5% Centella before gentle mineral or zero-sting broad-spectrum SPF 30+.",
+            pmNote: "Keep evenings gentle with 2% Hyaluronic Acid + Vitamin B5 and 50% Aloe Vera — avoid daily acids until your barrier feels completely serene.",
             recSlugs: ["cereline-aloe-vera-serum", "cereline-hyaluronic-serum"]
           }
         };
         const skinDiag = SKIN_PROFILES[diagnosedKey];
         const sq = SKIN_TEST_QUESTIONS[state.skinTestStep] || SKIN_TEST_QUESTIONS[0];
 
-        /* 5-Step Serum Consultation Scoring (Indian Male & Female Perspective) */
+        /* 5-Step Serum Consultation Scoring (Indian Skin & Climate Perspective) */
         const q = QUIZ_QUESTIONS[state.quizStep] || QUIZ_QUESTIONS[0];
-        const [persona, skin, concern, env, finish] = state.quizAnswers;
+        const [climate, skin, concern, env, finish] = state.quizAnswers;
 
         const scores = {
           "cereline-vitamin-c-serum": 0,
@@ -4438,12 +4441,15 @@
           "cereline-aloe-vera-serum": 0
         };
 
-        if (persona === "male") {
+        if (climate === "humid_city") {
           scores["cereline-niacinamide-serum"] += 1;
-          scores["cereline-aloe-vera-serum"] += 1;
-        } else if (persona === "female") {
+          scores["cereline-salicylic-serum"] += 1;
+        } else if (climate === "dry_north") {
+          scores["cereline-hyaluronic-serum"] += 1;
           scores["cereline-vitamin-c-serum"] += 1;
+        } else if (climate === "moderate_city") {
           scores["cereline-rice-water-serum"] += 1;
+          scores["cereline-hyaluronic-serum"] += 1;
         }
 
         if (skin === "oily") { scores["cereline-salicylic-serum"] += 2; scores["cereline-niacinamide-serum"] += 2; }
@@ -4480,23 +4486,23 @@
         }).filter(Boolean);
 
         const skinReason = chosenTags.length >= 2
-          ? `Tailored for <strong>${chosenTags.join(" · ")}</strong> — calibrated around Indian humidity, sun, and everyday comfort.`
+          ? `Tailored for <strong>${chosenTags.join(" · ")}</strong> — calibrated around Indian weather, sun exposure, and everyday skin comfort.`
           : primary.shortDesc;
 
-        const morningRitualTip = persona === "male"
-          ? "Press 2–3 drops after morning face wash or shave → wait 10s (zero sticky film under helmet) → broad-spectrum SPF 30+"
-          : persona === "female"
-            ? "Press 2–3 drops gently over clean skin → light moisturizer → broad-spectrum SPF 30+ (smooth under daily makeup)"
-            : "Cleanse → press 2–3 drops → moisturizer → morning broad-spectrum SPF 30+";
+        const morningRitualTip = climate === "humid_city"
+          ? "Press 2–3 drops gently over clean skin → allow 10s sweat-free absorption → weightless broad-spectrum SPF 30+"
+          : climate === "dry_north"
+            ? "Press 2–3 drops onto damp cleansed skin → nourishing moisturiser lock → broad-spectrum SPF 30+"
+            : "Cleanse gently → press 2–3 drops → light moisturiser → morning broad-spectrum SPF 30+";
 
         return `
           <div class="subpage-header-wrap">${renderHeader("quiz")}</div>
           <main class="container-main">
             <div style="margin-bottom:24px">
-              <p class="eyebrow">Twacha Sutra · Indian Men &amp; Women Skin Consultation</p>
+              <p class="eyebrow">Twacha Sutra · Indian Skin Consultation</p>
               <h1 class="section-h2">Know Your Skin Type &amp; Find Your Serum</h1>
               <div class="quiz-mode-tabs" role="tablist" aria-label="Choose Twacha Sutra consultation mode">
-                <button type="button" role="tab" aria-selected="${!isSkinTest}" data-quiz-mode="finder" class="mode-tab-btn ${!isSkinTest ? "active" : ""}">5-Step Serum Finder (Men &amp; Women)</button>
+                <button type="button" role="tab" aria-selected="${!isSkinTest}" data-quiz-mode="finder" class="mode-tab-btn ${!isSkinTest ? "active" : ""}">5-Step Indian Serum Finder</button>
                 <button type="button" role="tab" aria-selected="${isSkinTest}" data-quiz-mode="skin_test" class="mode-tab-btn ${isSkinTest ? "active" : ""}">Oily vs. Dry Skin Type Test</button>
               </div>
             </div>
@@ -4504,9 +4510,9 @@
             <div class="quiz-grid">
               <div class="wall-calm quiz-promo-card">
                 <div class="quiz-promo-content">
-                  <p class="quiz-promo-eyebrow">${ICON_SPARKLES} ${isSkinTest ? "Prakriti · Skin Type Identifier" : "Twacha Sutra · Men & Women"}</p>
-                  <h2 class="quiz-promo-h2">${isSkinTest ? (state.skinTestDone ? `Result: ${skinDiag.title}` : "Is your skin Oily, Dry, or Mixed?") : (state.quizDone ? "Matched for your Indian routine." : "Built for Indian men & women.")}</h2>
-                  <p class="quiz-promo-lead">${isSkinTest ? "Not sure whether your skin is oily, dry, combination, or sensitive? Complete our 3-question mirror & tissue check tailored for Indian weather, shaving, AC rooms, and commute sweat." : "Designed around both Indian men’s grooming (shaving irritation, bike/helmet sweat, shine control) and Indian women’s routines (sun tan, under-SPF glow, T-zone clarity)."}</p>
+                  <p class="quiz-promo-eyebrow">${ICON_SPARKLES} ${isSkinTest ? "Prakriti · Skin Type Identifier" : "Twacha Sutra · Crafted for India"}</p>
+                  <h2 class="quiz-promo-h2">${isSkinTest ? (state.skinTestDone ? `Result: ${skinDiag.title}` : "Is your skin Oily, Dry, or Mixed?") : (state.quizDone ? "Matched for your Indian routine." : "Crafted for Indian skin & climate.")}</h2>
+                  <p class="quiz-promo-lead">${isSkinTest ? "Not sure whether your skin is oily, dry, combination, or sensitive? Complete our 3-question mirror & tissue check calibrated around Indian weather, hard tap water, indoor AC, and sun exposure." : "Tailored exclusively around Indian humidity, monsoons, winter dryness, hard water, and everyday UV sun — for featherlight water-based clarity."}</p>
                   ${!isSkinTest && chosenTags.length > 0 ? `
                     <div class="quiz-live-pills">
                       ${chosenTags.map((t) => `<span class="quiz-live-pill">✦ ${t}</span>`).join("")}
@@ -4564,12 +4570,12 @@
 
                     <div class="dinacharya-grid" style="margin-top:16px">
                       <div class="dinacharya-card">
-                        <strong style="color:var(--color-ink)">Male Grooming Guide</strong><br />
-                        ${skinDiag.menNote}
+                        <strong style="color:var(--color-ink)">Pratah · Morning Indian Ritual</strong><br />
+                        ${skinDiag.amNote}
                       </div>
                       <div class="dinacharya-card">
-                        <strong style="color:var(--color-ink)">Female Routine Guide</strong><br />
-                        ${skinDiag.womenNote}
+                        <strong style="color:var(--color-ink)">Sandhya · Evening Recovery</strong><br />
+                        ${skinDiag.pmNote}
                       </div>
                     </div>
 
@@ -4660,7 +4666,7 @@
 
                     <div class="dinacharya-grid">
                       <div class="dinacharya-card">
-                        <strong style="color:var(--color-ink)">Pratah · Morning (${persona === "male" ? "Men’s AM" : persona === "female" ? "Women’s AM" : "Daily AM"})</strong><br />
+                        <strong style="color:var(--color-ink)">Pratah · Morning Ritual</strong><br />
                         ${morningRitualTip} (with <em>${amSerum.name.replace("Cereline ", "")}</em>)
                       </div>
                       <div class="dinacharya-card">
@@ -5254,7 +5260,7 @@
             rating: state.reviewDraftRating || 5
           });
           saveJSON("cereline_v2_reviews", state.reviews);
-          showToast("Thank you — your review is published");
+          showToast("Dhanyavaad — your review is published");
           render();
         });
 
@@ -5438,7 +5444,7 @@
             return;
           }
           msg.style.color = "var(--color-success)";
-          msg.textContent = "Welcome to the Cereline atelier list.";
+          msg.textContent = "Dhanyavaad — welcome to the Cereline atelier list.";
           msg.style.display = "block";
           inp.value = "";
         });
@@ -5521,7 +5527,7 @@
           });
           saveJSON("cereline_v2_reviews", state.reviews);
           modal.classList.remove("open");
-          showToast("Review published");
+          showToast("Dhanyavaad — your review is published");
           render();
         });
       }
