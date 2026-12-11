@@ -1625,7 +1625,86 @@
       gap: 8px;
     }
 
-    /* Cultural Mughal Jharokha Sanctuary Entrance Portal (Desktop & Mobile) */
+    /* Interactive Reviews, Quiz Modes & Ingredient Safety Guide */
+    .review-writer-card {
+      margin-top: 20px;
+      border-radius: var(--radius-card);
+      border: 1px solid rgba(196, 154, 69, 0.35);
+      background: var(--color-surface);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+    .star-picker { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; }
+    .star-pick-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--color-line-strong);
+      background: var(--color-page);
+      color: var(--color-faint);
+      transition: transform 0.15s, border-color 0.2s, color 0.2s, background-color 0.2s;
+    }
+    .star-pick-btn.lit { color: var(--color-gold); border-color: var(--color-gold); background: var(--color-surface-2); }
+    .star-pick-btn:hover { transform: scale(1.06); }
+    .inci-mode-tabs, .quiz-mode-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--color-line-strong);
+      background: var(--color-page);
+    }
+    .mode-tab-btn {
+      min-height: 36px;
+      padding: 0 16px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-ink-2);
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .mode-tab-btn.active { background: var(--color-ink); color: var(--color-gold-pale); }
+    .safety-grid {
+      margin-top: 18px;
+      display: grid;
+      gap: 12px;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    @media (min-width: 640px) { .safety-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .safety-card {
+      border-radius: 18px;
+      border: 1px solid var(--color-line);
+      background: #FFFFFF;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+    .safety-badge {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      gap: 5px;
+      border-radius: var(--radius-pill);
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(30, 90, 62, 0.1);
+      color: var(--color-success);
+      border: 1px solid rgba(30, 90, 62, 0.24);
+    }
+    .safety-badge--caution {
+      background: rgba(196, 154, 69, 0.16);
+      color: var(--color-amber-ink);
+      border-color: rgba(196, 154, 69, 0.45);
+    }
+
+    /* Cultural Mughal Jharokha Sanctuary Entrance Portal (Desktop & Mobile 3D) */
     body.intro-locked { overflow: hidden; height: 100vh; height: 100dvh; }
     .intro-portal {
       position: fixed;
@@ -1637,7 +1716,7 @@
       display: grid;
       place-items: center;
       padding: max(20px, env(safe-area-inset-top)) 16px calc(86px + env(safe-area-inset-bottom));
-      perspective: 1400px;
+      perspective: 1200px;
       touch-action: none;
       user-select: none;
       -webkit-user-select: none;
@@ -1647,28 +1726,6 @@
       will-change: opacity;
     }
     .intro-portal.is-hidden { display: none; }
-    .intro-skip-btn {
-      position: fixed;
-      top: max(16px, env(safe-area-inset-top));
-      right: max(16px, env(safe-area-inset-right));
-      z-index: 10;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      height: 36px;
-      padding: 0 14px;
-      border-radius: var(--radius-pill);
-      border: 1px solid rgba(223, 186, 107, 0.45);
-      background: rgba(11, 28, 19, 0.72);
-      backdrop-filter: blur(8px);
-      color: var(--color-gold-pale);
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
-    }
-    .intro-skip-btn:hover { background: var(--color-gold-pale); color: var(--color-hero-deep); border-color: var(--color-gold-pale); }
     .intro-lattice {
       position: absolute;
       inset: -16%;
@@ -1799,13 +1856,13 @@
       position: absolute;
       top: 0;
       bottom: 0;
-      width: 50.5%;
+      width: 50.2%;
       background: linear-gradient(155deg, #FCF8EF 0%, #F4EBD8 58%, #EBDCC1 100%);
+      backface-visibility: hidden;
       will-change: transform, opacity;
     }
     .intro-door--left {
       left: 0;
-      border-right: 1px solid rgba(196, 154, 69, 0.55);
       transform-origin: left center;
       background-image:
         radial-gradient(circle at 82% 50%, rgba(196, 154, 69, 0.16) 0%, transparent 55%),
@@ -1813,19 +1870,10 @@
     }
     .intro-door--right {
       right: 0;
-      border-left: 1px solid rgba(196, 154, 69, 0.55);
       transform-origin: right center;
       background-image:
         radial-gradient(circle at 18% 50%, rgba(196, 154, 69, 0.16) 0%, transparent 55%),
         linear-gradient(205deg, #FCF8EF 0%, #F4EBD8 58%, #EBDCC1 100%);
-    }
-    .intro-door::after {
-      content: "";
-      position: absolute;
-      inset: 22% 16% 12%;
-      border: 1px solid rgba(196, 154, 69, 0.34);
-      border-radius: 60px 60px 4px 4px;
-      pointer-events: none;
     }
     .intro-jharokha-bg {
       position: absolute;
@@ -1907,14 +1955,6 @@
       letter-spacing: 0.04em;
       color: var(--color-ink);
       text-shadow: 0 1px 10px rgba(250, 246, 238, 0.9);
-    }
-    .intro-sub-hint {
-      margin-top: 6px;
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--color-amber-ink);
-      font-weight: 500;
     }
     .intro-cue {
       position: fixed;
@@ -2028,7 +2068,6 @@
 </head>
 <body class="intro-locked">
   <div id="cereline-intro" class="intro-portal" role="dialog" aria-modal="true" aria-label="Welcome to Cereline">
-    <button type="button" id="intro-skip-btn" class="intro-skip-btn">Skip →</button>
     <div class="intro-lattice" id="intro-lattice" aria-hidden="true"></div>
     <div class="intro-aura" id="intro-aura" aria-hidden="true"></div>
 
@@ -2090,7 +2129,6 @@
         </button>
         <div class="intro-ornament-rule" aria-hidden="true">❖</div>
         <p class="intro-tagline">Clear Skin, Honestly.</p>
-        <span class="intro-sub-hint">Tap Emblem or Zoom In</span>
       </div>
     </div>
 
@@ -2727,90 +2765,321 @@
         { name: "Soothing Calm", sub: "50% Aloe Vera + Centella", image: IMG_ALOE }
       ];
 
-      const TESTIMONIALS = [
-        {
-          quote: "“Cereline 10% Vitamin C absorbed fast on dry skin with zero stickiness, and layering 2% Hyaluronic Acid over damp skin gave an effortless glow.”",
-          name: "Aisha K.",
-          meta: "21 · New Delhi · 10% Vitamin C & 2% Hyaluronic",
-          avatar: IMG_RITUAL
+      const INGREDIENT_GUIDE = {
+        "Aqua (Water)": {
+          plainName: "Purified Cosmetic Water",
+          whatItIs: "Pharmaceutical-grade deionized water that acts as the weightless base of our water-based serums so actives spread evenly without greasiness.",
+          safeStatus: "Safe · Universal Cosmetic Base",
+          caution: false,
+          safetyNote: "100% safe, non-comedogenic, and free of mineral oils or heavy silicones."
         },
-        {
-          quote: "“The 10% Niacinamide + 1% Zinc paired with Fermented Rice Water balanced T-zone shine and refined my pores without feeling heavy in humid Bengaluru.”",
-          name: "Rohan M.",
-          meta: "26 · Bengaluru · 10% Niacinamide + Rice Water",
-          avatar: IMG_NIACINAMIDE
+        "Niacinamide": {
+          plainName: "Vitamin B3",
+          whatItIs: "A well-studied multi-tasking vitamin that calms excess oil production, refines enlarged-looking pores, and brightens post-blemish marks.",
+          safeStatus: "Safe · Clinically Validated",
+          caution: false,
+          safetyNote: "Safe for AM & PM daily use on oily, combination, and blemish-prone skin across Indian climates."
         },
-        {
-          quote: "“2% Salicylic Acid (2–3 PM nights a week) cleared chin congestion cleanly, while 50% Aloe Vera + Panthenol cools sun redness on contact.”",
-          name: "Meera S.",
-          meta: "24 · Pune · 2% Salicylic & 50% Aloe Vera",
-          avatar: IMG_ALOE
+        "Zinc PCA": {
+          plainName: "Zinc Botanical Salt",
+          whatItIs: "A mineral-derived amino acid complex that reduces surface sebum shine while keeping skin balanced instead of stripped.",
+          safeStatus: "Safe · Gentle Oil Regulator",
+          caution: false,
+          safetyNote: "Non-irritating and safe for daily acne-prone and oily skin routines."
+        },
+        "3-O-Ethyl Ascorbic Acid": {
+          plainName: "Stable Vitamin C Derivative",
+          whatItIs: "A water-and-oil compatible form of Vitamin C that stays stable longer without oxidizing quickly, brightening dull skin and sun spots.",
+          safeStatus: "Safe · Beginner-Friendly Active",
+          caution: false,
+          safetyNote: "Milder than raw L-Ascorbic Acid at high acidity; formulated at 10% for comfort. Mild first-time tingling can occur — patch test first."
+        },
+        "Tocopheryl Acetate": {
+          plainName: "Vitamin E Antioxidant",
+          whatItIs: "A stabilized form of Vitamin E that shields Vitamin C from premature breakdown and defends skin lipids against urban pollution.",
+          safeStatus: "Safe · Antioxidant",
+          caution: false,
+          safetyNote: "Globally established safe cosmetic antioxidant at 0.50%."
+        },
+        "Ferulic Acid": {
+          plainName: "Plant-Derived Antioxidant Stabilizer",
+          whatItIs: "A botanical phenolic compound naturally found in bran/oats that boosts the stability and photoprotection power of Vitamin C and E.",
+          safeStatus: "Safe · Botanical Stabilizer",
+          caution: false,
+          safetyNote: "Used at 0.30% strictly as an antioxidant stabilizer; completely safe."
+        },
+        "Salicylic Acid": {
+          plainName: "BHA (Beta-Hydroxy Acid)",
+          whatItIs: "An oil-soluble exfoliant that dives deep inside congested pores to dissolve blackheads, trapped sebum, and dead cell buildup.",
+          safeStatus: "Safe at 2% Limit · Evening + AM SPF",
+          caution: true,
+          safetyNote: "Formulated at the exact global leave-on safety limit of 2.00%. May increase sun sensitivity — use PM only (2–3 nights/week) and wear SPF daily."
+        },
+        "Camellia Sinensis Leaf Extract": {
+          plainName: "Green Tea Leaf Extract",
+          whatItIs: "Antioxidant-rich botanical extract from green tea leaves that calms active breakout redness while exfoliating.",
+          safeStatus: "Safe · Botanical Calmer",
+          caution: false,
+          safetyNote: "Pure plant extract safe for sensitive and acne-prone skin."
+        },
+        "Oryza Sativa (Rice) Ferment Filtrate": {
+          plainName: "30% Fermented Rice Water",
+          whatItIs: "Traditional fermented rice distillate packed with skin-softening amino acids, inositol, and minerals for glass-skin radiance.",
+          safeStatus: "Safe · Traditional Botanical",
+          caution: false,
+          safetyNote: "Gentle food-inspired ferment at 30.00%; slight natural color or aroma variation between batches is normal."
+        },
+        "Alpha-Arbutin": {
+          plainName: "Bearberry-Derived Brightener",
+          whatItIs: "A clean biosynthetic brightening molecule that softens stubborn uneven tone and post-sun pigmentation spots without harsh bleaching.",
+          safeStatus: "Safe · Hydroquinone-Free (1%)",
+          caution: false,
+          safetyNote: "At 1.00% it complies cleanly with EU/Indian cosmetic safety guidance and pairs gently with sunscreen."
+        },
+        "Aloe Barbadensis Leaf Juice": {
+          plainName: "Pure Indian Aloe Vera Juice",
+          whatItIs: "Vitamin- and polysaccharide-rich botanical juice used at 50.00% as the soothing primary base of our calming serum.",
+          safeStatus: "Safe · Soothing Botanical Base",
+          caution: false,
+          safetyNote: "Ultra-gentle on heat redness, after-sun warmth, and post-shave skin sensitivity."
+        },
+        "Centella Asiatica Extract": {
+          plainName: "Gotu Kola / Cica Extract",
+          whatItIs: "Celebrated Ayurvedic & botanical leaf extract (2.50%) known to calm reactive skin and support barrier recovery.",
+          safeStatus: "Safe · Soothing Herb",
+          caution: false,
+          safetyNote: "Safe for sensitive and irritated complexions."
+        },
+        "Hydrolyzed Hyaluronic Acid": {
+          plainName: "Low-Weight Hyaluronic Acid",
+          whatItIs: "Smaller fragmented hyaluronic molecules designed to sink deeper into surface layers for multi-level moisture retention.",
+          safeStatus: "Safe · Biomimetic Humectant",
+          caution: false,
+          safetyNote: "Naturally mirrors the hyaluronic acid already present in human skin; 100% safe."
+        },
+        "Sodium Hyaluronate": {
+          plainName: "Water-Binding Hyaluronic Salt",
+          whatItIs: "Classic hydrating salt form of Hyaluronic Acid that holds hundreds of times its weight in water for a plump, dewy surface.",
+          safeStatus: "Safe · Everyday Humectant",
+          caution: false,
+          safetyNote: "Non-irritating, safe for all skin types including eye contour perimeter and pregnancy-safe."
+        },
+        "Sodium Acetylated Hyaluronate": {
+          plainName: "Surface-Anchoring Hyaluronic Acid",
+          whatItIs: "An upgraded hyaluronic derivative that clings gently to surface skin cells to prevent moisture evaporation in dry AC air.",
+          safeStatus: "Safe · Long-Lasting Humectant",
+          caution: false,
+          safetyNote: "Biocompatible and gentle at 0.30% for 24-hour surface softness."
+        },
+        "Panthenol": {
+          plainName: "Pro-Vitamin B5",
+          whatItIs: "A comforting vitamin humectant that draws in moisture while calming redness, post-shave stinging, or compromised barriers.",
+          safeStatus: "Safe · Dermatologist Favorite",
+          caution: false,
+          safetyNote: "Exceptionally gentle; used even in baby-care and barrier-repair formulas."
+        },
+        "Allantoin": {
+          plainName: "Comfrey-Inspired Skin Soother",
+          whatItIs: "A soothing botanical compound that calms reactivity and offsets dryness around stronger actives like BHA or Vitamin C.",
+          safeStatus: "Safe · Gentle Calming Agent",
+          caution: false,
+          safetyNote: "Non-sensitizing and safe across daily sensitive-skin care (0.20%–0.25%)."
+        },
+        "Betaine": {
+          plainName: "Sugar-Beet Osmolyte",
+          whatItIs: "A plant-derived hydration regulator that balances water movement inside surface skin cells without heavy residue.",
+          safeStatus: "Safe · Natural Osmolyte",
+          caution: false,
+          safetyNote: "Gentle, biodegradable, and completely safe at 1.50%."
+        },
+        "Trehalose": {
+          plainName: "Botanical Moisture-Lock Sugar",
+          whatItIs: "A clean plant disaccharide that helps skin hold onto hydration during dry winter weather or long AC exposure.",
+          safeStatus: "Safe · Natural Humectant",
+          caution: false,
+          safetyNote: "Food-grade inspired sugar molecule, 100% safe on sensitive skin."
+        },
+        "Glycerin": {
+          plainName: "Plant Humectant",
+          whatItIs: "One of skincare’s cleanest, most reliable hydration magnets — pulls atmospheric moisture into dry skin.",
+          safeStatus: "Safe · Gold-Standard Humectant",
+          caution: false,
+          safetyNote: "Decades of dermatological safety across all ages and skin types."
+        },
+        "Propanediol": {
+          plainName: "Corn-Derived Slip & Solvent",
+          whatItIs: "A fermented corn-sugar liquid that helps active ingredients stay evenly dissolved and glide smoothly without sticky alcohol burn.",
+          safeStatus: "Safe · Paraben/Alcohol-Free Carrier",
+          caution: false,
+          safetyNote: "Used (3.5%–10%) as a gentler botanical alternative to propylene glycol."
+        },
+        "Pentylene Glycol": {
+          plainName: "Humectant & Preservative Booster",
+          whatItIs: "Draws light moisture into skin while creating an inhospitable environment for microbes so lower preservative levels work.",
+          safeStatus: "Safe · Clean Multi-Tasker",
+          caution: false,
+          safetyNote: "Broadly approved at 2.00% as a mild, skin-conditioning co-preservative."
+        },
+        "Butylene Glycol": {
+          plainName: "Lightweight Slip Carrier",
+          whatItIs: "Helps Rice Water & Niacinamide serums feel weightless and absorb evenly rather than sitting sticky on top of skin.",
+          safeStatus: "Safe · Standard Carrier",
+          caution: false,
+          safetyNote: "Well-tolerated by normal, dry, and combination skin at 3.00%."
+        },
+        "Dimethyl Isosorbide": {
+          plainName: "Clean Active Delivery Carrier",
+          whatItIs: "A high-purity cosmetic solvent that carries water-soluble actives (Vitamin C, Niacinamide, Salicylic) uniformly into pores without drying alcohol.",
+          safeStatus: "Safe · Gentle Delivery Solvent",
+          caution: false,
+          safetyNote: "Non-comedogenic and safety-assessed at 1.50%–6.00% in leave-on serums."
+        },
+        "Ethoxydiglycol": {
+          plainName: "Even-Absorption Solubilizer",
+          whatItIs: "Keeps potent actives crystal clear inside water formulas and prevents crystal grittiness on the skin.",
+          safeStatus: "Safe · Approved Leave-On Range",
+          caution: false,
+          safetyNote: "Formulated strictly at 1.50%–4.00% within SCCS/CIR leave-on safety limits."
+        },
+        "Cocamidopropyl Dimethylamine": {
+          plainName: "Water-Soluble BHA Carrier",
+          whatItIs: "A specialized mild co-carrier that makes oil-soluble Salicylic Acid (2%) cleanly soluble in a refreshing water serum without harsh ethanol.",
+          safeStatus: "Safe · Alcohol-Free BHA Solubilizer",
+          caution: false,
+          safetyNote: "Balanced with soothing Green Tea & Allantoin to stay gentle while clarifying pores."
+        },
+        "Phenoxyethanol": {
+          plainName: "Paraben-Free Cosmetic Preservative",
+          whatItIs: "Prevents bacteria, yeast, and mold growth inside water-rich serums over months of opening the dropper bottle.",
+          safeStatus: "Safe · Strictly 0.70% (Limit is 1.0%)",
+          caution: false,
+          safetyNote: "Globally approved up to 1.0% by EU SCCS, FDA & BIS India. Without an effective preservative, water-based serums grow unsafe microbes within days."
+        },
+        "Ethylhexylglycerin": {
+          plainName: "Conditioner & Preservative Booster",
+          whatItIs: "A glycerin-derived skin softener (0.10%) that boosts antimicrobial protection so Phenoxyethanol stays below 0.70%.",
+          safeStatus: "Safe · Paraben-Free Booster",
+          caution: false,
+          safetyNote: "Safe, mild, and non-comedogenic."
+        },
+        "Xanthan Gum": {
+          plainName: "Plant-Fermented Thickener",
+          whatItIs: "Natural polysaccharide used at 0.25%–0.30% to give water serums a smooth dropper consistency that stays on fingertips.",
+          safeStatus: "Safe · Food & Cosmetic Thickener",
+          caution: false,
+          safetyNote: "100% safe, biodegradable, and breathable."
+        },
+        "Citric Acid": {
+          plainName: "Citrus-Derived pH Adjuster",
+          whatItIs: "Micro-dose (0.05%–0.10%) natural organic acid used strictly to keep serum pH skin-friendly (~4.5–5.5).",
+          safeStatus: "Safe · Natural pH Balancer",
+          caution: false,
+          safetyNote: "Used purely in trace amounts to match healthy skin acidity."
+        },
+        "Sodium Citrate": {
+          plainName: "Gentle pH Buffer",
+          whatItIs: "Works alongside Citric Acid at 0.30% to prevent pH drift inside our 10% Vitamin C formula so it stays gentle over 6M PAO.",
+          safeStatus: "Safe · pH Stabilizer",
+          caution: false,
+          safetyNote: "Inert food-grade mineral salt, 100% safe."
+        },
+        "Sodium Hydroxide": {
+          plainName: "Precision pH Neutralizer",
+          whatItIs: "Trace 0.20% buffer that neutralizes harsh acidity in 2% Salicylic Acid down to the safe exfoliating sweet spot (pH ~3.5–4.0).",
+          safeStatus: "Safe · Buffered Neutralizer (No Free Lye)",
+          caution: false,
+          safetyNote: "Completely neutralized in solution during manufacturing solely to protect your skin barrier from acid burn."
+        },
+        "Disodium EDTA": {
+          plainName: "Trace Formula Chelator",
+          whatItIs: "Binds microscopic hard-water trace metals at 0.05% so your serum won't oxidize, turn cloudy, or lose preservative strength.",
+          safeStatus: "Safe · Micro-Dose Stabilizer (0.05%)",
+          caution: false,
+          safetyNote: "Safety-assessed at concentrations many times higher; 0.05% keeps bottles fresh."
         }
-      ];
+      };
 
-      const DEFAULT_REVIEWS = [
+      const SKIN_TEST_QUESTIONS = [
         {
-          date: "Nov 21, 2026",
-          title: "Calm results with zero irritation",
-          body: "Every Cereline serum feels weightless, absorbs within seconds, and never pills under moisturiser or sunscreen.",
-          author: "Aisha K. / New Delhi",
-          rating: 5
+          stepName: "Test 01 · Bare-Face Wash Check",
+          prompt: "Wash your face with plain cleanser/water and wait 30 minutes without applying cream. How does it feel?",
+          options: [
+            { label: "Tight, stretched or flaky around cheeks & mouth", sub: "Especially noticeable after hard tap water or indoor AC — common for Indian men post-shave too", val: "dry" },
+            { label: "Noticeably greasy & shiny across forehead, nose and cheeks", sub: "Fingers pick up visible oil sheen on both cheeks and forehead", val: "oily" },
+            { label: "Oily shine across T-zone (forehead/nose), comfortable cheeks", sub: "The classic mixed Indian climate pattern across nose/forehead vs side cheeks", val: "combo" },
+            { label: "Warm, pink-red, itchy or slightly irritated quickly", sub: "Reacts sharply to heat, razor blades, sun, or fragranced products", val: "sensitive" }
+          ]
         },
         {
-          date: "Nov 08, 2026",
-          title: "Pure luxury at an honest price",
-          body: "The amber glass bottle, gold dropper collar, and exact active disclosure feel like a heritage apothecary — effortless to restock.",
-          author: "Kabir N. / Mumbai",
-          rating: 5
+          stepName: "Test 02 · Midday Blotting / Mirror Check",
+          prompt: "Take a clean tissue or blotter after 4 hours in normal Indian weather. What happens?",
+          options: [
+            { label: "Oil stains across all tissue spots (forehead + cheeks + chin)", sub: "Midday sweat mixes with high sebum, attracting traffic dust & visible pores", val: "oily" },
+            { label: "Almost zero oil transfer — dull, papery, or thirsty lines", sub: "Skin still feels rough or asks for moisturizer even by afternoon", val: "dry" },
+            { label: "Oil on forehead & nose strips; cheek tissue stays clean", sub: "T-zone needs oil balance while cheeks still appreciate light water hydration", val: "combo" },
+            { label: "Minimal oil, mostly flushed or warm after stepping outdoors", sub: "Feels heat-stressed rather than greasy", val: "sensitive" }
+          ]
         },
         {
-          date: "Oct 26, 2026",
-          title: "Focused lineup that actually works",
-          body: "Just six clear serums tailored to real concerns. Zero confusion, zero harsh fragrance, and noticeable texture clarity within weeks.",
-          author: "Priya S. / Pune",
-          rating: 5
+          stepName: "Test 03 · How Moisturiser & Sun Affect You",
+          prompt: "What happens when you wear regular cream, sunscreen, or go out in sun / helmet commute?",
+          options: [
+            { label: "Face feels sticky fast, pores clog, or chin/jaw breakouts pop up", sub: "Heavy creams make skin sweat; beard/hairline areas clog easily", val: "oily" },
+            { label: "Cream soaks right in and still feels dry or chalky hours later", sub: "Skin loses water fast in AC rooms or winter mornings", val: "dry" },
+            { label: "Nose & forehead turn shiny, while mouth/cheeks still feel tight", sub: "Need lightweight oil balance without stripping dry spots", val: "combo" },
+            { label: "Sun, shaving, or rich creams trigger prickly redness right away", sub: "Needs zero-fragrance cooling barrier comfort first", val: "sensitive" }
+          ]
         }
       ];
 
       const QUIZ_QUESTIONS = [
         {
-          stepName: "Prakriti · Your Indian Skin",
-          prompt: "How does your face feel through a typical day?",
+          stepName: "Parichay · Male / Female Routine",
+          prompt: "Who are we crafting this daily Indian skincare ritual for?",
           options: [
-            { label: "Oily & shiny by midday", sub: "Monsoon humidity, greasy T-zone, or visible pores", val: "oily", tag: "Humid & Oily" },
-            { label: "Dry, stretched or dull", sub: "AC rooms, dry winters, or hard tap water tightness", val: "dry", tag: "Dry / Hard Water" },
-            { label: "Combination — shiny forehead/nose, calmer cheeks", sub: "Classic warm-day balance across nose & jawline", val: "combo", tag: "Combination" },
-            { label: "Sun-sensitive & easily flushed or prickly", sub: "Reacts quickly to heat, harsh sun, or strong actives", val: "sensitive", tag: "Sun-Sensitive" }
+            { label: "Indian Men — Shaving, Stubble, Bike/Metro Commute & Sweat", sub: "Tailored for razor/beard-line comfort, T-zone shine control & zero greasy film outdoors", val: "male", tag: "Men’s Routine" },
+            { label: "Indian Women — Sun Tan, Glass Glow & SPF/Makeup Layering", sub: "Tailored for dullness/dark spots, humid T-zone clarity & pill-free wear under SPF/compact", val: "female", tag: "Women’s Routine" },
+            { label: "Universal — Gender-Neutral Daily Clarity", sub: "Pure ingredient-led AM & PM routine suited cleanly for any skin", val: "neutral", tag: "Universal Routine" }
           ]
         },
         {
-          stepName: "Lakshya · Main Face Concern",
-          prompt: "What is the #1 thing you want to solve on your face?",
+          stepName: "Prakriti · Oily vs. Dry Skin Check",
+          prompt: "After washing your face and waiting 30 minutes, what matches your skin type best?",
           options: [
-            { label: "Sun tan, dullness & uneven dark spots", sub: "Lift melanin tan & stubborn cheek/mouth marks naturally", val: "tan_dull", tag: "Tan & Dark Spots" },
-            { label: "Open pores, excess oil & old pimple marks", sub: "Tighten look of pores & fade post-blemish marks", val: "pores_marks", tag: "Open Pores" },
-            { label: "Blackheads, whiteheads & active breakouts", sub: "Clear congested nose, chin & forehead pores", val: "acne_bha", tag: "Acne & Blackheads" },
-            { label: "Dehydrated fine lines & flat, tired skin", sub: "Restore bouncy water hydration all day", val: "dehydrated", tag: "Plump Hydration" },
-            { label: "Uneven rough texture craving silky glass glow", sub: "Fermented rice smoothness for festival-ready radiance", val: "glass_rice", tag: "Glass-Skin Texture" },
-            { label: "Heat redness, sun irritation & delicate barrier", sub: "Instant botanical cooling relief & barrier repair", val: "red_calm", tag: "Cooling Calm" }
+            { label: "Oily Skin — Greasy shine everywhere & visible nose/cheek pores", sub: "Sticky by afternoon, blackheads, or breakout-prone in humidity", val: "oily", tag: "Oily Skin" },
+            { label: "Dry Skin — Tight, dull, or flaky after wash / in AC rooms", sub: "Feels parched from hard water, shaving friction, or cool air", val: "dry", tag: "Dry Skin" },
+            { label: "Combination — Shiny forehead/nose, normal or dry cheeks", sub: "Needs T-zone balance without over-drying cheek barrier", val: "combo", tag: "Combination Skin" },
+            { label: "Sensitive / Sun-Stressed — Flushes red or stings quickly", sub: "Reactive to strong sun, daily shaving, or harsh active products", val: "sensitive", tag: "Sensitive Skin" }
           ]
         },
         {
-          stepName: "Parivesh · Daily Life",
-          prompt: "What puts the most stress on your face every day?",
+          stepName: "Lakshya · Primary Skin Goal",
+          prompt: "Which concern bothers you most in the mirror right now?",
           options: [
-            { label: "Outdoor commute, UV sun, dust & traffic pollution", sub: "Needs antioxidant defense against tanning & grime", val: "pollution", tag: "Sun & Commute" },
-            { label: "Long indoor hours in office/college AC & screens", sub: "Needs moisture lock so skin stays dewy indoors", val: "indoor_ac", tag: "AC & Late Nights" },
-            { label: "Sweat, humid kitchens/weather & congested skin", sub: "Needs clean, breathable, non-greasy pore care", val: "humid_sweat", tag: "Humidity & Sweat" }
+            { label: "Sun tan, uneven pigmentation & dull tired tone", sub: "Lift outdoor commute/UV tan & post-pimple dark marks naturally", val: "tan_dull", tag: "Tan & Dark Spots" },
+            { label: "Excess midday oil, open pores & post-acne marks", sub: "Balanced matte clarity with zero heavy cream feel", val: "pores_marks", tag: "Oil & Pore Control" },
+            { label: "Blackheads, whiteheads & active breakouts (nose/chin/beard line)", sub: "Deep pore clearing without flaky over-peeling", val: "acne_bha", tag: "Clear Congestion" },
+            { label: "Dehydration lines, tightness & rough thirsty skin", sub: "Instant water bounce that layers cleanly under cream or SPF", val: "dehydrated", tag: "Deep Water Hydration" },
+            { label: "Dull, uneven texture needing soft glowing smoothness", sub: "Silkier skin texture for everyday confidence & occasions", val: "glass_rice", tag: "Glass-Skin Glow" },
+            { label: "Razor burn, heat redness & sensitive barrier stress", sub: "Immediate cooling calm after shaving, sun, or workouts", val: "red_calm", tag: "Cooling Soothing Relief" }
           ]
         },
         {
-          stepName: "Sparsha · Comfort & Pace",
-          prompt: "How should your serum feel on Indian skin?",
+          stepName: "Parivesh · Daily Indian Environment",
+          prompt: "What puts the most stress on your skin Monday to Sunday?",
           options: [
-            { label: "Featherlight & non-sticky under morning sunscreen", sub: "Zero heaviness, zero white cast, sweat-proof comfort", val: "weightless", tag: "Non-Sticky Under SPF" },
-            { label: "Ultra-gentle — first time trying an active serum", sub: "Mild, zero-sting botanical strength for peace of mind", val: "beginner", tag: "First-Time Safe" },
-            { label: "Focused night clearing for stubborn spots & pores", sub: "Ready for targeted clarifying drops 3–5 nights weekly", val: "targeted", tag: "Targeted Night Care" }
+            { label: "Outdoor UV sun, dust, bike helmet or metro commute", sub: "Needs daytime antioxidant shield against tanning & pollution", val: "pollution", tag: "Sun & Commute" },
+            { label: "Long AC office/college hours & late-night screen fatigue", sub: "Needs continuous moisture lock so skin stays plump indoors", val: "indoor_ac", tag: "Indoor AC & Screens" },
+            { label: "Hot weather, gym sweat, humid climate & clogged pores", sub: "Needs featherlight non-comedogenic drops that let pores breathe", val: "humid_sweat", tag: "Heat & Humidity" }
+          ]
+        },
+        {
+          stepName: "Sparsha · Finish & Experience",
+          prompt: "What texture & pace do you want in your routine?",
+          options: [
+            { label: "Fast-absorbing invisible water drop (zero stickiness under SPF/beards)", sub: "Disappears in 10 seconds with zero white cast or oiliness", val: "weightless", tag: "Zero-Stick Finish" },
+            { label: "Mild & beginner-safe — never used active serums before", sub: "Gentle percentages designed to avoid purging or sting", val: "beginner", tag: "Beginner Safe" },
+            { label: "Focused PM clearing for stubborn blackheads & bumpy texture", sub: "Ready for targeted 2% BHA nights 2–3 times weekly", val: "targeted", tag: "Targeted Night Care" }
           ]
         }
       ];
@@ -2829,12 +3098,20 @@
         reviews: loadJSON("cereline_v2_reviews", {}),
         shopFilters: { q: "", concern: "" },
         mobileNavOpen: false,
+        quizMode: "finder",
         quizStep: 0,
-        quizAnswers: [null, null, null, null],
+        quizAnswers: [null, null, null, null, null],
         quizDone: false,
+        skinTestStep: 0,
+        skinTestAnswers: [null, null, null],
+        skinTestDone: false,
+        diagnosedSkin: null,
         pdpSizeIdx: 0,
         pdpQty: 1,
         pdpOpenAcc: 0,
+        inciView: "table",
+        reviewDraftRating: 5,
+        reviewDraftSlug: "cereline-vitamin-c-serum",
         contactOpenFaq: 0,
         promoCode: "",
         checkoutPayment: "UPI Express",
@@ -2847,6 +3124,18 @@
       const getUnitSalePrice = (p, priceVal) => {
         const ml = p.volumeMl || (p.slug === "cereline-discovery-set" ? 60 : 30);
         return "₹" + (Number(priceVal) / ml).toFixed(2) + " / ml";
+      };
+
+      const renderStarsCount = (count = 5, size = 14) => {
+        const filled = Math.max(1, Math.min(5, Math.round(Number(count) || 5)));
+        return `<span class="stars" aria-label="${filled} out of 5 stars">${Array.from({ length: 5 }, (_, i) => `<span style="opacity:${i < filled ? "1" : "0.24"}">${ICON_STAR(size)}</span>`).join("")}</span>`;
+      };
+
+      const getReviewSummary = (slug) => {
+        const list = state.reviews[slug] || [];
+        if (!list.length) return { count: 0, avg: null };
+        const avg = (list.reduce((s, r) => s + (Number(r.rating) || 5), 0) / list.length).toFixed(1);
+        return { count: list.length, avg };
       };
 
       const renderLeftCartonPanel = (p) => `
@@ -2893,46 +3182,81 @@
         }
         const totalPct = p.inciTable.reduce((sum, row) => sum + row.pct, 0).toFixed(2);
         const rawString = p.inciTable.map((r) => `${r.inci} (${r.pct.toFixed(2)}%)`).join(", ") + ".";
+        const isSafetyView = state.inciView === "safety";
         return `
           <div class="inci-card">
             <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
               <div>
                 <p class="eyebrow">100% Transparent Formula · Batch ${p.batchCode}</p>
-                <h3 style="margin-top:6px;font-family:var(--font-serif);font-size:30px;font-weight:600;line-height:1.1">100% INCI Ingredient Breakdown</h3>
+                <h3 style="margin-top:6px;font-family:var(--font-serif);font-size:30px;font-weight:600;line-height:1.1">${isSafetyView ? "What Each Ingredient Is & Is It Safe?" : "100% INCI Ingredient Breakdown"}</h3>
               </div>
               <span class="unit-price-pill">PAO: ${p.pao} · ${p.shelfLife}</span>
             </div>
-            <p style="margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--color-muted)"><strong>INGREDIENTS (100% Transparent Formula):</strong> ${rawString}</p>
-            <div class="inci-table-wrap">
-              <table class="inci-table" aria-label="100 percent INCI formula composition for ${p.name}">
-                <thead>
-                  <tr>
-                    <th>Ingredient (INCI)</th>
-                    <th>% (w/w)</th>
-                    <th>Formulation Function</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  ${p.inciTable.map((row) => `
-                    <tr>
-                      <td style="font-weight:500;color:var(--color-ink)">${row.inci}</td>
-                      <td class="inci-pct-cell">
-                        ${row.pct.toFixed(2)}%
-                        <div class="inci-bar-track"><div class="inci-bar-fill" style="width:${Math.max(4, Math.min(100, row.pct))}%"></div></div>
-                      </td>
-                      <td style="color:var(--color-muted)">${row.role}</td>
-                    </tr>
-                  `).join("")}
-                </tbody>
-                <tfoot>
-                  <tr>
-                    <td>Total Formula Composition</td>
-                    <td class="inci-pct-cell">${totalPct}%</td>
-                    <td>Complete Water-Based Serum</td>
-                  </tr>
-                </tfoot>
-              </table>
+
+            <div class="inci-mode-tabs" role="tablist" aria-label="Ingredient display view">
+              <button type="button" role="tab" aria-selected="${!isSafetyView}" data-inci-view="table" class="mode-tab-btn ${!isSafetyView ? "active" : ""}">% (w/w) Formula Table</button>
+              <button type="button" role="tab" aria-selected="${isSafetyView}" data-inci-view="safety" class="mode-tab-btn ${isSafetyView ? "active" : ""}">What It Is &amp; Is It Safe?</button>
             </div>
+
+            ${!isSafetyView ? `
+              <p style="margin-top:12px;font-size:13.5px;line-height:1.6;color:var(--color-muted)"><strong>INGREDIENTS (100% Transparent Formula):</strong> ${rawString}</p>
+              <div class="inci-table-wrap">
+                <table class="inci-table" aria-label="100 percent INCI formula composition for ${p.name}">
+                  <thead>
+                    <tr>
+                      <th>Ingredient (INCI)</th>
+                      <th>% (w/w)</th>
+                      <th>Formulation Function</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${p.inciTable.map((row) => `
+                      <tr>
+                        <td style="font-weight:500;color:var(--color-ink)">${row.inci}</td>
+                        <td class="inci-pct-cell">
+                          ${row.pct.toFixed(2)}%
+                          <div class="inci-bar-track"><div class="inci-bar-fill" style="width:${Math.max(4, Math.min(100, row.pct))}%"></div></div>
+                        </td>
+                        <td style="color:var(--color-muted)">${row.role}</td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <td>Total Formula Composition</td>
+                      <td class="inci-pct-cell">${totalPct}%</td>
+                      <td>Complete Water-Based Serum</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            ` : `
+              <p style="margin-top:12px;font-size:13.5px;line-height:1.6;color:var(--color-muted)">Plain-English explanation and safety profile for every single ingredient inside <strong>${p.formulaTitle || p.name}</strong> — 100% free of parabens, harsh drying alcohols, and added fragrance.</p>
+              <div class="safety-grid">
+                ${p.inciTable.map((row) => {
+                  const info = INGREDIENT_GUIDE[row.inci] || {
+                    plainName: row.role,
+                    whatItIs: `${row.inci} supports ${row.role.toLowerCase()} inside this water-based serum.`,
+                    safeStatus: "Safe · Approved Cosmetic Ingredient",
+                    caution: false,
+                    safetyNote: "Formulated within safe cosmetic concentration guidelines."
+                  };
+                  return `
+                    <div class="safety-card">
+                      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap">
+                        <div>
+                          <p style="font-weight:600;color:var(--color-ink);font-size:14.5px">${info.plainName}</p>
+                          <p style="font-size:12px;color:var(--color-muted)">INCI: ${row.inci} · <strong>${row.pct.toFixed(2)}%</strong></p>
+                        </div>
+                        <span class="safety-badge ${info.caution ? "safety-badge--caution" : ""}">✓ ${info.safeStatus}</span>
+                      </div>
+                      <p style="font-size:13px;line-height:1.55;color:var(--color-ink-2)"><strong>What it is:</strong> ${info.whatItIs}</p>
+                      <p style="font-size:12.5px;line-height:1.5;color:var(--color-muted)"><strong>Safety check:</strong> ${info.safetyNote}</p>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            `}
           </div>
         `;
       };
@@ -3460,6 +3784,7 @@
 
       function renderProductCard(p) {
         const isWished = state.wishlist.includes(p.slug);
+        const rev = getReviewSummary(p.slug);
         return `
           <article class="product-card">
             <div class="product-media">
@@ -3473,8 +3798,7 @@
             </div>
             <div class="product-body">
               <div class="rating-row">
-                ${STARS_5(13)}
-                <span class="tabular-nums">${p.rating} (${p.reviewsCount.toLocaleString("en-IN")})</span>
+                ${rev.count > 0 ? `${renderStarsCount(rev.avg, 13)}<span class="tabular-nums">${rev.avg} (${rev.count})</span>` : `<span style="font-size:12px;color:var(--color-amber-ink);font-weight:500">✦ First Batch Launching Soon · Write a review</span>`}
               </div>
               <h3 class="product-title">
                 <a href="#/product/${p.slug}" class="card-overlay-link">${p.name}</a>
@@ -3735,7 +4059,7 @@
                 <div class="quiz-promo-content">
                   <p class="quiz-promo-eyebrow">${ICON_SPARKLES} Twacha Sutra · Skin Consultation</p>
                   <h2 class="quiz-promo-h2">Discover your Dinacharya drops.</h2>
-                  <p class="quiz-promo-lead">Our 4-step botanical finder pairs your Indian climate rhythm and skin mood with your primary and companion Cereline serums.</p>
+                  <p class="quiz-promo-lead">Our consultation for Indian men &amp; women includes a 3-step Oily vs. Dry skin test and pairs your daily lifestyle with your ideal primary and companion serums.</p>
                 </div>
                 <div class="quiz-promo-bottom">
                   <a href="#/quiz" class="btn btn-white btn-lg">
@@ -3759,25 +4083,50 @@
           </section>
 
           <section class="container-main section-gap">
-            <div>
-              <p class="eyebrow">Real Morning Glow Across India</p>
-              <h2 class="section-h2">Loved for honesty and calm clarity</h2>
+            <div class="section-head-row">
+              <div>
+                <p class="eyebrow">Community Voices · Honest &amp; Open</p>
+                <h2 class="section-h2">Real notes written by our community</h2>
+              </div>
+              <button type="button" id="home-write-review-btn" class="btn btn-dark btn-md">Write a Review ${ICON_ARROW_R}</button>
             </div>
-            <div class="testimonials-grid">
-              ${TESTIMONIALS.map((t) => `
-                <article class="testimonial-card">
-                  ${STARS_5(16)}
-                  <blockquote class="testimonial-quote">${t.quote}</blockquote>
-                  <div class="testimonial-author">
-                    <img src="${t.avatar}" alt="${t.name}" class="round" loading="lazy" />
-                    <div>
-                      <p class="testimonial-name">${t.name}</p>
-                      <p class="testimonial-meta">${t.meta}</p>
+            ${(() => {
+              const allUserReviews = Object.entries(state.reviews || {}).flatMap(([slug, list]) => {
+                const prod = PRODUCTS.find((x) => x.slug === slug);
+                return (list || []).map((r) => ({ ...r, productName: prod ? prod.name : slug, slug }));
+              });
+              if (!allUserReviews.length) {
+                return `
+                  <div class="review-writer-card" style="text-align:center;padding:42px 24px">
+                    <p style="font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-amber-ink)">No Pre-Written Reviews</p>
+                    <h3 style="margin-top:8px;font-family:var(--font-serif);font-size:30px;font-weight:600;line-height:1.1">Be among the very first to share your Cereline review</h3>
+                    <p style="margin:10px auto 0;max-width:520px;font-size:15px;color:var(--color-muted);line-height:1.6">We never publish scripted testimonials. As we prepare our inaugural launch, write your honest expectations or early tester experience for any of our six serums.</p>
+                    <div style="margin-top:20px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+                      <button type="button" id="empty-home-write-review" class="btn btn-dark btn-md">Write Your Review ${ICON_ARROW_R}</button>
+                      <a href="#/shop" class="btn btn-outline btn-md">Inspect All 6 Formulas</a>
                     </div>
                   </div>
-                </article>
-              `).join("")}
-            </div>
+                `;
+              }
+              return `
+                <div class="testimonials-grid">
+                  ${allUserReviews.slice(0, 3).map((r) => `
+                    <article class="testimonial-card">
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                        ${renderStarsCount(r.rating || 5, 15)}
+                        <span style="font-size:12px;color:var(--color-muted)">${escHtml(r.date)}</span>
+                      </div>
+                      <h3 style="margin-top:14px;font-family:var(--font-serif);font-size:22px;font-weight:600">${escHtml(r.title)}</h3>
+                      <p style="margin-top:8px;flex:1;font-size:15px;color:var(--color-muted);line-height:1.55">${escHtml(r.body)}</p>
+                      <div style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--color-ink-2)">
+                        <span>${escHtml(r.author)}${r.skinType ? ` · ${escHtml(r.skinType)}` : ""}</span>
+                        <a href="#/product/${r.slug}" style="color:var(--color-amber-ink);font-weight:500">${escHtml(r.productName)} →</a>
+                      </div>
+                    </article>
+                  `).join("")}
+                </div>
+              `;
+            })()}
           </section>
 
           ${renderFooter()}
@@ -3832,7 +4181,7 @@
         const isWished = state.wishlist.includes(p.slug);
         const related = PRODUCTS.filter((x) => x.slug !== p.slug).slice(0, 3);
         const userReviews = state.reviews[p.slug] || [];
-        const allReviews = [...userReviews, ...DEFAULT_REVIEWS];
+        const rev = getReviewSummary(p.slug);
         const unitSale = getUnitSalePrice(p, sizeObj.price);
 
         const accs = [
@@ -3873,8 +4222,7 @@
                 <p style="font-size:13px;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-amber-ink);font-weight:600">${p.formulaSubtitle || p.ritualSlot}</p>
                 <h1 class="pdp-title">${p.formulaTitle || p.name}</h1>
                 <div class="rating-row" style="margin-top:12px">
-                  ${STARS_5(15)}
-                  <span>${p.rating} from ${p.reviewsCount.toLocaleString("en-IN")} reviews</span>
+                  ${rev.count > 0 ? `${renderStarsCount(rev.avg, 15)}<span>${rev.avg} from ${rev.count} verified customer ${rev.count === 1 ? "review" : "reviews"}</span>` : `<span class="launch-notice-pill">✦ First Batch Launching Soon · Be the first to review</span>`}
                 </div>
                 <p class="pdp-desc">${p.fullDesc}</p>
                 <div class="concern-pills">
@@ -3961,25 +4309,66 @@
             <section class="section-gap">
               <div class="section-head-row">
                 <div>
-                  <p class="eyebrow">Community Notes</p>
-                  <h2 class="section-h2">${p.rating} out of 5</h2>
-                  <div style="margin-top:8px">${STARS_5(16)}</div>
+                  <p class="eyebrow">Customer Reviews · Authentic Feedback</p>
+                  <h2 class="section-h2">${rev.count > 0 ? `${rev.avg} out of 5` : "Write the first review"}</h2>
+                  ${rev.count > 0 ? `<div style="margin-top:8px">${renderStarsCount(rev.avg, 16)} <span style="font-size:14px;color:var(--color-muted);margin-left:6px">${rev.count} customer ${rev.count === 1 ? "review" : "reviews"}</span></div>` : `<p style="margin-top:6px;font-size:15px;color:var(--color-muted)">We removed pre-written placeholder reviews. Share your own honest review below.</p>`}
                 </div>
-                <button type="button" id="open-review-modal" class="btn btn-outline btn-md">Share your review</button>
+                <button type="button" id="open-review-modal" class="btn btn-outline btn-md">Open Review Pop-up</button>
               </div>
-              <div class="testimonials-grid">
-                ${allReviews.map((r) => `
-                  <article class="testimonial-card">
-                    <div style="display:flex;justify-content:space-between;align-items:center">
-                      ${STARS_5(14)}
-                      <span style="font-size:12px;color:var(--color-muted)">${r.date}</span>
-                    </div>
-                    <h3 style="margin-top:14px;font-family:var(--font-serif);font-size:22px;font-weight:600">${r.title}</h3>
-                    <p style="margin-top:8px;flex:1;font-size:15px;color:var(--color-muted);line-height:1.55">${r.body}</p>
-                    <p style="margin-top:20px;font-size:13px;color:var(--color-muted)">${r.author}</p>
-                  </article>
-                `).join("")}
-              </div>
+
+              <form id="pdp-inline-review-form" class="review-writer-card">
+                <p style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-amber-ink)">Write Your Review · ${escHtml(p.name)}</p>
+                <div style="margin-top:12px">
+                  <span class="field-label">Your Star Rating</span>
+                  <div class="star-picker" role="group" aria-label="Select rating out of 5">
+                    ${[1, 2, 3, 4, 5].map((starVal) => `
+                      <button type="button" class="star-pick-btn ${starVal <= state.reviewDraftRating ? "lit" : ""}" data-star-pick="${starVal}" aria-label="${starVal} stars">
+                        ${ICON_STAR(16)}
+                      </button>
+                    `).join("")}
+                    <span style="margin-left:8px;font-size:13px;font-weight:500;color:var(--color-ink-2)">${state.reviewDraftRating} / 5</span>
+                  </div>
+                </div>
+                <div class="form-grid-2" style="margin-top:14px">
+                  <div><label class="field-label" for="ir-title">Review Headline</label><input id="ir-title" required class="field-input" placeholder="e.g. Light water texture & calm skin feel" /></div>
+                  <div><label class="field-label" for="ir-author">Your Name &amp; City</label><input id="ir-author" required class="field-input" placeholder="e.g. Rohan Verma / Bengaluru" /></div>
+                </div>
+                <div class="form-grid-2" style="margin-top:12px">
+                  <div>
+                    <label class="field-label" for="ir-skin">Your Skin Type</label>
+                    <select id="ir-skin" class="field-input">
+                      <option value="Oily Skin">Oily Skin</option>
+                      <option value="Dry Skin">Dry Skin</option>
+                      <option value="Combination Skin">Combination Skin</option>
+                      <option value="Sensitive Skin">Sensitive Skin</option>
+                    </select>
+                  </div>
+                  <div style="display:flex;align-items:flex-end">
+                    <span style="font-size:12.5px;color:var(--color-muted);padding-bottom:12px">Published directly to this serum page immediately.</span>
+                  </div>
+                </div>
+                <div style="margin-top:12px">
+                  <label class="field-label" for="ir-body">Your Honest Review</label>
+                  <textarea id="ir-body" required class="field-input field-textarea" style="min-height:96px" placeholder="Share what you noticed or what made you choose this formula..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-dark btn-md" style="margin-top:14px">Publish Your Review ${ICON_ARROW_R}</button>
+              </form>
+
+              ${userReviews.length > 0 ? `
+                <div class="testimonials-grid">
+                  ${userReviews.map((r) => `
+                    <article class="testimonial-card">
+                      <div style="display:flex;justify-content:space-between;align-items:center">
+                        ${renderStarsCount(r.rating || 5, 14)}
+                        <span style="font-size:12px;color:var(--color-muted)">${escHtml(r.date)}</span>
+                      </div>
+                      <h3 style="margin-top:14px;font-family:var(--font-serif);font-size:22px;font-weight:600">${escHtml(r.title)}</h3>
+                      <p style="margin-top:8px;flex:1;font-size:15px;color:var(--color-muted);line-height:1.55">${escHtml(r.body)}</p>
+                      <p style="margin-top:20px;font-size:13px;color:var(--color-muted)">${escHtml(r.author)}${r.skinType ? ` · ${escHtml(r.skinType)}` : ""}</p>
+                    </article>
+                  `).join("")}
+                </div>
+              ` : ""}
             </section>
 
             <section class="section-gap">
@@ -3993,8 +4382,52 @@
       }
 
       function renderQuiz() {
-        const q = QUIZ_QUESTIONS[state.quizStep];
-        const [skin, concern, env, finish] = state.quizAnswers;
+        const isSkinTest = state.quizMode === "skin_test";
+
+        /* Standalone Oily vs Dry Skin Type Diagnosis Helper */
+        const skinCounts = { oily: 0, dry: 0, combo: 0, sensitive: 0 };
+        state.skinTestAnswers.forEach((v) => { if (v && skinCounts[v] != null) skinCounts[v]++; });
+        const diagnosedKey = Object.entries(skinCounts).sort((a, b) => b[1] - a[1])[0][0] || "combo";
+        const SKIN_PROFILES = {
+          oily: {
+            title: "Oily Skin Type",
+            badge: "Excess Sebum & Midday Shine",
+            summary: "Your sebaceous glands stay active across cheeks, forehead, and nose — trapping sweat, dust, and helmet friction easily.",
+            menNote: "For Indian Men: Choose lightweight water drops (10% Niacinamide + 1% Zinc AM, 2% Salicylic PM 2–3 nights/week) that keep T-zone matte under helmets and outdoor sun without greasy creams.",
+            womenNote: "For Indian Women: Use 10% Niacinamide + 1% Zinc in the morning beneath weightless SPF so oil doesn’t break through compact, paired with PM 2% Salicylic BHA nights.",
+            recSlugs: ["cereline-niacinamide-serum", "cereline-salicylic-serum"]
+          },
+          dry: {
+            title: "Dry / Dehydrated Skin Type",
+            badge: "Tightness After Cleanse · Moisture-Thirsty Barrier",
+            summary: "Your barrier loses surface water rapidly in indoor AC, winter wind, hard tap water, or after daily cleansing/shaving.",
+            menNote: "For Indian Men: Post-shave tightness & flaky cheek patches respond fastest to 2% Hyaluronic Acid + Vitamin B5 on damp skin right after washing, plus 50% Aloe Vera after razors.",
+            womenNote: "For Indian Women: Press 2% Hyaluronic Acid + Vitamin B5 over damp skin within 60 seconds before moisturizer/SPF, and pair AM or PM with 30% Fermented Rice Water for bouncy softness.",
+            recSlugs: ["cereline-hyaluronic-serum", "cereline-rice-water-serum"]
+          },
+          combo: {
+            title: "Combination Skin Type",
+            badge: "Oily T-Zone (Forehead/Nose) + Balanced/Dry Cheeks",
+            summary: "Your forehead and nose get shiny in humid Indian afternoons while cheeks remain comfortable or slightly tight indoors.",
+            menNote: "For Indian Men: Target nose/forehead shine cleanly with 10% Niacinamide + 1% Zinc while keeping overall hydration light and sweat-free.",
+            womenNote: "For Indian Women: Layer 30% Fermented Rice Water + 5% Niacinamide or 10% Vitamin C by day and press 2% Hyaluronic Acid over drier cheek zones.",
+            recSlugs: ["cereline-niacinamide-serum", "cereline-vitamin-c-serum"]
+          },
+          sensitive: {
+            title: "Sensitive / Sun-Reactive Skin Type",
+            badge: "Flushes Easily · Needs Cooling Barrier Care",
+            summary: "Your skin reacts fast to sharp UV sun, daily shaving friction, pollution, or heavy fragranced formulas.",
+            menNote: "For Indian Men: Replace alcohol aftershaves with 50% Aloe Vera + 2% Panthenol + 2.5% Centella to cool razor redness immediately.",
+            womenNote: "For Indian Women: Calm afternoon heat redness and sun sensitivity with 50% Aloe Vera + Panthenol plus 2% Hyaluronic Acid + Vitamin B5.",
+            recSlugs: ["cereline-aloe-vera-serum", "cereline-hyaluronic-serum"]
+          }
+        };
+        const skinDiag = SKIN_PROFILES[diagnosedKey];
+        const sq = SKIN_TEST_QUESTIONS[state.skinTestStep] || SKIN_TEST_QUESTIONS[0];
+
+        /* 5-Step Serum Consultation Scoring (Indian Male & Female Perspective) */
+        const q = QUIZ_QUESTIONS[state.quizStep] || QUIZ_QUESTIONS[0];
+        const [persona, skin, concern, env, finish] = state.quizAnswers;
 
         const scores = {
           "cereline-vitamin-c-serum": 0,
@@ -4004,6 +4437,14 @@
           "cereline-rice-water-serum": 0,
           "cereline-aloe-vera-serum": 0
         };
+
+        if (persona === "male") {
+          scores["cereline-niacinamide-serum"] += 1;
+          scores["cereline-aloe-vera-serum"] += 1;
+        } else if (persona === "female") {
+          scores["cereline-vitamin-c-serum"] += 1;
+          scores["cereline-rice-water-serum"] += 1;
+        }
 
         if (skin === "oily") { scores["cereline-salicylic-serum"] += 2; scores["cereline-niacinamide-serum"] += 2; }
         else if (skin === "dry") { scores["cereline-hyaluronic-serum"] += 2; scores["cereline-rice-water-serum"] += 2; scores["cereline-aloe-vera-serum"] += 1; }
@@ -4038,37 +4479,124 @@
           return found ? found.tag : null;
         }).filter(Boolean);
 
-        const skinReason = chosenTags.length
-          ? `Tailored for <strong>${chosenTags[0]}</strong> facing <strong>${chosenTags[1]}</strong> under <strong>${chosenTags[2]}</strong> — calibrated for <strong>${chosenTags[3]}</strong>.`
+        const skinReason = chosenTags.length >= 2
+          ? `Tailored for <strong>${chosenTags.join(" · ")}</strong> — calibrated around Indian humidity, sun, and everyday comfort.`
           : primary.shortDesc;
+
+        const morningRitualTip = persona === "male"
+          ? "Press 2–3 drops after morning face wash or shave → wait 10s (zero sticky film under helmet) → broad-spectrum SPF 30+"
+          : persona === "female"
+            ? "Press 2–3 drops gently over clean skin → light moisturizer → broad-spectrum SPF 30+ (smooth under daily makeup)"
+            : "Cleanse → press 2–3 drops → moisturizer → morning broad-spectrum SPF 30+";
 
         return `
           <div class="subpage-header-wrap">${renderHeader("quiz")}</div>
           <main class="container-main">
             <div style="margin-bottom:24px">
-              <p class="eyebrow">Twacha Sutra · Made for Indian Skin &amp; Weather</p>
-              <h1 class="section-h2">Find the perfect Cereline serum for your face</h1>
+              <p class="eyebrow">Twacha Sutra · Indian Men &amp; Women Skin Consultation</p>
+              <h1 class="section-h2">Know Your Skin Type &amp; Find Your Serum</h1>
+              <div class="quiz-mode-tabs" role="tablist" aria-label="Choose Twacha Sutra consultation mode">
+                <button type="button" role="tab" aria-selected="${!isSkinTest}" data-quiz-mode="finder" class="mode-tab-btn ${!isSkinTest ? "active" : ""}">5-Step Serum Finder (Men &amp; Women)</button>
+                <button type="button" role="tab" aria-selected="${isSkinTest}" data-quiz-mode="skin_test" class="mode-tab-btn ${isSkinTest ? "active" : ""}">Oily vs. Dry Skin Type Test</button>
+              </div>
             </div>
 
             <div class="quiz-grid">
               <div class="wall-calm quiz-promo-card">
                 <div class="quiz-promo-content">
-                  <p class="quiz-promo-eyebrow">${ICON_SPARKLES} Twacha Sutra</p>
-                  <h2 class="quiz-promo-h2">${state.quizDone ? "Perfect match for your face." : "Built for Indian skin."}</h2>
-                  <p class="quiz-promo-lead">Crafted around Indian sun, monsoon humidity, hard water, and melanin-rich skin needs to match you with the exact serum your face thrives on.</p>
-                  ${chosenTags.length > 0 ? `
+                  <p class="quiz-promo-eyebrow">${ICON_SPARKLES} ${isSkinTest ? "Prakriti · Skin Type Identifier" : "Twacha Sutra · Men & Women"}</p>
+                  <h2 class="quiz-promo-h2">${isSkinTest ? (state.skinTestDone ? `Result: ${skinDiag.title}` : "Is your skin Oily, Dry, or Mixed?") : (state.quizDone ? "Matched for your Indian routine." : "Built for Indian men & women.")}</h2>
+                  <p class="quiz-promo-lead">${isSkinTest ? "Not sure whether your skin is oily, dry, combination, or sensitive? Complete our 3-question mirror & tissue check tailored for Indian weather, shaving, AC rooms, and commute sweat." : "Designed around both Indian men’s grooming (shaving irritation, bike/helmet sweat, shine control) and Indian women’s routines (sun tan, under-SPF glow, T-zone clarity)."}</p>
+                  ${!isSkinTest && chosenTags.length > 0 ? `
                     <div class="quiz-live-pills">
                       ${chosenTags.map((t) => `<span class="quiz-live-pill">✦ ${t}</span>`).join("")}
                     </div>
                   ` : ""}
+                  ${isSkinTest && state.diagnosedSkin ? `
+                    <div class="quiz-live-pills">
+                      <span class="quiz-live-pill">✦ Identified: ${SKIN_PROFILES[state.diagnosedSkin].title}</span>
+                    </div>
+                  ` : ""}
                 </div>
                 <div class="quiz-float-bottle">
-                  <img src="${IMG_TWACHA}" alt="Indian woman applying facial serum beside an antique brass mirror" />
+                  <img src="${IMG_TWACHA}" alt="Cereline Twacha Sutra Botanical Consultation" />
                 </div>
               </div>
 
               <div class="card-panel" style="display:flex;flex-direction:column;justify-content:space-between">
-                ${!state.quizDone ? `
+                ${isSkinTest ? (!state.skinTestDone ? `
+                  <div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+                      <div class="quiz-step-tabs">
+                        ${SKIN_TEST_QUESTIONS.map((_, idx) => `
+                          <span class="quiz-step-tag ${idx === state.skinTestStep ? "active" : state.skinTestAnswers[idx] ? "done" : ""}">Check 0${idx + 1}</span>
+                        `).join("")}
+                      </div>
+                      <div style="width:110px;height:6px;border-radius:999px;background:var(--color-surface-2);overflow:hidden">
+                        <div style="height:100%;background:var(--color-gold);width:${((state.skinTestStep + 1) / 3) * 100}%;transition:width 0.3s"></div>
+                      </div>
+                    </div>
+
+                    <p style="margin-top:20px;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-amber-ink)">${sq.stepName}</p>
+                    <h2 style="margin-top:6px;font-family:var(--font-serif);font-size:32px;font-weight:500;line-height:1.12">${sq.prompt}</h2>
+                    <div style="margin-top:20px;display:flex;flex-direction:column;gap:10px">
+                      ${sq.options.map((opt) => `
+                        <button type="button" class="quiz-option ${state.skinTestAnswers[state.skinTestStep] === opt.val ? "selected" : ""}" data-skin-opt="${opt.val}">
+                          <span class="round quiz-radio"></span>
+                          <div>
+                            <p style="font-weight:500">${opt.label}</p>
+                            <p style="font-size:13px;color:var(--color-muted)">${opt.sub}</p>
+                          </div>
+                        </button>
+                      `).join("")}
+                    </div>
+                  </div>
+                  <div style="margin-top:28px;display:flex;justify-content:space-between;align-items:center">
+                    <button type="button" id="skin-back" class="btn btn-md" style="color:var(--color-muted)" ${state.skinTestStep === 0 ? "disabled" : ""}>${ICON_ARROW_L} Back</button>
+                    <button type="button" id="skin-next" class="btn btn-dark btn-md" ${!state.skinTestAnswers[state.skinTestStep] ? "disabled" : ""}>${state.skinTestStep === 2 ? "Reveal My Skin Type" : "Next Check"} ${ICON_ARROW_R}</button>
+                  </div>
+                ` : `
+                  <div>
+                    <p class="eyebrow">Oily vs. Dry Skin Diagnosis</p>
+                    <h2 style="font-family:var(--font-serif);font-size:34px;font-weight:600;line-height:1.1">${skinDiag.title}</h2>
+                    <span class="launch-notice-pill" style="margin-top:8px">✦ ${skinDiag.badge}</span>
+                    <p style="margin-top:12px;font-size:14.5px;color:var(--color-ink-2);line-height:1.58">${skinDiag.summary}</p>
+
+                    <div class="dinacharya-grid" style="margin-top:16px">
+                      <div class="dinacharya-card">
+                        <strong style="color:var(--color-ink)">Male Grooming Guide</strong><br />
+                        ${skinDiag.menNote}
+                      </div>
+                      <div class="dinacharya-card">
+                        <strong style="color:var(--color-ink)">Female Routine Guide</strong><br />
+                        ${skinDiag.womenNote}
+                      </div>
+                    </div>
+
+                    <p style="margin-top:18px;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-amber-ink)">Ideal Serums For ${skinDiag.title}</p>
+                    <div style="margin-top:10px;display:flex;flex-direction:column;gap:10px">
+                      ${skinDiag.recSlugs.map((sl) => {
+                        const prod = PRODUCTS.find((x) => x.slug === sl);
+                        if (!prod) return "";
+                        return `
+                          <div class="quiz-match-card">
+                            <img src="${prod.image}" alt="${prod.name}" />
+                            <div style="flex:1;min-width:0">
+                              <p style="font-weight:600">${prod.name}</p>
+                              <p style="font-size:12px;color:var(--color-muted)">${prod.heroActive}</p>
+                            </div>
+                            <button type="button" data-add="${prod.slug}" class="btn btn-outline btn-sm">Add · ${fmtPrice(prod.price)}</button>
+                          </div>
+                        `;
+                      }).join("")}
+                    </div>
+
+                    <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:10px">
+                      <button type="button" id="skin-apply-to-finder" data-skin-key="${diagnosedKey}" class="btn btn-dark btn-md">Continue to 5-Step Serum Finder ${ICON_ARROW_R}</button>
+                      <button type="button" id="skin-retake" class="btn btn-outline btn-md">Retake Skin Test</button>
+                    </div>
+                  </div>
+                `) : (!state.quizDone ? `
                   <div>
                     <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
                       <div class="quiz-step-tabs">
@@ -4077,12 +4605,15 @@
                         `).join("")}
                       </div>
                       <div style="width:110px;height:6px;border-radius:999px;background:var(--color-surface-2);overflow:hidden">
-                        <div style="height:100%;background:var(--color-gold);width:${((state.quizStep + 1) / 4) * 100}%;transition:width 0.3s"></div>
+                        <div style="height:100%;background:var(--color-gold);width:${((state.quizStep + 1) / QUIZ_QUESTIONS.length) * 100}%;transition:width 0.3s"></div>
                       </div>
                     </div>
 
-                    <p style="margin-top:20px;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-amber-ink)">${q.stepName}</p>
-                    <h2 style="margin-top:6px;font-family:var(--font-serif);font-size:34px;font-weight:500;line-height:1.12">${q.prompt}</h2>
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px">
+                      <p style="font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-amber-ink)">${q.stepName}</p>
+                      ${state.quizStep === 1 ? `<button type="button" id="jump-to-skin-test" class="copy-chip">Unsure Oily vs Dry? Take 3-Step Skin Test →</button>` : ""}
+                    </div>
+                    <h2 style="margin-top:6px;font-family:var(--font-serif);font-size:32px;font-weight:500;line-height:1.12">${q.prompt}</h2>
                     <div style="margin-top:20px;display:flex;flex-direction:column;gap:10px">
                       ${q.options.map((opt) => `
                         <button type="button" class="quiz-option ${state.quizAnswers[state.quizStep] === opt.val ? "selected" : ""}" data-quiz-opt="${opt.val}">
@@ -4097,7 +4628,7 @@
                   </div>
                   <div style="margin-top:28px;display:flex;justify-content:space-between;align-items:center">
                     <button type="button" id="quiz-back" class="btn btn-md" style="color:var(--color-muted)" ${state.quizStep === 0 ? "disabled" : ""}>${ICON_ARROW_L} Back</button>
-                    <button type="button" id="quiz-next" class="btn btn-dark btn-md" ${!state.quizAnswers[state.quizStep] ? "disabled" : ""}>${state.quizStep === 3 ? "Find My Face Serum" : "Next Step"} ${ICON_ARROW_R}</button>
+                    <button type="button" id="quiz-next" class="btn btn-dark btn-md" ${!state.quizAnswers[state.quizStep] ? "disabled" : ""}>${state.quizStep === QUIZ_QUESTIONS.length - 1 ? "Find My Face Serum" : "Next Step"} ${ICON_ARROW_R}</button>
                   </div>
                 ` : `
                   <div>
@@ -4129,12 +4660,12 @@
 
                     <div class="dinacharya-grid">
                       <div class="dinacharya-card">
-                        <strong style="color:var(--color-ink)">Pratah · Morning</strong><br />
-                        Cleanse → 3 drops <em>${amSerum.name.replace("Cereline ", "")}</em> → Moisturiser → Sunscreen
+                        <strong style="color:var(--color-ink)">Pratah · Morning (${persona === "male" ? "Men’s AM" : persona === "female" ? "Women’s AM" : "Daily AM"})</strong><br />
+                        ${morningRitualTip} (with <em>${amSerum.name.replace("Cereline ", "")}</em>)
                       </div>
                       <div class="dinacharya-card">
                         <strong style="color:var(--color-ink)">Sandhya · Evening</strong><br />
-                        Cleanse → 3 drops <em>${pmSerum.name.replace("Cereline ", "")}</em> → Night Cream
+                        Cleanse → 2–3 drops <em>${pmSerum.name.replace("Cereline ", "")}</em> → Light Night Cream
                       </div>
                     </div>
 
@@ -4144,7 +4675,7 @@
                       <button type="button" id="quiz-retake" class="btn btn-md" style="color:var(--color-muted)">Retake Twacha Sutra</button>
                     </div>
                   </div>
-                `}
+                `)}
               </div>
             </div>
           </main>
@@ -4695,7 +5226,78 @@
             render();
           })
         );
-        document.getElementById("open-review-modal")?.addEventListener("click", openReviewModal);
+        document.getElementById("open-review-modal")?.addEventListener("click", () => openReviewModal());
+        document.getElementById("home-write-review-btn")?.addEventListener("click", () => openReviewModal());
+        document.getElementById("empty-home-write-review")?.addEventListener("click", () => openReviewModal());
+        document.querySelectorAll("[data-inci-view]").forEach((b) =>
+          b.addEventListener("click", () => {
+            state.inciView = b.dataset.inciView;
+            render();
+          })
+        );
+        document.querySelectorAll("[data-star-pick]").forEach((b) =>
+          b.addEventListener("click", () => {
+            state.reviewDraftRating = +b.dataset.starPick;
+            render();
+          })
+        );
+        document.getElementById("pdp-inline-review-form")?.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const slug = parseHash().path.replace("/product/", "");
+          state.reviews[slug] = state.reviews[slug] || [];
+          state.reviews[slug].unshift({
+            date: new Date().toLocaleDateString("en-IN", { month: "short", day: "numeric", year: "numeric" }),
+            title: (document.getElementById("ir-title")?.value || "").trim(),
+            author: (document.getElementById("ir-author")?.value || "").trim(),
+            skinType: document.getElementById("ir-skin")?.value || "",
+            body: (document.getElementById("ir-body")?.value || "").trim(),
+            rating: state.reviewDraftRating || 5
+          });
+          saveJSON("cereline_v2_reviews", state.reviews);
+          showToast("Thank you — your review is published");
+          render();
+        });
+
+        document.querySelectorAll("[data-quiz-mode]").forEach((b) =>
+          b.addEventListener("click", () => {
+            state.quizMode = b.dataset.quizMode;
+            render();
+          })
+        );
+        document.getElementById("jump-to-skin-test")?.addEventListener("click", () => {
+          state.quizMode = "skin_test";
+          render();
+        });
+        document.querySelectorAll("[data-skin-opt]").forEach((b) =>
+          b.addEventListener("click", () => {
+            state.skinTestAnswers[state.skinTestStep] = b.dataset.skinOpt;
+            render();
+          })
+        );
+        document.getElementById("skin-back")?.addEventListener("click", () => {
+          if (state.skinTestStep > 0) { state.skinTestStep--; render(); }
+        });
+        document.getElementById("skin-next")?.addEventListener("click", () => {
+          if (state.skinTestStep < SKIN_TEST_QUESTIONS.length - 1) state.skinTestStep++;
+          else state.skinTestDone = true;
+          render();
+        });
+        document.getElementById("skin-retake")?.addEventListener("click", () => {
+          state.skinTestStep = 0;
+          state.skinTestDone = false;
+          state.skinTestAnswers = [null, null, null];
+          render();
+        });
+        document.getElementById("skin-apply-to-finder")?.addEventListener("click", (e) => {
+          const skinKey = e.currentTarget.dataset.skinKey;
+          state.diagnosedSkin = skinKey;
+          state.quizAnswers[1] = skinKey;
+          state.quizMode = "finder";
+          state.quizStep = state.quizAnswers[0] ? 2 : 0;
+          state.quizDone = false;
+          showToast("Skin type applied to Serum Finder");
+          render();
+        });
 
         document.querySelectorAll("[data-quiz-opt]").forEach((b) =>
           b.addEventListener("click", () => {
@@ -4707,14 +5309,14 @@
           if (state.quizStep > 0) { state.quizStep--; render(); }
         });
         document.getElementById("quiz-next")?.addEventListener("click", () => {
-          if (state.quizStep < 3) state.quizStep++;
+          if (state.quizStep < QUIZ_QUESTIONS.length - 1) state.quizStep++;
           else state.quizDone = true;
           render();
         });
         document.getElementById("quiz-retake")?.addEventListener("click", () => {
           state.quizStep = 0;
           state.quizDone = false;
-          state.quizAnswers = [null, null, null, null];
+          state.quizAnswers = [null, null, null, null, null];
           render();
         });
         document.getElementById("quiz-add-all")?.addEventListener("click", (e) => {
@@ -4844,32 +5446,78 @@
 
       function openReviewModal() {
         const modal = document.getElementById("modal-backdrop");
+        const { path } = parseHash();
+        const isProductPage = path.startsWith("/product/");
+        const currentSlug = isProductPage ? path.replace("/product/", "") : state.reviewDraftSlug || PRODUCTS[0].slug;
+        let selectedStars = state.reviewDraftRating || 5;
+
+        const renderStarsModal = () =>
+          [1, 2, 3, 4, 5].map((n) => `
+            <button type="button" class="star-pick-btn ${n <= selectedStars ? "lit" : ""}" data-modal-star="${n}" aria-label="${n} stars">${ICON_STAR(16)}</button>
+          `).join("");
+
         modal.innerHTML = `
-          <div class="modal-card">
+          <div class="modal-card modal-card--wide">
             <div style="display:flex;justify-content:space-between;align-items:center">
-              <h2 style="font-family:var(--font-serif);font-size:26px;font-weight:600">Share a review</h2>
+              <h2 style="font-family:var(--font-serif);font-size:26px;font-weight:600">Write Your Review</h2>
               <button type="button" id="close-modal" class="round icon-btn" style="width:36px;height:36px;background:var(--color-surface-2)">${ICON_X}</button>
             </div>
             <form id="review-form" style="margin-top:16px;display:flex;flex-direction:column;gap:12px">
-              <div><label class="field-label" for="r-title">Headline</label><input id="r-title" required class="field-input" placeholder="Calm morning radiance" /></div>
-              <div><label class="field-label" for="r-author">Your name &amp; city</label><input id="r-author" required class="field-input" placeholder="Aisha K. / New Delhi" /></div>
+              ${!isProductPage ? `
+                <div>
+                  <label class="field-label" for="r-serum">Select Serum</label>
+                  <select id="r-serum" class="field-input">
+                    ${PRODUCTS.map((item) => `<option value="${item.slug}" ${item.slug === currentSlug ? "selected" : ""}>${item.name}</option>`).join("")}
+                  </select>
+                </div>
+              ` : ""}
+              <div>
+                <span class="field-label">Your Star Rating</span>
+                <div id="modal-star-group" class="star-picker">${renderStarsModal()}</div>
+              </div>
+              <div class="form-grid-2">
+                <div><label class="field-label" for="r-title">Headline</label><input id="r-title" required class="field-input" placeholder="Calm morning radiance" /></div>
+                <div><label class="field-label" for="r-author">Your name &amp; city</label><input id="r-author" required class="field-input" placeholder="Aisha K. / New Delhi" /></div>
+              </div>
+              <div>
+                <label class="field-label" for="r-skin">Skin Type</label>
+                <select id="r-skin" class="field-input">
+                  <option value="Oily Skin">Oily Skin</option>
+                  <option value="Dry Skin">Dry Skin</option>
+                  <option value="Combination Skin">Combination Skin</option>
+                  <option value="Sensitive Skin">Sensitive Skin</option>
+                </select>
+              </div>
               <div><label class="field-label" for="r-body">Experience</label><textarea id="r-body" required class="field-input field-textarea" style="min-height:100px" placeholder="How did your skin feel?"></textarea></div>
               <button type="submit" class="btn btn-dark btn-md">Publish Review</button>
             </form>
           </div>
         `;
         modal.classList.add("open");
+        const bindStars = () => {
+          modal.querySelectorAll("[data-modal-star]").forEach((btn) =>
+            btn.addEventListener("click", () => {
+              selectedStars = +btn.dataset.modalStar;
+              state.reviewDraftRating = selectedStars;
+              const grp = modal.querySelector("#modal-star-group");
+              if (grp) { grp.innerHTML = renderStarsModal(); bindStars(); }
+            })
+          );
+        };
+        bindStars();
         modal.querySelector("#close-modal").addEventListener("click", () => modal.classList.remove("open"));
         modal.querySelector("#review-form").addEventListener("submit", (e) => {
           e.preventDefault();
-          const slug = parseHash().path.replace("/product/", "");
+          const slug = isProductPage ? currentSlug : (modal.querySelector("#r-serum")?.value || PRODUCTS[0].slug);
+          state.reviewDraftSlug = slug;
           state.reviews[slug] = state.reviews[slug] || [];
           state.reviews[slug].unshift({
             date: new Date().toLocaleDateString("en-IN", { month: "short", day: "numeric", year: "numeric" }),
-            title: document.getElementById("r-title").value,
-            author: document.getElementById("r-author").value,
-            body: document.getElementById("r-body").value,
-            rating: 5
+            title: document.getElementById("r-title").value.trim(),
+            author: document.getElementById("r-author").value.trim(),
+            skinType: document.getElementById("r-skin")?.value || "",
+            body: document.getElementById("r-body").value.trim(),
+            rating: selectedStars
           });
           saveJSON("cereline_v2_reviews", state.reviews);
           modal.classList.remove("open");
@@ -4911,7 +5559,6 @@
         const motes = document.getElementById("intro-motes");
         const aura = document.getElementById("intro-aura");
         const cueBtn = document.getElementById("intro-enter-btn");
-        const skipBtn = document.getElementById("intro-skip-btn");
         const ringCircle = document.getElementById("intro-ring-circle");
         const cueText = document.getElementById("intro-cue-text");
         const appEl = document.getElementById("app");
@@ -4942,7 +5589,12 @@
         let touchStartDist = null;
         const ringCirc = 81.68;
 
-        function applyVisuals(p, px, py) {
+        function applyVisuals(p, px, py, nowMs = 0) {
+          const swayX = Math.sin(nowMs * 0.0012) * (1 - p) * 0.24;
+          const swayY = Math.cos(nowMs * 0.00095) * (1 - p) * 0.18;
+          const vx = px + swayX;
+          const vy = py + swayY;
+
           const doorT = Math.min(1, Math.max(0, (p - 0.04) / 0.62));
           const doorEase = 1 - Math.pow(1 - doorT, 2.2);
           const outerScale = 1 + Math.pow(p, 1.25) * 9.5;
@@ -4955,23 +5607,23 @@
           const portalOpacity = Math.max(0, 1 - Math.max(0, p - 0.72) / 0.28);
 
           if (doorLeft) {
-            doorLeft.style.transform = `translate3d(${(-doorEase * 108).toFixed(2)}%, 0, 0) rotateY(${(doorEase * 28).toFixed(2)}deg)`;
+            doorLeft.style.transform = `translate3d(${(-doorEase * 108).toFixed(2)}%, 0, ${(doorEase * 34).toFixed(1)}px) rotateY(${(doorEase * 42).toFixed(2)}deg)`;
             doorLeft.style.opacity = Math.max(0, 1 - doorEase * 0.65).toFixed(3);
           }
           if (doorRight) {
-            doorRight.style.transform = `translate3d(${(doorEase * 108).toFixed(2)}%, 0, 0) rotateY(${(-doorEase * 28).toFixed(2)}deg)`;
+            doorRight.style.transform = `translate3d(${(doorEase * 108).toFixed(2)}%, 0, ${(doorEase * 34).toFixed(1)}px) rotateY(${(-doorEase * 42).toFixed(2)}deg)`;
             doorRight.style.opacity = Math.max(0, 1 - doorEase * 0.65).toFixed(3);
           }
           if (outerArch) {
-            outerArch.style.transform = `translate3d(${(px * 12).toFixed(2)}px, ${(py * 12).toFixed(2)}px, 0) scale(${outerScale.toFixed(4)}) rotate(${(p * 26).toFixed(2)}deg)`;
+            outerArch.style.transform = `translate3d(${(vx * 14).toFixed(2)}px, ${(vy * 14).toFixed(2)}px, ${(p * 90).toFixed(1)}px) scale(${outerScale.toFixed(4)}) rotate(${(p * 26).toFixed(2)}deg)`;
             outerArch.style.opacity = outerOpacity.toFixed(3);
           }
           if (lattice) {
-            lattice.style.transform = `translate3d(${(px * -6).toFixed(2)}px, ${(py * -6).toFixed(2)}px, 0) scale(${latticeScale.toFixed(4)})`;
+            lattice.style.transform = `translate3d(${(vx * -8).toFixed(2)}px, ${(vy * -8).toFixed(2)}px, 0) scale(${latticeScale.toFixed(4)})`;
             lattice.style.opacity = Math.max(0, 0.42 - p * 0.42).toFixed(3);
           }
           if (motes) {
-            motes.style.transform = `translate3d(${(px * 18).toFixed(2)}px, ${(py * 18).toFixed(2)}px, 0) scale(${motesScale.toFixed(4)})`;
+            motes.style.transform = `translate3d(${(vx * 22).toFixed(2)}px, ${(vy * 22).toFixed(2)}px, ${(p * 110).toFixed(1)}px) scale(${motesScale.toFixed(4)})`;
             motes.style.opacity = outerOpacity.toFixed(3);
           }
           if (aura) {
@@ -4980,12 +5632,11 @@
           }
           if (innerContent) {
             innerContent.style.opacity = innerOpacity.toFixed(3);
-            innerContent.style.transform = `translateZ(${(p * 120).toFixed(1)}px) scale(${(1 + Math.pow(p, 1.1) * 1.15).toFixed(4)})`;
+            innerContent.style.transform = `translate3d(${(vx * 10).toFixed(2)}px, ${(vy * 10).toFixed(2)}px, ${(p * 165).toFixed(1)}px) scale(${(1 + Math.pow(p, 1.1) * 1.25).toFixed(4)})`;
           }
 
-          stage.style.transform = `translate3d(${(px * 6).toFixed(2)}px, ${(py * 6).toFixed(2)}px, 0) rotateX(${(-py * 3.5 * (1 - p)).toFixed(2)}deg) rotateY(${(px * 4 * (1 - p)).toFixed(2)}deg) scale(${stageScale.toFixed(4)})`;
+          stage.style.transform = `translate3d(${(vx * 8).toFixed(2)}px, ${(vy * 8).toFixed(2)}px, ${(p * 40).toFixed(1)}px) rotateX(${(-vy * 6.5 * (1 - p * 0.6)).toFixed(2)}deg) rotateY(${(vx * 7.5 * (1 - p * 0.6)).toFixed(2)}deg) scale(${stageScale.toFixed(4)})`;
           if (cueBtn) cueBtn.style.opacity = Math.max(0, 1 - Math.max(0, p - 0.5) / 0.35).toFixed(3);
-          if (skipBtn) skipBtn.style.opacity = Math.max(0, 1 - p * 1.4).toFixed(3);
           intro.style.opacity = portalOpacity.toFixed(3);
 
           appEl.style.transform = `scale(${(0.86 + 0.14 * p).toFixed(4)})`;
@@ -5015,26 +5666,23 @@
           window.removeEventListener("touchstart", onTouchStart);
           window.removeEventListener("touchmove", onTouchMove);
           window.removeEventListener("touchend", onTouchEnd);
+          window.removeEventListener("deviceorientation", onDeviceOrient);
           window.removeEventListener("keydown", onKeyDown);
         }
 
-        function tick() {
+        function tick(nowMs) {
           if (done) return;
           const lerpSpeed = autoZooming ? 0.085 : 0.14;
           currentP += (targetP - currentP) * lerpSpeed;
-          curX += (targetX - curX) * 0.1;
-          curY += (targetY - curY) * 0.1;
+          curX += (targetX - curX) * 0.12;
+          curY += (targetY - curY) * 0.12;
           if (Math.abs(targetP - currentP) < 0.002) currentP = targetP;
-          applyVisuals(currentP, curX, curY);
+          applyVisuals(currentP, curX, curY, nowMs || performance.now());
           if (currentP >= 0.992 && targetP >= 1) {
             finishIntro();
             return;
           }
-          if (Math.abs(targetP - currentP) > 0.002 || Math.abs(targetX - curX) > 0.01 || Math.abs(targetY - curY) > 0.01) {
-            rafId = requestAnimationFrame(tick);
-          } else {
-            rafId = null;
-          }
+          rafId = requestAnimationFrame(tick);
         }
 
         function ensureLoop() {
@@ -5068,6 +5716,13 @@
           ensureLoop();
         }
 
+        function onDeviceOrient(e) {
+          if (done || e.gamma == null || e.beta == null) return;
+          targetX = Math.max(-1, Math.min(1, e.gamma / 24));
+          targetY = Math.max(-1, Math.min(1, (e.beta - 35) / 28));
+          ensureLoop();
+        }
+
         function onWheel(e) {
           if (done) return;
           e.preventDefault();
@@ -5096,6 +5751,9 @@
             touchStartY = e.touches[0].clientY;
             touchOriginY = e.touches[0].clientY;
             touchStartDist = null;
+            targetX = ((e.touches[0].clientX / window.innerWidth) - 0.5) * 2;
+            targetY = ((e.touches[0].clientY / window.innerHeight) - 0.5) * 2;
+            ensureLoop();
           }
         }
 
@@ -5112,7 +5770,10 @@
           }
           if (e.touches.length === 1 && touchStartY != null) {
             const curYTouch = e.touches[0].clientY;
+            const curXTouch = e.touches[0].clientX;
             if (touchOriginY != null && Math.abs(touchOriginY - curYTouch) > 10) movedOnTouch = true;
+            targetX = ((curXTouch / window.innerWidth) - 0.5) * 2.2;
+            targetY = ((curYTouch / window.innerHeight) - 0.5) * 2.2;
             const dy = touchStartY - curYTouch;
             touchStartY = curYTouch;
             nudgeProgress(dy / 190);
@@ -5124,6 +5785,8 @@
             touchStartY = null;
             touchOriginY = null;
             touchStartDist = null;
+            targetX = 0;
+            targetY = 0;
           }
         }
 
@@ -5138,12 +5801,14 @@
           }
         }
 
-        applyVisuals(0, 0, 0);
+        applyVisuals(0, 0, 0, 0);
+        ensureLoop();
         window.addEventListener("wheel", onWheel, { passive: false });
         window.addEventListener("pointermove", onPointerMove, { passive: true });
         window.addEventListener("touchstart", onTouchStart, { passive: true });
         window.addEventListener("touchmove", onTouchMove, { passive: false });
         window.addEventListener("touchend", onTouchEnd, { passive: true });
+        window.addEventListener("deviceorientation", onDeviceOrient, { passive: true });
         window.addEventListener("keydown", onKeyDown);
         document.getElementById("intro-logo-trigger")?.addEventListener("click", (e) => {
           e.stopPropagation();
@@ -5155,7 +5820,6 @@
           triggerAutoZoom();
         });
         document.getElementById("intro-enter-btn")?.addEventListener("click", triggerAutoZoom);
-        document.getElementById("intro-skip-btn")?.addEventListener("click", finishIntro);
       }
 
       syncShopQuery();
